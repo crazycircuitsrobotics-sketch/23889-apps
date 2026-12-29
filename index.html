@@ -52,6 +52,8 @@
   body.collapsed .item{justify-content:center; padding:10px 6px}
   body.collapsed .item .avatar{width:44px; height:44px; font-size:15px}
   .side-head .logo{height:40px; width:auto; max-width:170px; object-fit:contain}
+  .collapsed-mark{display:none}
+  body.collapsed .collapsed-mark{display:flex}
   .toggle{
     flex:none; margin-left:auto; background:none; border:none; cursor:pointer;
     color:var(--muted); font-size:19px; line-height:1; padding:7px 8px; border-radius:8px;
@@ -152,6 +154,7 @@
     body.collapsed .side-foot{display:block}
     body.collapsed .item{justify-content:flex-start; padding:11px 14px}
     body.collapsed .side-head{justify-content:flex-start; padding:10px 16px}
+    body.collapsed .collapsed-mark{display:none}
     .toggle{display:none}
     .main{display:none}
     body.open .sidebar{display:none}
@@ -167,7 +170,7 @@
   <aside class="sidebar">
     <div class="side-head">
       <img class="logo" src="logo.png" alt="Crazy Circuits #23889">
-      <button class="toggle" id="toggleSide" title="Collapse panel" aria-label="Collapse or expand panel">&#171;</button>
+      <div class="avatar cc collapsed-mark">CC</div>
     </div>
     <div class="search"><input id="search" type="search" placeholder="Search apps" aria-label="Search apps"></div>
     <nav class="list" id="list" aria-label="Apps"></nav>
@@ -297,12 +300,9 @@
 
   function setCollapsed(on) {
     document.body.classList.toggle("collapsed", on);
-    document.getElementById("toggleSide").innerHTML = on ? "&#187;" : "&#171;";
-    document.getElementById("toggleSide").title = on ? "Expand panel" : "Collapse panel";
     try { localStorage.setItem("cc23889-sidebar", on ? "collapsed" : "open"); } catch (e) {}
   }
   function togglePanel() { setCollapsed(!document.body.classList.contains("collapsed")); }
-  document.getElementById("toggleSide").addEventListener("click", togglePanel);
   document.getElementById("toggleMain").addEventListener("click", togglePanel);
   try {
     if (localStorage.getItem("cc23889-sidebar") === "collapsed") setCollapsed(true);
