@@ -6,29 +6,28 @@
 <title>Crazy Circuits 23889</title>
 <link rel="icon" type="image/png" href="../logo.png">
 <meta name="claude:search" content="Website for Crazy Circuits, FIRST Tech Challenge robotics team 23889. Visitors can read team, coach and mentor bios, follow the robot build timeline, and see outreach, sponsors and how to join FIRST. Black page with neon green circuit graphics and a menu across the top.">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{--green:#0f8a4b;--light:#4ade80;--black:#000}
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Manrope,sans-serif;color:#fff;background:radial-gradient(circle at top,var(--green),#05371f 45%,var(--black) 90%) fixed;min-height:100vh;line-height:1.6}
+body{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;color:#fff;background:radial-gradient(circle at top,var(--green),#05371f 45%,var(--black) 90%) fixed;min-height:100vh;line-height:1.6}
 header{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding:1.5rem 5%}
 .logo img{height:46px;width:auto;display:block}
 nav{display:flex;gap:.3rem;padding:.35rem;border:1px solid #fff3;border-radius:99px;background:#0006}
 nav a{color:#fff;text-decoration:none;padding:.4rem 1.1rem;border-radius:99px}
 nav a.on,nav a:hover{background:var(--light);color:#000}
 main{max-width:1100px;margin:auto;padding:2rem 5% 5rem}
-h1{font:400 clamp(3.5rem,11vw,8rem)/1 "Chakra Petch",sans-serif;margin-bottom:1.5rem}
-h2{font:400 2.5rem "Chakra Petch",sans-serif;margin:3rem 0 1rem;color:var(--light)}
+h1{font:900 clamp(2.6rem,7vw,4.5rem)/1.05 "Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:-.01em;margin-bottom:1.5rem}
+h2{font:900 clamp(1.6rem,3.5vw,2rem)/1.1 "Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;text-transform:uppercase;margin:3rem 0 1rem;color:var(--light)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:1.25rem}
 .card{background:#000a;border:1px solid color-mix(in srgb,var(--light) 33%,transparent);border-radius:20px;overflow:hidden}
-.photo{aspect-ratio:1;background:var(--green) center/cover;display:grid;place-items:center;font:4rem "Chakra Petch",sans-serif}
+.photo{aspect-ratio:1;background:var(--green) center/cover;display:grid;place-items:center;font:900 3rem "Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
 .card div+div{padding:1rem}
 .card small{color:var(--light)}
 ul{padding-left:1.2rem}
 p{max-width:65ch}
 form{display:grid;gap:1rem;max-width:480px}
 input,textarea{font:inherit;width:100%;padding:.8rem;border-radius:12px;border:1px solid color-mix(in srgb,var(--light) 47%,transparent);background:#000b;color:#fff}
-button{font:700 1rem Manrope,sans-serif;padding:.8rem;border:0;border-radius:99px;background:var(--light);color:#000;cursor:pointer}
+button{font:700 1rem "Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;padding:.8rem;border:0;border-radius:99px;background:var(--light);color:#000;cursor:pointer}
 section{display:none}section.on{display:block}
 .hero{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:center;gap:2rem;min-height:65vh}
 .gear{position:absolute;pointer-events:none;color:var(--light);opacity:.5;transition:translate .3s}
@@ -48,7 +47,6 @@ dialog .photo{max-height:45vh;width:100%;background-size:contain;background-repe
 section li a{color:var(--light)}
 #glow{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--light) 25%,transparent),transparent 70%);pointer-events:none;z-index:5}
 .fx{position:fixed;pointer-events:none;color:var(--light);z-index:20}.fx svg{width:100%;display:block}
-#swatches{position:fixed;right:12px;bottom:12px;display:flex;gap:8px;padding:8px;background:#000;border-radius:99px;z-index:10}#swatches button{width:26px;height:26px;padding:0;border:2px solid #fff}
 .line{border-left:4px solid var(--light);padding-left:1.5rem}
 body{background:#000 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%2322c55e' stroke-opacity='.14'><path d='M0 40H50L70 60H160M30 160V110L50 90H100M120 0V30L140 50V120L160 140'/><circle cx='100' cy='90' r='3'/><circle cx='30' cy='110' r='3'/></svg>") fixed}
 #chip{width:100%;max-width:360px;margin:auto}.trace,.pads{stroke:var(--green)}.pads{fill:#000}.bolt{fill:var(--light)}
@@ -57,13 +55,13 @@ body{background:#000 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/
 @media(prefers-reduced-motion:reduce){.pulse{animation:none}}
 #countries span{border:1px solid var(--light);border-radius:99px;padding:.4rem 1.1rem}
 .add{margin-top:.6rem;padding:.4rem 1rem;font-size:.85rem}#save{padding:.7rem 1.4rem}
-.repo{display:block;text-align:center;padding:1.5rem;border-radius:18px;background:var(--light);color:#000;text-decoration:none;font-size:1.4rem;transition:translate .2s}.repo:hover{translate:0 -4px}.repo span{display:block;font:1rem monospace;overflow-wrap:anywhere}
+.repo{display:block;text-align:center;padding:1.5rem;border-radius:18px;background:var(--light);color:#000;text-decoration:none;font-size:1.4rem;transition:translate .2s}.repo:hover{translate:0 -4px}.repo span{display:block;font:1rem ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;overflow-wrap:anywhere}
 .card,.box{transition:transform .15s,translate .2s,box-shadow .2s}.card:hover,.box:hover{box-shadow:0 0 24px color-mix(in srgb,var(--light) 45%,transparent)}
 .tool{padding:.6rem 1.3rem;margin:.5rem 0}.bar{height:8px;background:#222;border-radius:9px;margin:.6rem 0;overflow:hidden}.bar i{display:block;height:100%;width:0;background:var(--light);transition:width .4s}
 .lit{color:var(--light);text-shadow:0 0 12px var(--light)}#wins li{cursor:pointer}
 details.lit{border-color:var(--light);text-shadow:none;box-shadow:0 0 20px color-mix(in srgb,var(--light) 50%,transparent)}
 #countries span{cursor:pointer}#countries span.lit{background:var(--light);color:#000;text-shadow:none}
-pre{font:1rem monospace;color:var(--light);min-height:6.5em;white-space:pre-wrap}
+pre{font:1rem ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;color:var(--light);min-height:6.5em;white-space:pre-wrap}
 #scroll{position:fixed;top:0;left:0;height:4px;background:var(--light);z-index:30}
 [hidden]{display:none!important}
 .scroller{overflow-x:auto;margin:.5rem 0 1rem;padding:24px 8px}#history{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(100px,1fr)}
@@ -80,7 +78,7 @@ pre{font:1rem monospace;color:var(--light);min-height:6.5em;white-space:pre-wrap
 </style>
 </head>
 <body>
-<div id="glow"></div><div id="swatches" aria-label="Change colors"></div>
+<div id="glow"></div>
 <header>
   <div class="logo"><img src="../logo.png" alt="Crazy Circuits #23889 logo"></div>
   <nav><a href="#team">Team</a><a href="#about">About</a><a href="#robot">Robot</a><a href="#code">Code &amp; CAD</a><a href="#timeline">Timeline</a><a href="#outreach">Outreach</a><a href="#sponsors">Sponsors</a><a href="#first">Join FIRST</a><a href="#contact">Contact</a></nav>
@@ -432,15 +430,6 @@ function show(){
   scrollTo(0, 0);
 }
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-[["#4ade80","#0f8a4b","Green"],["#a3e635","#3f6212","Lime"],["#2dd4bf","#0f766e","Teal"],["#e5e7eb","#14532d","White"]].forEach(([light, dark, name]) => {
-  const b = el("button", "", $("swatches"));
-  b.style.background = light;
-  b.ariaLabel = b.title = name;
-  b.onclick = () => {
-    document.documentElement.style.setProperty("--light", light);
-    document.documentElement.style.setProperty("--green", dark);
-  };
-});
 // a gear that animates once, then removes itself
 function gear(x, y, size, frames, ms){
   if (calm) return;
