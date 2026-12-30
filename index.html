@@ -181,60 +181,73 @@
   }
   .login-overlay[hidden]{display:none}
   .login-card{
-    width:min(440px,100%); background:var(--panel); color:var(--text);
-    border:1px solid var(--border); border-radius:18px; box-shadow:0 24px 60px rgba(0,0,0,.45);
-    padding:30px 28px 26px; text-align:center;
+    width:min(920px,100%); background:#fff; color:#282e3e;
+    border-radius:20px; box-shadow:0 24px 60px rgba(0,0,0,.45);
+    padding:0; text-align:left; overflow:hidden;
+    display:grid; grid-template-columns:1fr 1.15fr;
   }
-  .login-card .big{width:min(250px,75%); height:auto; margin:0 auto 6px; display:block}
-  .login-card h1{font-size:clamp(24px,5vw,30px); font-weight:900; text-transform:uppercase; letter-spacing:-.01em; line-height:1.12; margin:8px 0 10px}
-  .login-card .login-sub{color:var(--muted); font-size:14.5px; line-height:1.55; margin-bottom:18px}
-  .login-notice{
-    text-align:left; font-size:13px; line-height:1.55; color:var(--muted);
-    background:var(--panel-head); border:1px solid var(--border); border-radius:12px;
-    padding:12px 14px; margin-bottom:18px;
+  .login-left{
+    background:linear-gradient(160deg,#b8f169 0%,#62d96b 55%,#25b85c 100%);
+    color:#0b2e1a; padding:44px 40px; display:flex; flex-direction:column; gap:18px;
   }
-  .login-notice b{color:var(--text)}
+  .login-left .big{width:min(230px,80%); height:auto; display:block}
+  .login-left h1{font-size:clamp(28px,4vw,40px); font-weight:900; line-height:1.12; margin:6px 0 0; letter-spacing:-.01em}
+  .login-left p{font-size:16px; line-height:1.55; margin:0; color:#12402a; font-weight:600}
+  .login-left .login-credit{margin-top:auto; color:#12402a}
+  .login-left .login-credit a{color:#0b2e1a; font-weight:800}
+  .login-right{padding:40px 44px 34px}
+  .login-tabs{display:flex; gap:34px; margin-bottom:26px}
+  .login-tab{
+    background:none; border:none; cursor:pointer; font:inherit; padding:0 0 6px;
+    font-size:21px; font-weight:800; color:#586380;
+  }
+  .login-tab.active{color:#282e3e; text-decoration:underline wavy #62d96b 3px; text-underline-offset:7px}
   .login-card form{text-align:left}
-  .login-card label{display:block; font-weight:700; font-size:14px; margin:14px 0 6px}
+  .login-card label{display:block; font-weight:700; font-size:14px; margin:16px 0 7px; color:#282e3e}
   .login-card input{
-    width:100%; border:1px solid var(--border); border-radius:10px; outline:none;
-    background:var(--panel-head); color:var(--text); padding:12px 14px; font-size:15.5px; font-family:inherit;
+    width:100%; border:2px solid transparent; border-radius:12px; outline:none;
+    background:#f6f7fb; color:#282e3e; padding:15px 16px; font-size:15.5px; font-family:inherit;
   }
-  .login-card input:focus{border-color:var(--frenzy-green); box-shadow:0 0 0 3px rgba(62,217,122,.25)}
+  .login-card input:focus{border-color:#62d96b; background:#fff}
   .login-card input[aria-invalid="true"]{border-color:#e5484d}
   .login-err{color:#e5484d; font-size:13px; font-weight:600; margin-top:5px; min-height:0}
   .login-err:empty{display:none}
-  .login-hint{color:var(--muted); font-size:13px; line-height:1.5; margin-top:8px; text-align:center}
+  .login-hint{color:#586380; font-size:13px; line-height:1.5; margin-top:12px; text-align:center}
   .login-hint:empty{display:none}
   .login-btn{
     width:100%; border:none; border-radius:999px; cursor:pointer; font-family:inherit;
-    padding:14px 22px; font-size:16px; font-weight:800; margin-top:20px;
-    background:linear-gradient(180deg,var(--lime),var(--frenzy-green)); color:#06283d;
+    padding:15px 22px; font-size:16px; font-weight:800; margin-top:22px;
+    background:#1db954; color:#fff;
   }
   .login-btn:hover{filter:brightness(1.06)}
-  .social-btns{display:flex; flex-direction:column; gap:10px; margin-top:18px}
+  .social-btns{display:flex; flex-direction:column; gap:14px}
   #googleBtnWrap{display:flex; justify-content:center}
   #googleBtnWrap:empty{display:none}
-  .social-btn.google{background:#fff; color:#1f1f1f; border-color:#dadce0}
-  .social-btn.google .mark{font-weight:900; font-size:18px; color:#4285f4}
   .social-btn{
-    width:100%; border:1px solid var(--border); border-radius:999px; cursor:pointer; font-family:inherit;
-    padding:13px 22px; font-size:15.5px; font-weight:700; background:var(--panel); color:var(--text);
+    width:100%; border:none; border-radius:999px; cursor:pointer; font-family:inherit;
+    padding:15px 22px; font-size:15.5px; font-weight:700; background:#f6f7fb; color:#3b4356;
     display:flex; align-items:center; justify-content:center; gap:10px;
   }
-  .social-btn:hover{filter:brightness(1.12)}
+  .social-btn:hover{background:#eef0f7}
   .social-btn[hidden]{display:none}
   .social-btn .mark{width:22px; height:22px; flex:none; display:flex; align-items:center; justify-content:center;
     border-radius:50%; font-weight:900; font-size:15px; line-height:1}
-  .social-btn.apple{background:#000; color:#fff; border-color:#000}
-  .social-btn.apple .mark{font-size:19px}
-  .social-btn.facebook{background:#1877f2; color:#fff; border-color:#1877f2}
-  .social-btn.facebook .mark{background:#fff; color:#1877f2; font-family:Helvetica,Arial,sans-serif}
-  .social-btn.whatsapp{background:#25d366; color:#06283d; border-color:#25d366}
-  .social-btn.whatsapp .mark svg{width:20px; height:20px; display:block}
-  .login-or{display:flex; align-items:center; gap:12px; color:var(--muted);
-    font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; margin:18px 0 4px}
-  .login-or::before,.login-or::after{content:""; flex:1; border-top:1px solid var(--border)}
+  .social-btn.google .mark{font-size:18px; color:#4285f4}
+  .social-btn.apple .mark{font-size:19px; color:#282e3e}
+  .social-btn.facebook .mark{background:#1877f2; color:#fff; font-family:Helvetica,Arial,sans-serif}
+  .social-btn.whatsapp .mark{color:#25d366}
+  .social-btn.whatsapp .mark svg{width:21px; height:21px; display:block}
+  .login-or{display:flex; align-items:center; gap:14px; color:#586380;
+    font-size:13px; font-weight:600; margin:24px 0 2px}
+  .login-or::before,.login-or::after{content:""; flex:1; border-top:1px solid #e6e8f0}
+  @media (max-width:760px){
+    .login-card{grid-template-columns:1fr}
+    .login-left{padding:26px 28px 20px}
+    .login-left .big{width:170px}
+    .login-left h1{font-size:26px}
+    .login-left p{display:none}
+    .login-right{padding:26px 24px 28px}
+  }
   .login-credit{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-top:20px}
   #userBox{text-transform:none; letter-spacing:normal; font-family:var(--font); font-size:12.5px; line-height:1.45; margin-bottom:8px; overflow-wrap:anywhere}
   #userBox[hidden]{display:none}
@@ -305,31 +318,39 @@
 
 <div class="login-overlay" id="loginOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
   <div class="login-card">
-    <img class="big" src="logo.png" alt="Crazy Circuits #23889">
-    <h1 id="loginTitle">Welcome to Crazy Circuits 23889 Free Tools</h1>
-    <p class="login-sub">Free FTC tools for any team. Tell us who you are so we can keep improving them.</p>
-    <div class="social-btns">
-      <div id="googleBtnWrap"></div>
-      <button type="button" class="social-btn google" id="googleBtn"><span class="mark" aria-hidden="true">G</span> Continue with Google</button>
-      <button type="button" class="social-btn apple" data-method="Apple"><span class="mark" aria-hidden="true">&#63743;</span> Continue with Apple</button>
-      <button type="button" class="social-btn facebook" data-method="Facebook"><span class="mark" aria-hidden="true">f</span> Continue with Facebook</button>
-      <button type="button" class="social-btn whatsapp" data-method="WhatsApp"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c.5 2 3 4.5 5 5l1.5-1.5 2.5 1c-.5 1.5-1.5 2-3 1.8-3.8-.5-7.3-4-7.8-7.8C6.5 7.5 7 6.5 8.5 6l1 2.5z" fill="currentColor" stroke="none"/></svg></span> Continue with WhatsApp</button>
+    <div class="login-left">
+      <img class="big" src="logo.png" alt="Crazy Circuits #23889">
+      <h1 id="loginTitle">Welcome to Crazy Circuits 23889 Free Tools</h1>
+      <p>Free FTC tools for any team — shooter design, judging practice, daily word games and more.</p>
+      <div class="login-credit">Made by Crazy Circuits 23889 · <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></div>
     </div>
-    <p class="login-hint" id="socialHint" role="status"></p>
-    <div class="login-or" aria-hidden="true">or</div>
-    <form id="loginForm" novalidate>
-      <label for="loginEmail" id="loginEmailLabel">Email</label>
-      <input id="loginEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="errEmail" required>
-      <p class="login-err" id="errEmail" role="alert"></p>
-      <label for="loginTeamName">Team name</label>
-      <input id="loginTeamName" name="teamName" type="text" autocomplete="organization" placeholder="e.g. Crazy Circuits" aria-describedby="errTeamName" required>
-      <p class="login-err" id="errTeamName" role="alert"></p>
-      <label for="loginTeamNumber">Team number</label>
-      <input id="loginTeamNumber" name="teamNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 23889" aria-describedby="errTeamNumber" required>
-      <p class="login-err" id="errTeamNumber" role="alert"></p>
-      <button type="submit" class="login-btn">Continue</button>
-    </form>
-    <div class="login-credit">Made by Crazy Circuits 23889 · <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></div>
+    <div class="login-right">
+      <div class="login-tabs" role="tablist" aria-label="Log in or sign up">
+        <button type="button" class="login-tab" id="tabSignup" role="tab" aria-selected="false">Sign up</button>
+        <button type="button" class="login-tab active" id="tabLogin" role="tab" aria-selected="true">Log in</button>
+      </div>
+      <div class="social-btns">
+        <div id="googleBtnWrap"></div>
+        <button type="button" class="social-btn google" id="googleBtn"><span class="mark" aria-hidden="true">G</span> Log in with Google</button>
+        <button type="button" class="social-btn facebook" data-method="Facebook"><span class="mark" aria-hidden="true">f</span> Log in with Facebook</button>
+        <button type="button" class="social-btn apple" data-method="Apple"><span class="mark" aria-hidden="true">&#63743;</span> Log in with Apple</button>
+        <button type="button" class="social-btn whatsapp" data-method="WhatsApp"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c.5 2 3 4.5 5 5l1.5-1.5 2.5 1c-.5 1.5-1.5 2-3 1.8-3.8-.5-7.3-4-7.8-7.8C6.5 7.5 7 6.5 8.5 6l1 2.5z" fill="currentColor" stroke="none"/></svg></span> Log in with WhatsApp</button>
+      </div>
+      <p class="login-hint" id="socialHint" role="status"></p>
+      <div class="login-or" aria-hidden="true">or email</div>
+      <form id="loginForm" novalidate>
+        <label for="loginEmail" id="loginEmailLabel">Email</label>
+        <input id="loginEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Enter your email address" aria-describedby="errEmail" required>
+        <p class="login-err" id="errEmail" role="alert"></p>
+        <label for="loginTeamName">Team name</label>
+        <input id="loginTeamName" name="teamName" type="text" autocomplete="organization" placeholder="e.g. Crazy Circuits" aria-describedby="errTeamName" required>
+        <p class="login-err" id="errTeamName" role="alert"></p>
+        <label for="loginTeamNumber">Team number</label>
+        <input id="loginTeamNumber" name="teamNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 23889" aria-describedby="errTeamNumber" required>
+        <p class="login-err" id="errTeamNumber" role="alert"></p>
+        <button type="submit" class="login-btn" id="loginSubmit">Log in</button>
+      </form>
+    </div>
   </div>
 </div>
 
@@ -656,18 +677,22 @@
      then the form collects that account's email (or WhatsApp number)
      plus team name and number. Method is recorded in the sheet. */
   var SOCIAL = {
-    Google:   { label: "Google email", type: "email", inputmode: "email",
-                placeholder: "you@gmail.com",
-                hint: "Enter your Google email, plus your team name and number." },
-    Apple:    { label: "Apple ID email", type: "email", inputmode: "email",
-                placeholder: "you@icloud.com",
-                hint: "Enter the email on your Apple ID, plus your team name and number." },
-    Facebook: { label: "Facebook email", type: "email", inputmode: "email",
-                placeholder: "you@example.com",
-                hint: "Enter the email on your Facebook account, plus your team name and number." },
+    Google:   { label: "Email", type: "email", inputmode: "email",
+                placeholder: "Enter your email address", hint: "" },
+    Apple:    { label: "Email", type: "email", inputmode: "email",
+                placeholder: "Enter your email address",
+                hint: "Apple sign-in opened in a new tab. Until Apple login is connected here, add your email and team below to finish." },
+    Facebook: { label: "Email", type: "email", inputmode: "email",
+                placeholder: "Enter your email address",
+                hint: "Facebook sign-in opened in a new tab. Until Facebook login is connected here, add your email and team below to finish." },
     WhatsApp: { label: "WhatsApp number", type: "tel", inputmode: "tel",
-                placeholder: "+1 555 123 4567",
-                hint: "Enter your WhatsApp number with country code, plus your team name and number." }
+                placeholder: "Enter your WhatsApp number",
+                hint: "WhatsApp opened in a new tab. Until WhatsApp login is connected here, add your number and team below to finish." }
+  };
+  var PROVIDER_URL = {
+    Apple: "https://appleid.apple.com/sign-in",
+    Facebook: "https://www.facebook.com/login/",
+    WhatsApp: "https://web.whatsapp.com/"
   };
   function setLoginMethod(method) {
     loginMethod = method;
@@ -689,7 +714,10 @@
   }
   Array.prototype.forEach.call(document.querySelectorAll(".social-btn"), function (btn) {
     btn.addEventListener("click", function () {
-      setLoginMethod(btn.getAttribute("data-method"));
+      var method = btn.getAttribute("data-method");
+      if (!method) return;
+      setLoginMethod(method);
+      if (PROVIDER_URL[method]) window.open(PROVIDER_URL[method], "_blank", "noopener");
       emailInput.focus();
     });
   });
@@ -726,8 +754,8 @@
         google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogleCredential });
         var wrap = document.getElementById("googleBtnWrap");
         google.accounts.id.renderButton(wrap,
-          { theme: "outline", size: "large", shape: "pill", text: "continue_with",
-            width: Math.min(320, wrap.clientWidth || 320) });
+          { theme: "outline", size: "large", shape: "pill", text: "signin_with",
+            width: Math.min(400, wrap.clientWidth || 400) });
         document.getElementById("googleBtn").hidden = true;
       } catch (e) {}
     };
@@ -737,6 +765,19 @@
     setLoginMethod("Google");
     emailInput.focus();
   });
+
+  /* Sign up / Log in tabs (Quizlet-style): same form either way. */
+  var tabSignup = document.getElementById("tabSignup");
+  var tabLogin = document.getElementById("tabLogin");
+  function setTab(signup) {
+    tabSignup.classList.toggle("active", signup);
+    tabLogin.classList.toggle("active", !signup);
+    tabSignup.setAttribute("aria-selected", signup ? "true" : "false");
+    tabLogin.setAttribute("aria-selected", signup ? "false" : "true");
+    document.getElementById("loginSubmit").textContent = signup ? "Sign up" : "Log in";
+  }
+  tabSignup.addEventListener("click", function () { setTab(true); });
+  tabLogin.addEventListener("click", function () { setTab(false); });
 
   document.getElementById("switchAccount").addEventListener("click", function () {
     flushUsage(false);
