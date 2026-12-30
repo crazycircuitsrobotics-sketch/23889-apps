@@ -146,15 +146,17 @@
   .welcome{
     position:absolute; inset:0; overflow-y:auto; display:flex; flex-direction:column;
     align-items:center; justify-content:center; text-align:center; padding:32px 24px; gap:14px;
-    background:linear-gradient(160deg,#b8f169 0%,#62d96b 55%,#25b85c 100%);
-    color:#0b2e1a;
+    background-image:
+      radial-gradient(700px 420px at 85% -5%,rgba(62,217,122,.14),transparent 60%),
+      radial-gradient(600px 400px at -10% 30%,rgba(34,211,238,.08),transparent 60%),
+      var(--circuit);
+    background-attachment:fixed;
   }
   .eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase; font-weight:700; color:var(--frenzy-green)}
-  .welcome .eyebrow{color:#0b2e1a}
   .welcome.hide{display:none}
-  .welcome .big{width:min(340px,80vw); height:auto; filter:brightness(0)}
+  .welcome .big{width:min(340px,80vw); height:auto}
   .welcome h1{font-size:clamp(30px,4.5vw,44px); font-weight:900; text-transform:uppercase; letter-spacing:-.01em; line-height:1.05}
-  .welcome p{color:#12402a; font-weight:600; font-size:14.5px; max-width:520px; line-height:1.55}
+  .welcome p{color:var(--muted); font-size:14.5px; max-width:520px; line-height:1.55}
   .cards{display:flex; gap:14px; flex-wrap:wrap; justify-content:center; margin-top:8px}
   .card{
     width:240px; text-align:left; background:var(--panel); border:1px solid var(--border);
@@ -165,7 +167,7 @@
   .card .avatar{width:54px; height:54px; border-radius:15px; margin-bottom:14px}
   .card b{font-size:17px; font-weight:900; text-transform:uppercase; letter-spacing:.01em; display:block; margin-bottom:5px}
   .card span{font-size:13.5px; color:var(--muted); line-height:1.45; display:block}
-  .welcome .credit{font-family:var(--mono); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:#12402a; margin-top:10px}
+  .welcome .credit{font-family:var(--mono); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-top:10px}
 
   /* ---------- Login overlay ---------- */
   .login-overlay{
@@ -214,8 +216,11 @@
     position:relative; z-index:1;
   }
   .login-left{
-    background:linear-gradient(160deg,#b8f169 0%,#62d96b 55%,#25b85c 100%);
-    color:#0b2e1a; padding:44px 40px; display:flex; flex-direction:column; gap:18px;
+    background-image:
+      radial-gradient(700px 420px at 85% -5%,rgba(62,217,122,.14),transparent 60%),
+      radial-gradient(600px 400px at -10% 30%,rgba(34,211,238,.08),transparent 60%),
+      var(--circuit);
+    background-attachment:fixed; padding:44px 40px; display:flex; flex-direction:column; gap:18px;
   }
   .login-left .big{width:min(230px,80%); height:auto; display:block; filter:brightness(0)}
   .login-left h1{font-size:clamp(26px,3.6vw,36px); font-weight:900; line-height:1.12; margin:6px 0 0; letter-spacing:-.01em; text-transform:uppercase}
