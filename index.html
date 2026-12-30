@@ -180,11 +180,40 @@
     background-attachment:fixed;
   }
   .login-overlay[hidden]{display:none}
+  /* Animated glow drifting behind the login card */
+  .login-overlay::before,.login-overlay::after{
+    content:""; position:fixed; border-radius:50%; pointer-events:none; z-index:0;
+    filter:blur(70px); will-change:transform,opacity;
+  }
+  .login-overlay::before{
+    width:56vmax; height:56vmax; left:-14vmax; top:-20vmax;
+    background:radial-gradient(circle,rgba(98,217,107,.55),rgba(62,217,122,.18) 55%,transparent 72%);
+    animation:loginGlowA 13s ease-in-out infinite alternate;
+  }
+  .login-overlay::after{
+    width:48vmax; height:48vmax; right:-12vmax; bottom:-18vmax;
+    background:radial-gradient(circle,rgba(34,211,238,.42),rgba(184,241,105,.16) 55%,transparent 72%);
+    animation:loginGlowB 17s ease-in-out infinite alternate;
+  }
+  @keyframes loginGlowA{
+    from{transform:translate(0,0) scale(1); opacity:.75}
+    50%{opacity:1}
+    to{transform:translate(16vmax,11vmax) scale(1.18); opacity:.85}
+  }
+  @keyframes loginGlowB{
+    from{transform:translate(0,0) scale(1.12); opacity:.65}
+    50%{opacity:.95}
+    to{transform:translate(-15vmax,-10vmax) scale(.94); opacity:.8}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .login-overlay::before,.login-overlay::after{animation:none}
+  }
   .login-card{
     width:min(920px,100%); background:#fff; color:#282e3e;
     border-radius:20px; box-shadow:0 24px 60px rgba(0,0,0,.45);
     padding:0; text-align:left; overflow:hidden;
     display:grid; grid-template-columns:1fr 1.15fr;
+    position:relative; z-index:1;
   }
   .login-left{
     background:linear-gradient(160deg,#b8f169 0%,#62d96b 55%,#25b85c 100%);
