@@ -65,8 +65,14 @@ h2.sec{font-size:clamp(28px,4.5vw,44px);font-weight:900;text-transform:uppercase
 .stats{display:flex;gap:34px;flex-wrap:wrap;margin-top:34px}
 .stat b{display:block;font-size:30px;font-weight:900;color:var(--lime)}
 .stat span{font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;color:var(--muted)}
-.hero-art{background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.hero-art{background:linear-gradient(rgba(46,125,70,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(46,125,70,.14) 1px,transparent 1px),rgba(8,28,17,.55);background-size:48px 48px,48px 48px,auto;border:1px solid #2a5a3a;border-radius:16px;padding:18px}
 .hero-art svg{width:100%;height:auto;display:block}
+.trace-base{stroke:#1e4d2e;stroke-width:7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.trace-flow{stroke:#7ee2a0;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:10 14;animation:dashflow 1.6s linear infinite}
+@keyframes dashflow{to{stroke-dashoffset:-24}}
+.hero-dot{fill:#c6e86b;transform-box:fill-box;transform-origin:center;animation:dotpulse 3s ease-in-out infinite}
+@keyframes dotpulse{0%,100%{opacity:.25;transform:scale(.75)}50%{opacity:1;transform:scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.trace-flow,.hero-dot{animation:none}}
 .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin:34px 0 8px}
 .sec-head .lead{margin-top:12px}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
@@ -333,26 +339,38 @@ function viewHome() {
         <div class="stat"><b>6</b><span>QUESTION STYLES</span></div>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 420 340">
-        <g stroke="#2a7a47" stroke-width="2.5" fill="none" opacity=".85">
-          <path d="M20 60h110l30 30h70"/><path d="M20 280h90l40-40h80"/>
-          <path d="M400 70H300l-35 35"/><path d="M400 270h-95l-40-40"/>
-          <path d="M210 20v55M210 265v55"/>
-        </g>
-        <g fill="#3ed97a"><circle cx="20" cy="60" r="6"/><circle cx="20" cy="280" r="6"/>
-        <circle cx="400" cy="70" r="6"/><circle cx="400" cy="270" r="6"/>
-        <circle cx="210" cy="20" r="6"/><circle cx="210" cy="320" r="6"/></g>
-        <rect x="125" y="85" width="170" height="170" rx="26" fill="#0e2a18" stroke="#3ed97a" stroke-width="3"/>
-        <g stroke="#3ed97a" stroke-width="4" stroke-linecap="round">
-          <path d="M155 85V58M185 85V58M215 85V58M245 85V58M275 85V58"/>
-          <path d="M155 282v-27M185 282v-27M215 282v-27M245 282v-27M275 282v-27"/>
-          <path d="M125 115H98M125 145H98M125 175H98M125 205H98M125 235H98"/>
-          <path d="M322 115h-27M322 145h-27M322 175h-27M322 205h-27M322 235h-27"/>
-        </g>
-        <text x="210" y="158" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="900" font-size="21" fill="#c6f16d">CRAZY</text>
-        <text x="210" y="186" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="900" font-size="21" fill="#c6f16d">CIRCUITS</text>
-        <text x="210" y="220" text-anchor="middle" font-family="ui-monospace,monospace" font-weight="700" font-size="19" fill="#3ed97a">#23889</text>
+    <div class="hero-art" role="img" aria-label="Crazy Circuits 23889 chip logo with animated circuit traces">
+      <svg viewBox="0 0 520 520" aria-hidden="true">
+        <path class="trace-base" d="M212 158V105L168 62H52"/>
+        <path class="trace-base" d="M158 232H118L82 268H42"/>
+        <path class="trace-base" d="M205 362V400L160 445H55"/>
+        <path class="trace-base" d="M308 158V105L352 62H468"/>
+        <path class="trace-base" d="M362 288H402L438 252H478"/>
+        <path class="trace-base" d="M315 362V400L360 445H465"/>
+        <path class="trace-base" d="M260 145V72"/>
+        <path class="trace-base" d="M260 375V448"/>
+        <path class="trace-flow" d="M212 158V105L168 62H52"/>
+        <path class="trace-flow" d="M158 232H118L82 268H42"/>
+        <path class="trace-flow" d="M205 362V400L160 445H55"/>
+        <path class="trace-flow" d="M308 158V105L352 62H468"/>
+        <path class="trace-flow" d="M362 288H402L438 252H478"/>
+        <path class="trace-flow" d="M315 362V400L360 445H465"/>
+        <path class="trace-flow" d="M260 145V72"/>
+        <path class="trace-flow" d="M260 375V448"/>
+        <g fill="#6fca72"><rect x="206" y="163" width="8" height="22" rx="4"/><rect x="206" y="335" width="8" height="22" rx="4"/><rect x="163" y="206" width="22" height="8" rx="4"/><rect x="335" y="206" width="22" height="8" rx="4"/><rect x="233" y="163" width="8" height="22" rx="4"/><rect x="233" y="335" width="8" height="22" rx="4"/><rect x="163" y="233" width="22" height="8" rx="4"/><rect x="335" y="233" width="22" height="8" rx="4"/><rect x="260" y="163" width="8" height="22" rx="4"/><rect x="260" y="335" width="8" height="22" rx="4"/><rect x="163" y="260" width="22" height="8" rx="4"/><rect x="335" y="260" width="22" height="8" rx="4"/><rect x="287" y="163" width="8" height="22" rx="4"/><rect x="287" y="335" width="8" height="22" rx="4"/><rect x="163" y="287" width="22" height="8" rx="4"/><rect x="335" y="287" width="22" height="8" rx="4"/><rect x="314" y="163" width="8" height="22" rx="4"/><rect x="314" y="335" width="8" height="22" rx="4"/><rect x="163" y="314" width="22" height="8" rx="4"/><rect x="335" y="314" width="22" height="8" rx="4"/></g>
+        <rect x="185" y="185" width="150" height="150" rx="18" fill="#57b25e" stroke="#7fe8c8" stroke-width="2.5"/>
+        <image href="../logo.png" x="195" y="248" width="130" height="61" style="filter:brightness(0)"/>
+        <circle class="hero-dot" cx="52" cy="62" r="7" style="animation-delay:0s"/>
+        <circle class="hero-dot" cx="42" cy="268" r="7" style="animation-delay:0.7s"/>
+        <circle class="hero-dot" cx="55" cy="445" r="6" style="animation-delay:1.4s"/>
+        <circle class="hero-dot" cx="468" cy="62" r="6" style="animation-delay:0.4s"/>
+        <circle class="hero-dot" cx="478" cy="252" r="6" style="animation-delay:1.1s"/>
+        <circle class="hero-dot" cx="465" cy="445" r="7" style="animation-delay:1.8s"/>
+        <circle class="hero-dot" cx="282" cy="80" r="5" style="animation-delay:0.9s"/>
+        <circle class="hero-dot" cx="238" cy="440" r="5" style="animation-delay:2.2s"/>
+        <circle class="hero-dot" cx="72" cy="368" r="5" style="animation-delay:1.6s"/>
+        <circle class="hero-dot" cx="448" cy="150" r="5" style="animation-delay:0.2s"/>
+        <circle class="hero-dot" cx="260" cy="344" r="6" style="animation-delay:1.3s"/>
       </svg>
     </div>
   </section>
