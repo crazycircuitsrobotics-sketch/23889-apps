@@ -169,6 +169,71 @@
   .card span{font-size:13.5px; color:var(--muted); line-height:1.45; display:block}
   .welcome .credit{font-family:var(--mono); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-top:10px}
 
+  /* ---------- Login overlay ---------- */
+  .login-overlay{
+    position:fixed; inset:0; z-index:100; overflow-y:auto;
+    display:flex; align-items:center; justify-content:center; padding:24px 16px;
+    background:
+      radial-gradient(700px 420px at 85% -5%,rgba(62,217,122,.18),transparent 60%),
+      radial-gradient(600px 400px at -10% 30%,rgba(34,211,238,.10),transparent 60%),
+      var(--circuit), #07130d;
+    background-attachment:fixed;
+  }
+  .login-overlay[hidden]{display:none}
+  .login-card{
+    width:min(440px,100%); background:var(--panel); color:var(--text);
+    border:1px solid var(--border); border-radius:18px; box-shadow:0 24px 60px rgba(0,0,0,.45);
+    padding:30px 28px 26px; text-align:center;
+  }
+  .login-card .big{width:min(250px,75%); height:auto; margin:0 auto 6px; display:block}
+  .login-card h1{font-size:clamp(24px,5vw,30px); font-weight:900; text-transform:uppercase; letter-spacing:-.01em; line-height:1.12; margin:8px 0 10px}
+  .login-card .login-sub{color:var(--muted); font-size:14.5px; line-height:1.55; margin-bottom:18px}
+  .login-notice{
+    text-align:left; font-size:13px; line-height:1.55; color:var(--muted);
+    background:var(--panel-head); border:1px solid var(--border); border-radius:12px;
+    padding:12px 14px; margin-bottom:18px;
+  }
+  .login-notice b{color:var(--text)}
+  .login-card form{text-align:left}
+  .login-card label{display:block; font-weight:700; font-size:14px; margin:14px 0 6px}
+  .login-card input{
+    width:100%; border:1px solid var(--border); border-radius:10px; outline:none;
+    background:var(--panel-head); color:var(--text); padding:12px 14px; font-size:15.5px; font-family:inherit;
+  }
+  .login-card input:focus{border-color:var(--frenzy-green); box-shadow:0 0 0 3px rgba(62,217,122,.25)}
+  .login-card input[aria-invalid="true"]{border-color:#e5484d}
+  .login-err{color:#e5484d; font-size:13px; font-weight:600; margin-top:5px; min-height:0}
+  .login-err:empty{display:none}
+  .login-hint{color:var(--muted); font-size:13px; line-height:1.5; margin-top:8px; text-align:center}
+  .login-hint:empty{display:none}
+  .login-btn{
+    width:100%; border:none; border-radius:999px; cursor:pointer; font-family:inherit;
+    padding:14px 22px; font-size:16px; font-weight:800; margin-top:20px;
+    background:linear-gradient(180deg,var(--lime),var(--frenzy-green)); color:#06283d;
+  }
+  .login-btn:hover{filter:brightness(1.06)}
+  .gmail-btn{
+    width:100%; border:1px solid var(--border); border-radius:999px; cursor:pointer; font-family:inherit;
+    padding:13px 22px; font-size:15.5px; font-weight:700; background:var(--panel); color:var(--text);
+    display:flex; align-items:center; justify-content:center; gap:10px;
+  }
+  .gmail-btn:hover{background:var(--hover)}
+  .gmail-btn .g{font-weight:900; font-size:18px; color:var(--green)}
+  #googleBtnWrap{display:flex; justify-content:center}
+  #googleBtnWrap:empty{display:none}
+  .login-or{display:flex; align-items:center; gap:12px; color:var(--muted);
+    font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; margin:18px 0 4px}
+  .login-or::before,.login-or::after{content:""; flex:1; border-top:1px solid var(--border)}
+  .login-credit{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-top:20px}
+  #userBox{text-transform:none; letter-spacing:normal; font-family:var(--font); font-size:12.5px; line-height:1.45; margin-bottom:8px; overflow-wrap:anywhere}
+  #userBox[hidden]{display:none}
+  #userBox b{color:var(--text)}
+  #switchAccount{
+    background:none; border:none; cursor:pointer; font:inherit; font-weight:700;
+    color:var(--green); padding:2px 4px; text-decoration:underline;
+  }
+  #switchAccount:hover{color:var(--frenzy-green)}
+
   /* ---------- Mobile: one pane at a time, like WhatsApp ---------- */
   @media (max-width:820px){
     .sidebar, body.collapsed .sidebar{width:100%; border-right:none}
@@ -199,7 +264,10 @@
     </div>
     <div class="search"><input id="search" type="search" placeholder="Search apps" aria-label="Search apps"></div>
     <nav class="list" id="list" aria-label="Apps"></nav>
-    <div class="side-foot">Made by Crazy Circuits 23889</div>
+    <div class="side-foot">
+      <div id="userBox" hidden><span id="userLine"></span><br><button type="button" id="switchAccount">Switch account</button></div>
+      <div>Made by Crazy Circuits 23889</div>
+    </div>
   </aside>
 
   <section class="main">
@@ -222,6 +290,33 @@
     </div>
   </section>
 
+</div>
+
+<div class="login-overlay" id="loginOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+  <div class="login-card">
+    <img class="big" src="logo.png" alt="Crazy Circuits #23889">
+    <div class="eyebrow">Crazy Circuits 23889 Apps</div>
+    <h1 id="loginTitle">Welcome to Crazy Circuits 23889 Apps</h1>
+    <p class="login-sub">Free FTC tools for any team. Tell us who you are so we can keep improving them.</p>
+    <p class="login-notice"><b>What we collect:</b> your email, team name and team number, every login, and the time you spend in each app. Crazy Circuits 23889 collects this to see who is using our tools. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
+    <div id="googleBtnWrap"></div>
+    <button type="button" class="gmail-btn" id="gmailBtn"><span class="g" aria-hidden="true">G</span> Continue with Gmail</button>
+    <p class="login-hint" id="gmailHint" role="status"></p>
+    <div class="login-or" aria-hidden="true">or</div>
+    <form id="loginForm" novalidate>
+      <label for="loginEmail">Email</label>
+      <input id="loginEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="errEmail" required>
+      <p class="login-err" id="errEmail" role="alert"></p>
+      <label for="loginTeamName">Team name</label>
+      <input id="loginTeamName" name="teamName" type="text" autocomplete="organization" placeholder="e.g. Crazy Circuits" aria-describedby="errTeamName" required>
+      <p class="login-err" id="errTeamName" role="alert"></p>
+      <label for="loginTeamNumber">Team number</label>
+      <input id="loginTeamNumber" name="teamNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 23889" aria-describedby="errTeamNumber" required>
+      <p class="login-err" id="errTeamNumber" role="alert"></p>
+      <button type="submit" class="login-btn">Continue</button>
+    </form>
+    <div class="login-credit">Made by Crazy Circuits 23889</div>
+  </div>
 </div>
 
 <script>
@@ -271,7 +366,7 @@
       icon: "judge",
       cls: "court",
       keywords: "judging practice awards",
-      url: "circuit-judge/?v=20261230c"
+      url: "circuit-judge/?v=20261230d"
     },
     {
       id: "circuit-frenzy",
@@ -294,6 +389,7 @@
   var welcome = document.getElementById("welcome");
   var frames = {};   // id -> iframe, created once and kept alive
   var current = null;
+  var viewingList = false;   // mobile: back to the app list counts as Home
 
   APPS.forEach(function (app) {
     var b = document.createElement("button");
@@ -320,6 +416,7 @@
     var app = APPS.filter(function (a) { return a.id === id; })[0];
     if (!app) return;
     current = app;
+    viewingList = false;
 
     if (!frames[id]) {           // first open only — later switches keep state
       var f = document.createElement("iframe");
@@ -350,6 +447,7 @@
 
   function home() {
     current = null;
+    viewingList = false;
     Object.keys(frames).forEach(function (k) { frames[k].classList.remove("show"); });
     welcome.classList.remove("hide");
     APPS.forEach(function (a) {
@@ -379,6 +477,7 @@
   document.getElementById("homeLogo").addEventListener("click", home);
   document.getElementById("back").addEventListener("click", function () {
     document.body.classList.remove("open");  // mobile: back to the list, app keeps running
+    viewingList = true;
   });
   document.getElementById("reload").addEventListener("click", function () {
     if (current && frames[current.id]) frames[current.id].src = current.url;
@@ -396,6 +495,225 @@
   });
 
   if (location.hash.length > 1) open(location.hash.slice(1));
+
+  /* ---------- Login + usage tracking (all apps) ----------
+     DATA_ENDPOINT is the Apps Script collector that writes to the team's
+     Google Sheet; GOOGLE_CLIENT_ID enables real Continue-with-Gmail.
+     Both are replaced with real values before publishing. */
+  var DATA_ENDPOINT = "https://script.google.com/macros/s/AKfycbwXCQNN4bvv6hfHJCJWv_JsKD25_XAfzfpnZqga2-lIQJdrRdnEHC7_ZzqOfLhbK3eP/exec";
+  var GOOGLE_CLIENT_ID = "253860942488-matfdje1nje5o3rceo7r2l8iugk7hvhq.apps.googleusercontent.com";
+  var USER_KEY = "cc23889-user";
+  var SESSION_KEY = "cc23889-session";
+  var LOGGED_KEY = "cc23889-login-logged";
+  var currentUser = null;
+  var loginMethod = "Email";
+  var gmailEmail = "";
+
+  function endpointReady() { return /^https?:\/\//.test(DATA_ENDPOINT); }
+  function googleReady() { return GOOGLE_CLIENT_ID.indexOf(".apps.googleusercontent.com") !== -1; }
+  function postData(payload, useBeacon) {
+    if (!endpointReady()) return;
+    var body = JSON.stringify(payload);
+    try {
+      if (useBeacon && navigator.sendBeacon) {
+        if (navigator.sendBeacon(DATA_ENDPOINT, new Blob([body], { type: "text/plain" }))) return;
+      }
+      fetch(DATA_ENDPOINT, {
+        method: "POST", mode: "no-cors", keepalive: true,
+        headers: { "Content-Type": "text/plain" }, body: body
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  function sessionId() {
+    var id = null;
+    try { id = sessionStorage.getItem(SESSION_KEY); } catch (e) {}
+    if (!id) {
+      id = "s-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 10);
+      try { sessionStorage.setItem(SESSION_KEY, id); } catch (e) {}
+    }
+    return id;
+  }
+  function firstAppName() {
+    var id = resolveId(location.hash.slice(1));
+    var app = APPS.filter(function (a) { return a.id === id; })[0];
+    return app ? app.name : "Home";
+  }
+  function logLogin(user, method) {
+    postData({
+      type: "login", email: user.email, name: user.name || "",
+      teamName: user.teamName, teamNumber: user.teamNumber,
+      method: method, firstApp: firstAppName(),
+      sessionId: sessionId(), device: navigator.userAgent
+    });
+    try { sessionStorage.setItem(LOGGED_KEY, user.email); } catch (e) {}
+  }
+  function showUserBox() {
+    var box = document.getElementById("userBox");
+    if (!currentUser) { box.hidden = true; return; }
+    document.getElementById("userLine").innerHTML =
+      "<b>" + currentUser.email.replace(/</g, "&lt;") + "</b><br>" +
+      (currentUser.teamName + " #" + currentUser.teamNumber).replace(/</g, "&lt;");
+    box.hidden = false;
+  }
+
+  /* Usage: seconds per app while the tab is visible, flushed in chunks. */
+  var usageSeconds = {};
+  function currentAppName() {
+    if (viewingList || !current) return "Home";
+    return current.name;
+  }
+  setInterval(function () {
+    if (!currentUser || document.visibilityState !== "visible") return;
+    var app = currentAppName();
+    usageSeconds[app] = (usageSeconds[app] || 0) + 1;
+  }, 1000);
+  function flushUsage(useBeacon) {
+    if (!currentUser) return;
+    var chunks = [];
+    Object.keys(usageSeconds).forEach(function (app) {
+      var minutes = Math.round((usageSeconds[app] / 60) * 100) / 100;
+      if (minutes >= 0.03) {
+        chunks.push({ app: app, minutes: minutes });
+        usageSeconds[app] = Math.max(0, usageSeconds[app] - minutes * 60);
+      }
+    });
+    if (!chunks.length) return;
+    postData({
+      type: "usage", email: currentUser.email,
+      teamName: currentUser.teamName, teamNumber: currentUser.teamNumber,
+      sessionId: sessionId(), chunks: chunks
+    }, useBeacon);
+  }
+  setInterval(function () { flushUsage(false); }, 60000);
+  document.addEventListener("visibilitychange", function () {
+    if (document.visibilityState === "hidden") flushUsage(false);
+  });
+  window.addEventListener("pagehide", function () { flushUsage(true); });
+
+  /* Login overlay */
+  var overlay = document.getElementById("loginOverlay");
+  var emailInput = document.getElementById("loginEmail");
+  var teamNameInput = document.getElementById("loginTeamName");
+  var teamNumberInput = document.getElementById("loginTeamNumber");
+  var gmailHint = document.getElementById("gmailHint");
+
+  function setError(input, errId, message) {
+    document.getElementById(errId).textContent = message;
+    input.setAttribute("aria-invalid", message ? "true" : "false");
+    return !message;
+  }
+  function showOverlay() {
+    overlay.hidden = false;
+    ensureGoogle();
+    emailInput.focus();
+  }
+  function finishLogin(user) {
+    currentUser = user;
+    try { localStorage.setItem(USER_KEY, JSON.stringify(user)); } catch (e) {}
+    logLogin(user, user.method);
+    overlay.hidden = true;
+    showUserBox();
+  }
+
+  document.getElementById("loginForm").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = emailInput.value.trim();
+    var teamName = teamNameInput.value.trim();
+    var teamNumber = teamNumberInput.value.trim();
+    var okEmail = setError(emailInput, "errEmail",
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Enter a valid email address.");
+    var okTeam = setError(teamNameInput, "errTeamName",
+      teamName ? "" : "Enter your team name.");
+    var okNumber = setError(teamNumberInput, "errTeamNumber",
+      /^\d+$/.test(teamNumber) ? "" : "Team number must be digits only, like 23889.");
+    if (!okEmail) { emailInput.focus(); return; }
+    if (!okTeam) { teamNameInput.focus(); return; }
+    if (!okNumber) { teamNumberInput.focus(); return; }
+    finishLogin({
+      email: email,
+      name: loginMethod === "Gmail" && email === gmailEmail ? (finishLogin.gmailName || "") : "",
+      teamName: teamName, teamNumber: teamNumber, method: loginMethod
+    });
+  });
+  emailInput.addEventListener("input", function () {
+    if (loginMethod === "Gmail" && gmailEmail && emailInput.value.trim() !== gmailEmail) loginMethod = "Email";
+  });
+
+  /* Continue with Gmail */
+  function onGoogleCredential(response) {
+    try {
+      var payload = response.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+      while (payload.length % 4) payload += "=";
+      var claims = JSON.parse(decodeURIComponent(escape(atob(payload))));
+      if (!claims.email) throw new Error("no email");
+      gmailEmail = claims.email;
+      finishLogin.gmailName = claims.name || "";
+      loginMethod = "Gmail";
+      emailInput.value = claims.email;
+      setError(emailInput, "errEmail", "");
+      gmailHint.textContent = "Signed in with Gmail as " + claims.email + ". Now add your team name and number.";
+      teamNameInput.focus();
+    } catch (err) {
+      gmailHint.textContent = "Gmail sign-in did not finish. Enter your Gmail address below instead.";
+      emailInput.focus();
+    }
+  }
+  var googleStarted = false;
+  function ensureGoogle() {
+    if (googleStarted || !googleReady()) return;
+    googleStarted = true;
+    var gsi = document.createElement("script");
+    gsi.src = "https://accounts.google.com/gsi/client";
+    gsi.async = true;
+    gsi.onload = function () {
+      try {
+        google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogleCredential });
+        var wrap = document.getElementById("googleBtnWrap");
+        google.accounts.id.renderButton(wrap,
+          { theme: "outline", size: "large", shape: "pill", text: "continue_with",
+            width: Math.min(320, wrap.clientWidth || 320) });
+        document.getElementById("gmailBtn").hidden = true;
+      } catch (e) {}
+    };
+    document.head.appendChild(gsi);
+  }
+  document.getElementById("gmailBtn").addEventListener("click", function () {
+    loginMethod = "Gmail";
+    gmailHint.textContent = "Enter your Gmail address to continue";
+    emailInput.focus();
+  });
+
+  document.getElementById("switchAccount").addEventListener("click", function () {
+    flushUsage(false);
+    currentUser = null;
+    loginMethod = "Email";
+    gmailEmail = "";
+    finishLogin.gmailName = "";
+    try {
+      localStorage.removeItem(USER_KEY);
+      sessionStorage.removeItem(LOGGED_KEY);
+      sessionStorage.removeItem(SESSION_KEY);
+    } catch (e) {}
+    emailInput.value = ""; teamNameInput.value = ""; teamNumberInput.value = "";
+    gmailHint.textContent = "";
+    showUserBox();
+    showOverlay();
+  });
+
+  /* Returning visit: no overlay, but count the login once per session. */
+  (function initLogin() {
+    var saved = null;
+    try { saved = JSON.parse(localStorage.getItem(USER_KEY) || "null"); } catch (e) {}
+    if (saved && saved.email && saved.teamName && saved.teamNumber) {
+      currentUser = saved;
+      showUserBox();
+      var alreadyLogged = false;
+      try { alreadyLogged = !!sessionStorage.getItem(LOGGED_KEY); } catch (e) {}
+      if (!alreadyLogged) logLogin(saved, "Returning");
+    } else {
+      showOverlay();
+    }
+  })();
 </script>
 </body>
 </html>
