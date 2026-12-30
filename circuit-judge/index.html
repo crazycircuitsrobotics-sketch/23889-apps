@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Circuit Judge | Crazy Circuits</title>
+<link rel="icon" type="image/png" href="../logo.png">
 <meta name="description" content="Circuit Judge — judging practice for FTC teams. Timed presentation, judge personas, portfolio-aware questions and a scorecard. Made by Crazy Circuits 23889.">
 <style>
 :root{
@@ -28,7 +29,7 @@ button{font-family:inherit;cursor:pointer}
 header.top{position:sticky;top:0;z-index:40;background:rgba(7,17,30,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top-in{max-width:1280px;margin:0 auto;padding:12px 20px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);margin-right:auto}
-.brand .mark{width:44px;height:44px;flex:none}
+.brand .mark{width:93px;height:44px;flex:none}
 .brand b{letter-spacing:.14em;font-size:17px;display:block}
 .brand span{letter-spacing:.18em;font-size:10.5px;color:var(--muted)}
 .practice-dot{color:var(--muted);font-size:13.5px}
@@ -193,7 +194,7 @@ ul.tight b{color:var(--text)}
         <div class="stat"><b>15</b><span>portfolio pages planned</span></div>
       </div>
     </div>
-    <div class="hero-art"><span class="mascot" role="img" aria-label="Circuit, the robot judge"></span></div>
+    <div class="hero-art"><span class="mascot" role="img" aria-label="Crazy Circuits 23889 logo"></span></div>
   </div>
 
   <section>
@@ -282,7 +283,7 @@ ul.tight b{color:var(--text)}
   </div>
   <div class="grid2">
     <div class="card">
-      <div style="display:flex;justify-content:center"><span class="mascot" style="width:170px" role="img" aria-label="Circuit, the robot judge"></span></div>
+      <div style="display:flex;justify-content:center"><span class="mascot" style="width:170px" role="img" aria-label="Crazy Circuits 23889 logo"></span></div>
       <p class="eyebrow" style="text-align:center" id="roomPersona"></p>
       <div class="bubble" id="speechBubble" aria-live="polite"></div>
       <div class="btnrow">
@@ -519,33 +520,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
 
 /* ---------- Mascot: Circuit, the robot judge (inline SVG) ---------- */
-const MASCOT=`<svg viewBox="0 0 240 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;height:auto;display:block">
-<circle cx="120" cy="118" r="104" fill="rgba(56,189,248,.10)"/>
-<circle cx="120" cy="118" r="104" fill="none" stroke="#1e3a56" stroke-width="2" stroke-dasharray="5 7"/>
-<line x1="120" y1="34" x2="120" y2="14" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
-<circle cx="120" cy="11" r="7" fill="#f59e0b"/>
-<rect x="52" y="34" width="136" height="112" rx="30" fill="#155e8a"/>
-<rect x="52" y="34" width="136" height="112" rx="30" fill="none" stroke="#38bdf8" stroke-width="3"/>
-<rect x="38" y="76" width="16" height="36" rx="8" fill="#0e4a6e" stroke="#38bdf8" stroke-width="2"/>
-<rect x="186" y="76" width="16" height="36" rx="8" fill="#0e4a6e" stroke="#38bdf8" stroke-width="2"/>
-<rect x="68" y="54" width="104" height="72" rx="20" fill="#07111e"/>
-<circle cx="96" cy="84" r="10" fill="#7dd3fc"/><circle cx="144" cy="84" r="10" fill="#7dd3fc"/>
-<circle cx="99" cy="81" r="3.5" fill="#fff"/><circle cx="147" cy="81" r="3.5" fill="#fff"/>
-<path d="M96 108 Q120 124 144 108" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/>
-<rect x="74" y="146" width="92" height="66" rx="20" fill="#0e4a6e" stroke="#38bdf8" stroke-width="3"/>
-<path d="M120 162 L92 148 L92 176 Z" fill="#f59e0b"/><path d="M120 162 L148 148 L148 176 Z" fill="#f59e0b"/>
-<circle cx="120" cy="162" r="8" fill="#b45309"/>
-<circle cx="120" cy="196" r="6" fill="#22c55e"/>
-<path d="M74 168 Q44 182 40 208" fill="none" stroke="#38bdf8" stroke-width="11" stroke-linecap="round"/>
-<path d="M166 164 Q196 150 202 122" fill="none" stroke="#38bdf8" stroke-width="11" stroke-linecap="round"/>
-<g transform="rotate(28 206 108)">
-<rect x="200" y="104" width="11" height="42" rx="5" fill="#92400e"/>
-<rect x="182" y="78" width="47" height="28" rx="9" fill="#b45309"/>
-<rect x="182" y="78" width="47" height="9" rx="4" fill="#f59e0b"/>
-<rect x="182" y="97" width="47" height="9" rx="4" fill="#f59e0b"/>
-</g>
-<ellipse cx="120" cy="238" rx="62" ry="9" fill="rgba(56,189,248,.18)"/>
-</svg>`;
+const MASCOT=`<img src="../logo.png" alt="Crazy Circuits #23889 logo" style="width:100%;height:auto;display:block">`;
 document.querySelectorAll(".mascot").forEach(el=>{el.innerHTML=MASCOT;});
 
 /* ---------- Data ---------- */
