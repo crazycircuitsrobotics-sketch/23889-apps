@@ -233,10 +233,8 @@
   .social-btn .mark{width:22px; height:22px; flex:none; display:flex; align-items:center; justify-content:center;
     border-radius:50%; font-weight:900; font-size:15px; line-height:1}
   .social-btn.google .mark{font-size:18px; color:#4285f4}
-  .social-btn.apple .mark{font-size:19px; color:#282e3e}
+  .social-btn.email .mark{font-size:19px; color:#282e3e}
   .social-btn.facebook .mark{background:#1877f2; color:#fff; font-family:Helvetica,Arial,sans-serif}
-  .social-btn.whatsapp .mark{color:#25d366}
-  .social-btn.whatsapp .mark svg{width:21px; height:21px; display:block}
   .login-or{display:flex; align-items:center; gap:14px; color:#586380;
     font-size:13px; font-weight:600; margin:24px 0 2px}
   .login-or::before,.login-or::after{content:""; flex:1; border-top:1px solid #e6e8f0}
@@ -330,11 +328,9 @@
         <button type="button" class="login-tab active" id="tabLogin" role="tab" aria-selected="true">Log in</button>
       </div>
       <div class="social-btns">
-        <div id="googleBtnWrap"></div>
         <button type="button" class="social-btn google" id="googleBtn"><span class="mark" aria-hidden="true">G</span> Log in with Google</button>
         <button type="button" class="social-btn facebook" data-method="Facebook"><span class="mark" aria-hidden="true">f</span> Log in with Facebook</button>
-        <button type="button" class="social-btn apple" data-method="Apple"><span class="mark" aria-hidden="true">&#63743;</span> Log in with Apple</button>
-        <button type="button" class="social-btn whatsapp" data-method="WhatsApp"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c.5 2 3 4.5 5 5l1.5-1.5 2.5 1c-.5 1.5-1.5 2-3 1.8-3.8-.5-7.3-4-7.8-7.8C6.5 7.5 7 6.5 8.5 6l1 2.5z" fill="currentColor" stroke="none"/></svg></span> Log in with WhatsApp</button>
+        <button type="button" class="social-btn email" data-method="Email"><span class="mark" aria-hidden="true">&#9993;</span> Log in with Email</button>
       </div>
       <p class="login-hint" id="socialHint" role="status"></p>
       <div class="login-or" aria-hidden="true">or email</div>
@@ -526,10 +522,10 @@
   });
   window.addEventListener("hashchange", function () {
     var id = location.hash.slice(1);
-    if (id) open(id); else home();
+    if (id && id.indexOf("id_token=") === -1) open(id); else if (!id) home();
   });
 
-  if (location.hash.length > 1) open(location.hash.slice(1));
+  if (location.hash.length > 1 && location.hash.indexOf("id_token=") === -1) open(location.hash.slice(1));
 
   /* ---------- Login + usage tracking (all apps) ----------
      DATA_ENDPOINT is the Apps Script collector that writes to the team's
@@ -640,7 +636,6 @@
   }
   function showOverlay() {
     overlay.hidden = false;
-    ensureGoogle();
     emailInput.focus();
   }
   function finishLogin(user) {
@@ -656,10 +651,8 @@
     var email = emailInput.value.trim();
     var teamName = teamNameInput.value.trim();
     var teamNumber = teamNumberInput.value.trim();
-    var isWhatsApp = loginMethod === "WhatsApp";
-    var okEmail = setError(emailInput, "errEmail", isWhatsApp
-      ? (email.replace(/\D/g, "").length >= 7 ? "" : "Enter a valid WhatsApp number, with country code.")
-      : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Enter a valid email address."));
+    var okEmail = setError(emailInput, "errEmail",
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Enter a valid email address.");
     var okTeam = setError(teamNameInput, "errTeamName",
       teamName ? "" : "Enter your team name.");
     var okNumber = setError(teamNumberInput, "errTeamNumber",
@@ -679,20 +672,14 @@
   var SOCIAL = {
     Google:   { label: "Email", type: "email", inputmode: "email",
                 placeholder: "Enter your email address", hint: "" },
-    Apple:    { label: "Email", type: "email", inputmode: "email",
-                placeholder: "Enter your email address",
-                hint: "Apple sign-in opened in a new tab. Until Apple login is connected here, add your email and team below to finish." },
     Facebook: { label: "Email", type: "email", inputmode: "email",
                 placeholder: "Enter your email address",
                 hint: "Facebook sign-in opened in a new tab. Until Facebook login is connected here, add your email and team below to finish." },
-    WhatsApp: { label: "WhatsApp number", type: "tel", inputmode: "tel",
-                placeholder: "Enter your WhatsApp number",
-                hint: "WhatsApp opened in a new tab. Until WhatsApp login is connected here, add your number and team below to finish." }
+    Email:    { label: "Email", type: "email", inputmode: "email",
+                placeholder: "Enter your email address", hint: "" }
   };
   var PROVIDER_URL = {
-    Apple: "https://appleid.apple.com/sign-in",
-    Facebook: "https://www.facebook.com/login/",
-    WhatsApp: "https://web.whatsapp.com/"
+    Facebook: "https://www.facebook.com/login/"
   };
   function setLoginMethod(method) {
     loginMethod = method;
@@ -722,11 +709,20 @@
     });
   });
 
-  /* Continue with Google: real Google sign-in (top option). The fallback
-     button is replaced by Google's own button once GIS loads. */
-  function onGoogleCredential(response) {
+  /* Log in with Google: real Google sign-in via full-page redirect
+     (the GIS popup button silently did nothing in Chrome). Google sends
+     the browser back here with an id_token in the URL hash; we read the
+     email/name from it, then the user adds team name + number. */
+  function handleGoogleReturn() {
+    if (location.hash.indexOf("id_token=") === -1) return false;
+    var params = {};
+    location.hash.replace(/^#/, "").split("&").forEach(function (pair) {
+      var i = pair.indexOf("=");
+      if (i > 0) params[pair.slice(0, i)] = decodeURIComponent(pair.slice(i + 1));
+    });
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
     try {
-      var payload = response.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+      var payload = params.id_token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
       while (payload.length % 4) payload += "=";
       var claims = JSON.parse(decodeURIComponent(escape(atob(payload))));
       if (!claims.email) throw new Error("no email");
@@ -735,35 +731,41 @@
       setLoginMethod("Google");
       emailInput.value = claims.email;
       setError(emailInput, "errEmail", "");
-      socialHint.textContent = "Signed in with Google as " + claims.email + ". Now add your team name and number.";
-      teamNameInput.focus();
-    } catch (err) {
-      socialHint.textContent = "Google sign-in did not finish. Enter your Google email below instead.";
-      emailInput.focus();
-    }
-  }
-  var googleStarted = false;
-  function ensureGoogle() {
-    if (googleStarted) return;
-    googleStarted = true;
-    var gsi = document.createElement("script");
-    gsi.src = "https://accounts.google.com/gsi/client";
-    gsi.async = true;
-    gsi.onload = function () {
       try {
-        google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogleCredential });
-        var wrap = document.getElementById("googleBtnWrap");
-        google.accounts.id.renderButton(wrap,
-          { theme: "outline", size: "large", shape: "pill", text: "signin_with",
-            width: Math.min(400, wrap.clientWidth || 400) });
-        document.getElementById("googleBtn").hidden = true;
+        var pending = JSON.parse(sessionStorage.getItem("cc23889-pending-team") || "null");
+        if (pending) {
+          teamNameInput.value = pending.teamName || "";
+          teamNumberInput.value = pending.teamNumber || "";
+          sessionStorage.removeItem("cc23889-pending-team");
+        }
       } catch (e) {}
-    };
-    document.head.appendChild(gsi);
+      socialHint.textContent = "Signed in with Google as " + claims.email + ". Now add your team name and number.";
+      overlay.hidden = false;
+      (teamNameInput.value ? teamNumberInput : teamNameInput).focus();
+      return true;
+    } catch (err) {
+      socialHint.textContent = "Google sign-in did not finish. Try again, or log in with email below.";
+      overlay.hidden = false;
+      return true;
+    }
   }
   document.getElementById("googleBtn").addEventListener("click", function () {
     setLoginMethod("Google");
-    emailInput.focus();
+    try {
+      sessionStorage.setItem("cc23889-pending-team", JSON.stringify({
+        teamName: teamNameInput.value.trim(),
+        teamNumber: teamNumberInput.value.trim()
+      }));
+    } catch (e) {}
+    var nonce = Math.random().toString(36).slice(2) + Date.now().toString(36);
+    var url = "https://accounts.google.com/o/oauth2/v2/auth" +
+      "?client_id=" + encodeURIComponent(GOOGLE_CLIENT_ID) +
+      "&redirect_uri=" + encodeURIComponent("https://crazycircuitsrobotics-sketch.github.io/23889-apps/") +
+      "&response_type=id_token" +
+      "&scope=" + encodeURIComponent("openid email profile") +
+      "&nonce=" + encodeURIComponent(nonce) +
+      "&prompt=select_account";
+    location.href = url;
   });
 
   /* Sign up / Log in tabs (Quizlet-style): same form either way. */
@@ -796,6 +798,7 @@
 
   /* Returning visit: no overlay, but count the login once per session. */
   (function initLogin() {
+    if (handleGoogleReturn()) { showUserBox(); return; }
     var saved = null;
     try { saved = JSON.parse(localStorage.getItem(USER_KEY) || "null"); } catch (e) {}
     if (saved && saved.email && saved.teamName && saved.teamNumber) {
