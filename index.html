@@ -95,7 +95,7 @@
   .search input{
     width:100%; border:none; outline:none; border-radius:8px;
     background:var(--panel-head); color:var(--text);
-    padding:9px 12px 9px 40px; font-size:14.5px;
+    padding:9px 12px 9px 40px; font-size:14.5px; font-family:inherit;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238696a0' stroke-width='2.4'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
     background-repeat:no-repeat; background-position:13px center;
   }
@@ -191,7 +191,7 @@
     color:#0b2e1a; padding:44px 40px; display:flex; flex-direction:column; gap:18px;
   }
   .login-left .big{width:min(230px,80%); height:auto; display:block}
-  .login-left h1{font-size:clamp(28px,4vw,40px); font-weight:900; line-height:1.12; margin:6px 0 0; letter-spacing:-.01em}
+  .login-left h1{font-size:clamp(26px,3.6vw,36px); font-weight:900; line-height:1.12; margin:6px 0 0; letter-spacing:-.01em; text-transform:uppercase}
   .login-left p{font-size:16px; line-height:1.55; margin:0; color:#12402a; font-weight:600}
   .login-left .login-credit{margin-top:auto; color:#12402a}
   .login-left .login-credit a{color:#0b2e1a; font-weight:800}
@@ -256,6 +256,16 @@
   }
   #switchAccount:hover{color:var(--frenzy-green)}
 
+  .lock{flex:none; font-size:13px; opacity:.65}
+  body.logged-in .lock{display:none}
+  .card .lock{position:absolute; top:14px; right:14px}
+  .card{position:relative}
+  .login-back{
+    background:none; border:none; cursor:pointer; font:inherit; font-weight:700;
+    color:#586380; padding:0 0 14px; font-size:14px;
+  }
+  .login-back:hover{color:#282e3e}
+
   /* ---------- Mobile: one pane at a time, like WhatsApp ---------- */
   @media (max-width:820px){
     .sidebar, body.collapsed .sidebar{width:100%; border-right:none}
@@ -298,7 +308,6 @@
       <button class="back" id="back" aria-label="Back to apps">&#8592;</button>
       <div class="avatar cc" id="headAvatar"><img src="logo.png" alt="Crazy Circuits #23889"></div>
       <div class="who"><b id="headTitle">Crazy Circuits 23889</b><span id="headSub">Pick an app on the left</span></div>
-      <button class="head-btn" id="reload" title="Reload app" hidden>&#8635;<span class="lbl">Reload</span></button>
     </div>
     <div class="stage" id="stage">
       <div class="welcome" id="welcome">
@@ -323,6 +332,7 @@
       <div class="login-credit">Made by Crazy Circuits 23889 · <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></div>
     </div>
     <div class="login-right">
+      <button type="button" class="login-back" id="loginBack">&larr; Back to free tools</button>
       <div class="login-tabs" role="tablist" aria-label="Log in or sign up">
         <button type="button" class="login-tab" id="tabSignup" role="tab" aria-selected="false">Sign up</button>
         <button type="button" class="login-tab active" id="tabLogin" role="tab" aria-selected="true">Log in</button>
@@ -370,7 +380,8 @@
       icon: "website",
       cls: "about",
       keywords: "about us team website",
-      url: "about-us/?v=20261230c"
+      gated: false,
+      url: "about-us/?v=20261230e"
     },
     {
       id: "simulator",
@@ -379,7 +390,8 @@
       icon: "simulator",
       cls: "sim",
       keywords: "shooter hood flywheel",
-      url: "https://crazycircuitsrobotics-sketch.github.io/23889-shootertest/?v=20261230c"
+      gated: true,
+      url: "https://crazycircuitsrobotics-sketch.github.io/23889-shootertest/?v=20261230e"
     },
     {
       id: "wordle",
@@ -388,7 +400,8 @@
       icon: "wordle",
       cls: "wordle",
       keywords: "biobuzz wordle word game bee",
-      url: "https://crazycircuitsrobotics-sketch.github.io/23889-biobuzz-wordle/?v=20261230c"
+      gated: false,
+      url: "https://crazycircuitsrobotics-sketch.github.io/23889-biobuzz-wordle/?v=20261230e"
     },
     {
       id: "circuit-judge",
@@ -397,7 +410,8 @@
       icon: "judge",
       cls: "court",
       keywords: "judging practice awards",
-      url: "circuit-judge/?v=20261230d"
+      gated: true,
+      url: "circuit-judge/?v=20261230e"
     },
     {
       id: "circuit-frenzy",
@@ -406,7 +420,8 @@
       icon: "frenzy",
       cls: "code",
       keywords: "code circuit quiz frenzy",
-      url: "code-circuit/?v=20261230c"
+      gated: true,
+      url: "code-circuit/?v=20261230e"
     }
   ];
 
@@ -420,7 +435,27 @@
   var welcome = document.getElementById("welcome");
   var frames = {};   // id -> iframe, created once and kept alive
   var current = null;
-  var viewingList = false;   // mobile: back to the app list counts as Home
+  var viewingList = false;
+  var pendingAppId = null;   // gated app waiting on login
+  var PENDING_KEY = "cc23889-pending-app";
+  function savedUser() {
+    try {
+      var u = JSON.parse(localStorage.getItem("cc23889-user") || "null");
+      return (u && u.email && u.teamName && u.teamNumber) ? u : null;
+    } catch (e) { return null; }
+  }
+  function isLoggedIn() {
+    return (typeof currentUser !== "undefined" && !!currentUser) || !!savedUser();
+  }
+  function requireLogin(id) {
+    pendingAppId = id;
+    try { sessionStorage.setItem(PENDING_KEY, id); } catch (e) {}
+    var ov = document.getElementById("loginOverlay");
+    if (ov) ov.hidden = false;
+    var email = document.getElementById("loginEmail");
+    if (email) { try { email.focus(); } catch (e) {} }
+    document.body.classList.add("open");   // mobile: show the pane behind the login
+  }   // mobile: back to the app list counts as Home
 
   APPS.forEach(function (app) {
     var b = document.createElement("button");
@@ -429,13 +464,15 @@
     b.title = app.name;
     b.innerHTML =
       '<div class="avatar ' + app.cls + '" aria-hidden="true">' + ICONS[app.icon] + "</div>" +
-      '<div class="meta"><b>' + app.name + "</b><span>" + app.sub + "</span></div>";
+      '<div class="meta"><b>' + app.name + "</b><span>" + app.sub + "</span></div>" +
+      (app.gated ? '<span class="lock" title="Login required" aria-label="Login required">&#128274;</span>' : "");
     b.addEventListener("click", function () { open(app.id); });
     list.appendChild(b);
 
     var c = document.createElement("button");
     c.className = "card " + app.cls;
     c.innerHTML =
+      (app.gated ? '<span class="lock" title="Login required" aria-label="Login required">&#128274;</span>' : "") +
       '<div class="avatar ' + app.cls + '" aria-hidden="true">' + ICONS[app.icon] + "</div>" +
       "<b>" + app.name + "</b><span>" + app.sub + "</span>";
     c.addEventListener("click", function () { open(app.id); });
@@ -446,6 +483,7 @@
     id = resolveId(id);
     var app = APPS.filter(function (a) { return a.id === id; })[0];
     if (!app) return;
+    if (app.gated && !isLoggedIn()) { requireLogin(id); return; }
     current = app;
     viewingList = false;
 
@@ -470,7 +508,6 @@
     ha.innerHTML = ICONS[app.icon];
     document.getElementById("headTitle").textContent = app.name;
     document.getElementById("headSub").textContent = app.sub;
-    document.getElementById("reload").hidden = false;
     document.title = app.name + " — Crazy Circuits 23889";
     if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
     document.body.classList.add("open");   // mobile: show the app pane
@@ -489,7 +526,6 @@
     ha.innerHTML = '<img src="logo.png" alt="Crazy Circuits #23889">';
     document.getElementById("headTitle").textContent = "Crazy Circuits 23889";
     document.getElementById("headSub").textContent = "Pick an app on the left";
-    document.getElementById("reload").hidden = true;
     document.title = "Crazy Circuits 23889 — Apps";
     history.replaceState(null, "", location.pathname + location.search);
     document.body.classList.remove("open");
@@ -509,9 +545,6 @@
   document.getElementById("back").addEventListener("click", function () {
     document.body.classList.remove("open");  // mobile: back to the list, app keeps running
     viewingList = true;
-  });
-  document.getElementById("reload").addEventListener("click", function () {
-    if (current && frames[current.id]) frames[current.id].src = current.url;
   });
   document.getElementById("search").addEventListener("input", function (e) {
     var q = e.target.value.trim().toLowerCase();
@@ -565,7 +598,7 @@
     return id;
   }
   function firstAppName() {
-    var id = resolveId(location.hash.slice(1));
+    var id = pendingAppId || resolveId(location.hash.slice(1));
     var app = APPS.filter(function (a) { return a.id === id; })[0];
     return app ? app.name : "Home";
   }
@@ -580,6 +613,7 @@
   }
   function showUserBox() {
     var box = document.getElementById("userBox");
+    document.body.classList.toggle("logged-in", !!currentUser);
     if (!currentUser) { box.hidden = true; return; }
     document.getElementById("userLine").innerHTML =
       "<b>" + currentUser.email.replace(/</g, "&lt;") + "</b><br>" +
@@ -644,6 +678,11 @@
     logLogin(user, user.method);
     overlay.hidden = true;
     showUserBox();
+    var next = pendingAppId;
+    if (!next) { try { next = sessionStorage.getItem(PENDING_KEY); } catch (e) {} }
+    pendingAppId = null;
+    try { sessionStorage.removeItem(PENDING_KEY); } catch (e) {}
+    if (next) open(next);
   }
 
   document.getElementById("loginForm").addEventListener("submit", function (e) {
@@ -781,6 +820,12 @@
   tabSignup.addEventListener("click", function () { setTab(true); });
   tabLogin.addEventListener("click", function () { setTab(false); });
 
+  document.getElementById("loginBack").addEventListener("click", function () {
+    overlay.hidden = true;
+    pendingAppId = null;
+    try { sessionStorage.removeItem(PENDING_KEY); } catch (e) {}
+    if (!current) home();
+  });
   document.getElementById("switchAccount").addEventListener("click", function () {
     flushUsage(false);
     currentUser = null;
@@ -798,18 +843,30 @@
 
   /* Returning visit: no overlay, but count the login once per session. */
   (function initLogin() {
+    /* Restore a gated app requested before a Google redirect. */
+    if (!pendingAppId) {
+      try { pendingAppId = sessionStorage.getItem(PENDING_KEY); } catch (e) {}
+    }
     if (handleGoogleReturn()) { showUserBox(); return; }
-    var saved = null;
-    try { saved = JSON.parse(localStorage.getItem(USER_KEY) || "null"); } catch (e) {}
-    if (saved && saved.email && saved.teamName && saved.teamNumber) {
+    var saved = savedUser();
+    if (saved) {
       currentUser = saved;
       showUserBox();
       var alreadyLogged = false;
       try { alreadyLogged = !!sessionStorage.getItem(LOGGED_KEY); } catch (e) {}
       if (!alreadyLogged) logLogin(saved, "Returning");
-    } else {
+      if (pendingAppId && !current) {
+        var next = pendingAppId;
+        pendingAppId = null;
+        try { sessionStorage.removeItem(PENDING_KEY); } catch (e) {}
+        open(next);
+      }
+    } else if (pendingAppId) {
+      /* Deep link straight to a gated app: login first.
+         Our Website and Wordle need no login. */
       showOverlay();
     }
+    /* Otherwise: browse freely — login appears only for the gated apps. */
   })();
 </script>
 </body>
