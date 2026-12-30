@@ -212,15 +212,21 @@
     background:linear-gradient(180deg,var(--lime),var(--frenzy-green)); color:#06283d;
   }
   .login-btn:hover{filter:brightness(1.06)}
-  .gmail-btn{
+  .social-btns{display:flex; flex-direction:column; gap:10px; margin-top:18px}
+  .social-btn{
     width:100%; border:1px solid var(--border); border-radius:999px; cursor:pointer; font-family:inherit;
     padding:13px 22px; font-size:15.5px; font-weight:700; background:var(--panel); color:var(--text);
     display:flex; align-items:center; justify-content:center; gap:10px;
   }
-  .gmail-btn:hover{background:var(--hover)}
-  .gmail-btn .g{font-weight:900; font-size:18px; color:var(--green)}
-  #googleBtnWrap{display:flex; justify-content:center}
-  #googleBtnWrap:empty{display:none}
+  .social-btn:hover{filter:brightness(1.12)}
+  .social-btn .mark{width:22px; height:22px; flex:none; display:flex; align-items:center; justify-content:center;
+    border-radius:50%; font-weight:900; font-size:15px; line-height:1}
+  .social-btn.apple{background:#000; color:#fff; border-color:#000}
+  .social-btn.apple .mark{font-size:19px}
+  .social-btn.facebook{background:#1877f2; color:#fff; border-color:#1877f2}
+  .social-btn.facebook .mark{background:#fff; color:#1877f2; font-family:Helvetica,Arial,sans-serif}
+  .social-btn.whatsapp{background:#25d366; color:#06283d; border-color:#25d366}
+  .social-btn.whatsapp .mark svg{width:20px; height:20px; display:block}
   .login-or{display:flex; align-items:center; gap:12px; color:var(--muted);
     font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; margin:18px 0 4px}
   .login-or::before,.login-or::after{content:""; flex:1; border-top:1px solid var(--border)}
@@ -296,15 +302,17 @@
   <div class="login-card">
     <img class="big" src="logo.png" alt="Crazy Circuits #23889">
     <div class="eyebrow">Crazy Circuits 23889 Apps</div>
-    <h1 id="loginTitle">Welcome to Crazy Circuits 23889 Apps</h1>
+    <h1 id="loginTitle">Welcome to Crazy Circuits 23889 Free Resources</h1>
     <p class="login-sub">Free FTC tools for any team. Tell us who you are so we can keep improving them.</p>
-    <p class="login-notice"><b>What we collect:</b> your email, team name and team number, every login, and the time you spend in each app. Crazy Circuits 23889 collects this to see who is using our tools. <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></p>
-    <div id="googleBtnWrap"></div>
-    <button type="button" class="gmail-btn" id="gmailBtn"><span class="g" aria-hidden="true">G</span> Continue with Gmail</button>
-    <p class="login-hint" id="gmailHint" role="status"></p>
+    <div class="social-btns">
+      <button type="button" class="social-btn apple" data-method="Apple"><span class="mark" aria-hidden="true">&#63743;</span> Continue with Apple</button>
+      <button type="button" class="social-btn facebook" data-method="Facebook"><span class="mark" aria-hidden="true">f</span> Continue with Facebook</button>
+      <button type="button" class="social-btn whatsapp" data-method="WhatsApp"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5c.5 2 3 4.5 5 5l1.5-1.5 2.5 1c-.5 1.5-1.5 2-3 1.8-3.8-.5-7.3-4-7.8-7.8C6.5 7.5 7 6.5 8.5 6l1 2.5z" fill="currentColor" stroke="none"/></svg></span> Continue with WhatsApp</button>
+    </div>
+    <p class="login-hint" id="socialHint" role="status"></p>
     <div class="login-or" aria-hidden="true">or</div>
     <form id="loginForm" novalidate>
-      <label for="loginEmail">Email</label>
+      <label for="loginEmail" id="loginEmailLabel">Email</label>
       <input id="loginEmail" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" aria-describedby="errEmail" required>
       <p class="login-err" id="errEmail" role="alert"></p>
       <label for="loginTeamName">Team name</label>
@@ -315,7 +323,7 @@
       <p class="login-err" id="errTeamNumber" role="alert"></p>
       <button type="submit" class="login-btn">Continue</button>
     </form>
-    <div class="login-credit">Made by Crazy Circuits 23889</div>
+    <div class="login-credit">Made by Crazy Circuits 23889 · <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></div>
   </div>
 </div>
 
@@ -498,19 +506,16 @@
 
   /* ---------- Login + usage tracking (all apps) ----------
      DATA_ENDPOINT is the Apps Script collector that writes to the team's
-     Google Sheet; GOOGLE_CLIENT_ID enables real Continue-with-Gmail.
-     Both are replaced with real values before publishing. */
+     Google Sheet. Login method (Email/Apple/Facebook/WhatsApp) is recorded
+     with each login. */
   var DATA_ENDPOINT = "https://script.google.com/macros/s/AKfycbwXCQNN4bvv6hfHJCJWv_JsKD25_XAfzfpnZqga2-lIQJdrRdnEHC7_ZzqOfLhbK3eP/exec";
-  var GOOGLE_CLIENT_ID = "253860942488-matfdje1nje5o3rceo7r2l8iugk7hvhq.apps.googleusercontent.com";
   var USER_KEY = "cc23889-user";
   var SESSION_KEY = "cc23889-session";
   var LOGGED_KEY = "cc23889-login-logged";
   var currentUser = null;
   var loginMethod = "Email";
-  var gmailEmail = "";
 
   function endpointReady() { return /^https?:\/\//.test(DATA_ENDPOINT); }
-  function googleReady() { return GOOGLE_CLIENT_ID.indexOf(".apps.googleusercontent.com") !== -1; }
   function postData(payload, useBeacon) {
     if (!endpointReady()) return;
     var body = JSON.stringify(payload);
@@ -595,7 +600,8 @@
   var emailInput = document.getElementById("loginEmail");
   var teamNameInput = document.getElementById("loginTeamName");
   var teamNumberInput = document.getElementById("loginTeamNumber");
-  var gmailHint = document.getElementById("gmailHint");
+  var socialHint = document.getElementById("socialHint");
+  var emailLabel = document.getElementById("loginEmailLabel");
 
   function setError(input, errId, message) {
     document.getElementById(errId).textContent = message;
@@ -604,7 +610,6 @@
   }
   function showOverlay() {
     overlay.hidden = false;
-    ensureGoogle();
     emailInput.focus();
   }
   function finishLogin(user) {
@@ -620,8 +625,10 @@
     var email = emailInput.value.trim();
     var teamName = teamNameInput.value.trim();
     var teamNumber = teamNumberInput.value.trim();
-    var okEmail = setError(emailInput, "errEmail",
-      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Enter a valid email address.");
+    var isWhatsApp = loginMethod === "WhatsApp";
+    var okEmail = setError(emailInput, "errEmail", isWhatsApp
+      ? (email.replace(/\D/g, "").length >= 7 ? "" : "Enter a valid WhatsApp number, with country code.")
+      : (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? "" : "Enter a valid email address."));
     var okTeam = setError(teamNameInput, "errTeamName",
       teamName ? "" : "Enter your team name.");
     var okNumber = setError(teamNumberInput, "errTeamNumber",
@@ -631,71 +638,59 @@
     if (!okNumber) { teamNumberInput.focus(); return; }
     finishLogin({
       email: email,
-      name: loginMethod === "Gmail" && email === gmailEmail ? (finishLogin.gmailName || "") : "",
+      name: "",
       teamName: teamName, teamNumber: teamNumber, method: loginMethod
     });
   });
-  emailInput.addEventListener("input", function () {
-    if (loginMethod === "Gmail" && gmailEmail && emailInput.value.trim() !== gmailEmail) loginMethod = "Email";
-  });
-
-  /* Continue with Gmail */
-  function onGoogleCredential(response) {
-    try {
-      var payload = response.credential.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
-      while (payload.length % 4) payload += "=";
-      var claims = JSON.parse(decodeURIComponent(escape(atob(payload))));
-      if (!claims.email) throw new Error("no email");
-      gmailEmail = claims.email;
-      finishLogin.gmailName = claims.name || "";
-      loginMethod = "Gmail";
-      emailInput.value = claims.email;
-      setError(emailInput, "errEmail", "");
-      gmailHint.textContent = "Signed in with Gmail as " + claims.email + ". Now add your team name and number.";
-      teamNameInput.focus();
-    } catch (err) {
-      gmailHint.textContent = "Gmail sign-in did not finish. Enter your Gmail address below instead.";
-      emailInput.focus();
+  /* Continue with Apple / Facebook / WhatsApp: picks the account type,
+     then the form collects that account's email (or WhatsApp number)
+     plus team name and number. Method is recorded in the sheet. */
+  var SOCIAL = {
+    Apple:    { label: "Apple ID email", type: "email", inputmode: "email",
+                placeholder: "you@icloud.com",
+                hint: "Enter the email on your Apple ID, plus your team name and number." },
+    Facebook: { label: "Facebook email", type: "email", inputmode: "email",
+                placeholder: "you@example.com",
+                hint: "Enter the email on your Facebook account, plus your team name and number." },
+    WhatsApp: { label: "WhatsApp number", type: "tel", inputmode: "tel",
+                placeholder: "+1 555 123 4567",
+                hint: "Enter your WhatsApp number with country code, plus your team name and number." }
+  };
+  function setLoginMethod(method) {
+    loginMethod = method;
+    var cfg = SOCIAL[method];
+    if (cfg) {
+      emailLabel.textContent = cfg.label;
+      emailInput.type = cfg.type;
+      emailInput.setAttribute("inputmode", cfg.inputmode);
+      emailInput.placeholder = cfg.placeholder;
+      socialHint.textContent = cfg.hint;
+    } else {
+      emailLabel.textContent = "Email";
+      emailInput.type = "email";
+      emailInput.setAttribute("inputmode", "email");
+      emailInput.placeholder = "you@example.com";
+      socialHint.textContent = "";
     }
+    setError(emailInput, "errEmail", "");
   }
-  var googleStarted = false;
-  function ensureGoogle() {
-    if (googleStarted || !googleReady()) return;
-    googleStarted = true;
-    var gsi = document.createElement("script");
-    gsi.src = "https://accounts.google.com/gsi/client";
-    gsi.async = true;
-    gsi.onload = function () {
-      try {
-        google.accounts.id.initialize({ client_id: GOOGLE_CLIENT_ID, callback: onGoogleCredential });
-        var wrap = document.getElementById("googleBtnWrap");
-        google.accounts.id.renderButton(wrap,
-          { theme: "outline", size: "large", shape: "pill", text: "continue_with",
-            width: Math.min(320, wrap.clientWidth || 320) });
-        document.getElementById("gmailBtn").hidden = true;
-      } catch (e) {}
-    };
-    document.head.appendChild(gsi);
-  }
-  document.getElementById("gmailBtn").addEventListener("click", function () {
-    loginMethod = "Gmail";
-    gmailHint.textContent = "Enter your Gmail address to continue";
-    emailInput.focus();
+  Array.prototype.forEach.call(document.querySelectorAll(".social-btn"), function (btn) {
+    btn.addEventListener("click", function () {
+      setLoginMethod(btn.getAttribute("data-method"));
+      emailInput.focus();
+    });
   });
 
   document.getElementById("switchAccount").addEventListener("click", function () {
     flushUsage(false);
     currentUser = null;
-    loginMethod = "Email";
-    gmailEmail = "";
-    finishLogin.gmailName = "";
+    setLoginMethod("Email");
     try {
       localStorage.removeItem(USER_KEY);
       sessionStorage.removeItem(LOGGED_KEY);
       sessionStorage.removeItem(SESSION_KEY);
     } catch (e) {}
     emailInput.value = ""; teamNameInput.value = ""; teamNumberInput.value = "";
-    gmailHint.textContent = "";
     showUserBox();
     showOverlay();
   });
