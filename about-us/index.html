@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Crazy Circuits 23889</title>
+<link rel="icon" type="image/png" href="../logo.png">
 <meta name="claude:search" content="Website for Crazy Circuits, FIRST Tech Challenge robotics team 23889. Visitors can read team, coach and mentor bios, follow the robot build timeline, and see outreach, sponsors and how to join FIRST. Black page with neon green circuit graphics and a menu across the top.">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -11,7 +12,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Manrope,sans-serif;color:#fff;background:radial-gradient(circle at top,var(--green),#05371f 45%,var(--black) 90%) fixed;min-height:100vh;line-height:1.6}
 header{display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;align-items:center;padding:1.5rem 5%}
-.logo{font:1.5rem "Chakra Petch",sans-serif}
+.logo img{height:46px;width:auto;display:block}
 nav{display:flex;gap:.3rem;padding:.35rem;border:1px solid #fff3;border-radius:99px;background:#0006}
 nav a{color:#fff;text-decoration:none;padding:.4rem 1.1rem;border-radius:99px}
 nav a.on,nav a:hover{background:var(--light);color:#000}
@@ -81,18 +82,14 @@ pre{font:1rem monospace;color:var(--light);min-height:6.5em;white-space:pre-wrap
 <body>
 <div id="glow"></div><div id="swatches" aria-label="Change colors"></div>
 <header>
-  <div class="logo" id="logo"></div>
+  <div class="logo"><img src="../logo.png" alt="Crazy Circuits #23889 logo"></div>
   <nav><a href="#team">Team</a><a href="#about">About</a><a href="#robot">Robot</a><a href="#code">Code &amp; CAD</a><a href="#timeline">Timeline</a><a href="#outreach">Outreach</a><a href="#sponsors">Sponsors</a><a href="#first">Join FIRST</a><a href="#contact">Contact</a></nav>
 </header>
 <main>
   <section id="team">
     <div class="hero">
       <div><h1>Crazy<br>Circuits</h1><p>Team 23889. Meet the students, coaches and mentors behind our robots.</p></div>
-      <svg id="chip" viewBox="0 0 240 240" role="img" aria-label="Circuit chip" fill="none" stroke-width="3">
-        <path class="trace" d="M70 85H30V35M70 120H15M70 155H40V205M170 85H205V45M170 120H225M170 155H195V210M95 70V20M145 70V30M95 170V220M145 170V210"/><path class="pulse" d="M70 85H30V35M70 120H15M70 155H40V205M170 85H205V45M170 120H225M170 155H195V210M95 70V20M145 70V30M95 170V220M145 170V210"/>
-        <g class="pads"><circle cx="30" cy="35" r="6"/><circle cx="15" cy="120" r="6"/><circle cx="40" cy="205" r="6"/><circle cx="205" cy="45" r="6"/><circle cx="225" cy="120" r="6"/><circle cx="195" cy="210" r="6"/><circle cx="95" cy="20" r="6"/><circle cx="145" cy="30" r="6"/><circle cx="95" cy="220" r="6"/><circle cx="145" cy="210" r="6"/><rect x="70" y="70" width="100" height="100" rx="8"/></g>
-        <path class="bolt" d="M128 85L100 125H118L110 156L142 112H123Z"/>
-      </svg>
+      <img id="chip" src="../logo.png" alt="Crazy Circuits #23889 logo">
     </div>
     <p>Tap a card to read the full bio.</p><h2>Team members</h2><div class="grid" id="members"></div>
     <h2>Student coaches</h2><div class="grid" id="coaches"></div>
@@ -261,7 +258,7 @@ function cards(list, id, role){
 cards(MEMBERS, "members", "Team member");
 cards(COACHES, "coaches", "Student coach");
 cards(MENTORS, "mentors", "Mentor");
-$("logo").textContent = document.title = TEAM_NAME;
+document.title = TEAM_NAME;
 $("desc").textContent = DESCRIPTION;
 ACHIEVEMENTS.forEach(t => el("li", t, $("wins")));
 GOALS.forEach(g => {
