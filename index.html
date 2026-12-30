@@ -153,6 +153,25 @@
     background-attachment:fixed;
   }
   .eyebrow{font-family:var(--mono); font-size:12px; letter-spacing:.18em; text-transform:uppercase; font-weight:700; color:var(--frenzy-green)}
+  /* Subtle corner glows on home, like the login page background */
+  .welcome::before,.welcome::after{
+    content:""; position:absolute; border-radius:50%; pointer-events:none; z-index:0;
+    filter:blur(80px); will-change:transform,opacity;
+  }
+  .welcome::before{
+    width:42vmax; height:42vmax; right:-18vmax; top:-22vmax;
+    background:radial-gradient(circle,rgba(98,217,107,.38),rgba(62,217,122,.12) 55%,transparent 72%);
+    animation:loginGlowA 30s ease-in-out infinite alternate;
+  }
+  .welcome::after{
+    width:38vmax; height:38vmax; left:-16vmax; bottom:-20vmax;
+    background:radial-gradient(circle,rgba(34,211,238,.30),rgba(184,241,105,.10) 55%,transparent 72%);
+    animation:loginGlowB 36s ease-in-out infinite alternate;
+  }
+  .welcome>*{position:relative; z-index:1}
+  @media (prefers-reduced-motion:reduce){
+    .welcome::before,.welcome::after{animation:none}
+  }
   .welcome.hide{display:none}
   .welcome .big{width:min(340px,80vw); height:auto}
   .welcome h1{font-size:clamp(30px,4.5vw,44px); font-weight:900; text-transform:uppercase; letter-spacing:-.01em; line-height:1.05}
