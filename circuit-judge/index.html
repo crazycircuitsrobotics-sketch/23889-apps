@@ -1,0 +1,1388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Circuit Judge | Crazy Circuits</title>
+<meta name="description" content="Circuit Judge — judging practice for FTC teams. Timed presentation, judge personas, portfolio-aware questions and a scorecard. Made by Crazy Circuits 23889.">
+<style>
+:root{
+  --bg:#07111e; --bg2:#0a1728; --panel:#0e1e33; --panel2:#0b1a2e; --line:#1e3a56;
+  --text:#f2f7fc; --muted:#9fb3c8; --cyan:#38bdf8; --cyan2:#7dd3fc; --orange:#f59e0b;
+  --green:#22c55e; --red:#f87171; --radius:18px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,Helvetica,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--text);background:
+  radial-gradient(900px 500px at 85% -5%,rgba(56,189,248,.16),transparent 60%),
+  radial-gradient(700px 500px at -10% 30%,rgba(56,189,248,.08),transparent 60%),
+  linear-gradient(rgba(56,189,248,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(56,189,248,.045) 1px,transparent 1px),
+  linear-gradient(180deg,var(--bg2),var(--bg));
+  background-size:auto,auto,34px 34px,34px 34px,auto;min-height:100vh}
+a{color:var(--cyan2)}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px 48px}
+header.top{position:sticky;top:0;z-index:40;background:rgba(7,17,30,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1280px;margin:0 auto;padding:12px 20px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);margin-right:auto}
+.brand .mark{width:44px;height:44px;flex:none}
+.brand b{letter-spacing:.14em;font-size:17px;display:block}
+.brand span{letter-spacing:.18em;font-size:10.5px;color:var(--muted)}
+.practice-dot{color:var(--muted);font-size:13.5px}
+.practice-dot i{color:var(--green);font-style:normal}
+nav.tools{max-width:1280px;margin:0 auto;padding:10px 20px 12px;display:flex;gap:8px;flex-wrap:wrap}
+nav.tools a,nav.tools button{background:transparent;border:1px solid transparent;color:var(--muted);
+  padding:8px 16px;border-radius:999px;font-size:14.5px;font-weight:600;text-decoration:none}
+nav.tools a:hover,nav.tools button:hover{color:var(--text);border-color:var(--line)}
+nav.tools a.active{background:linear-gradient(180deg,var(--cyan2),var(--cyan));color:#06283d}
+.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);font-size:12px;font-weight:700;margin:0 0 10px}
+h1{font-size:clamp(34px,5.2vw,58px);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 12px;letter-spacing:-.01em}
+h3{margin:0 0 8px}
+p.lead{color:var(--muted);font-size:17px;line-height:1.6;max-width:640px}
+section{padding:44px 0 8px}
+.view{display:none}
+.view.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center;padding-top:52px}
+.hero-art{background:linear-gradient(160deg,rgba(56,189,248,.14),rgba(14,30,51,.6));border:1px solid var(--line);
+  border-radius:26px;padding:28px;display:flex;align-items:center;justify-content:center;min-height:340px}
+.hero-art .mascot{display:block;width:min(320px,80%)}
+.hero-art svg{width:100%;height:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,var(--cyan2),var(--cyan));
+  color:#06283d;border:none;border-radius:999px;padding:13px 24px;font-size:15.5px;font-weight:700;text-decoration:none}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--cyan2);border:1px solid var(--line)}
+.btn.ghost:hover{border-color:var(--cyan)}
+.btn.small{padding:9px 16px;font-size:14px}
+.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px}
+.stat b{font-size:30px;display:block;color:var(--cyan2)}
+.stat span{color:var(--muted);font-size:13.5px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.muted{color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+.tabs button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;
+  padding:9px 18px;font-weight:600;font-size:14.5px}
+.tabs button.active{background:linear-gradient(180deg,var(--cyan2),var(--cyan));color:#06283d;border-color:transparent}
+.award-panel{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+.award-panel .art{display:flex;justify-content:center}
+.award-panel .art .mascot{display:block;width:min(220px,70%)}
+.award-panel .art svg{width:100%;height:auto}
+.stepnum{color:var(--orange);font-weight:800;letter-spacing:.1em;font-size:13px}
+label.f{display:block;font-weight:600;font-size:14.5px;margin:18px 0 7px}
+label.f:first-child{margin-top:0}
+input[type=text],input[type=number],select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);
+  color:var(--text);border-radius:12px;padding:12px 14px;font-size:15px;font-family:inherit}
+textarea{resize:vertical;min-height:74px;line-height:1.5}
+.helper{color:var(--muted);font-size:13px;margin-top:6px}
+.dropzone{border:2px dashed var(--line);border-radius:16px;padding:30px 18px;text-align:center;color:var(--muted)}
+.dropzone:hover,.dropzone.drag{border-color:var(--cyan);color:var(--text)}
+details.checker{margin-top:18px;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+details.checker summary{cursor:pointer;font-weight:700}
+.privacy{margin-top:16px;background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.35);
+  border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.55}
+.banner{background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.5);border-radius:14px;
+  padding:14px 18px;margin-bottom:18px;display:flex;gap:14px;align-items:flex-start;justify-content:space-between}
+.banner b{color:var(--orange)}
+.room-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:26px 0 18px}
+.pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:9px 18px;font-weight:600;font-size:14px}
+.bubble{background:var(--panel2);border:1px solid var(--line);border-radius:18px;padding:18px;font-size:17px;line-height:1.55;position:relative}
+.bubble:before{content:"";position:absolute;left:44px;top:-9px;width:16px;height:16px;background:var(--panel2);
+  border-left:1px solid var(--line);border-top:1px solid var(--line);transform:rotate(45deg)}
+.timer{font-size:clamp(64px,10vw,104px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1;text-align:center;letter-spacing:.01em}
+.timer.low{color:var(--orange)} .timer.done{color:var(--red)}
+.tlabel{text-align:center;letter-spacing:.3em;color:var(--muted);font-weight:700;font-size:12px;margin:6px 0 14px}
+.progress{height:10px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--cyan2));width:100%;transition:width .3s linear}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:8px 15px;font-weight:600;font-size:14px}
+.chip.active{background:var(--cyan);color:#06283d;border-color:transparent}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.metric{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
+.metric b{font-size:24px;display:block}
+.metric span{color:var(--muted);font-size:12.5px}
+video.cam{width:100%;border-radius:14px;border:1px solid var(--line);background:#000;display:none;margin-top:12px}
+.err{color:var(--red);font-weight:600;min-height:22px}
+.scorewrap{display:grid;grid-template-columns:auto 1fr;gap:30px;align-items:center}
+.scorecircle{width:190px;height:190px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 50% 35%,rgba(56,189,248,.25),var(--panel2) 70%);border:3px solid var(--cyan)}
+.scorecircle b{font-size:58px;line-height:1}
+.scorecircle span{color:var(--muted)}
+.bar-row{display:grid;grid-template-columns:110px 1fr 48px;gap:12px;align-items:center;margin:9px 0;font-size:14.5px}
+.bar{height:12px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--green))}
+.budget-row{display:grid;grid-template-columns:1fr 110px 52px;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.budget-row:last-child{border-bottom:none}
+.stack{display:flex;height:34px;border-radius:12px;overflow:hidden;border:1px solid var(--line);margin:14px 0;background:var(--panel2)}
+.stack i{display:block;height:100%;transition:width .25s ease}
+.flash{perspective:1200px;max-width:760px;margin:0 auto}
+.flash-in{position:relative;min-height:300px;transition:transform .5s;transform-style:preserve-3d;cursor:pointer}
+.flash.flipped .flash-in{transform:rotateY(180deg)}
+.flash-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:34px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.flash-back{transform:rotateY(180deg)}
+.flash-face .q{font-size:clamp(20px,3vw,27px);font-weight:700;line-height:1.4}
+.qrow{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:13px 4px;border-bottom:1px solid var(--line)}
+.qrow p{margin:0;line-height:1.5}
+.topic-h{margin:30px 0 6px;color:var(--cyan2)}
+.modal{position:fixed;inset:0;background:rgba(3,8,15,.75);display:none;align-items:center;justify-content:center;z-index:60;padding:18px}
+.modal.on{display:flex}
+.modal-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;max-width:640px;width:100%;
+  max-height:88vh;overflow:auto;padding:30px;position:relative}
+.modal-x{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--muted);font-size:26px;line-height:1}
+footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 8px;color:var(--muted);text-align:center;font-size:14px}
+.radar-wrap{display:flex;justify-content:center}
+ul.tight{margin:8px 0;padding-left:20px;line-height:1.65;color:var(--muted)}
+ul.tight b{color:var(--text)}
+@media(max-width:900px){
+  .hero,.grid2,.award-panel,.scorewrap{grid-template-columns:1fr}
+  .grid3,.grid4{grid-template-columns:1fr 1fr}
+  .stats,.metrics{grid-template-columns:1fr 1fr}
+  .scorewrap{justify-items:center;text-align:center}
+}
+@media(max-width:560px){.grid3,.grid4{grid-template-columns:1fr}.budget-row{grid-template-columns:1fr 92px 46px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#overview" aria-label="Circuit Judge — go to overview">
+      <span class="mark mascot" aria-hidden="true"></span>
+      <span><b>CIRCUIT JUDGE</b><span>CRAZY CIRCUITS · FTC #23889</span></span>
+    </a>
+    <span class="practice-dot"><i>●</i> Practice platform</span>
+    <button class="btn ghost small" id="howBtn" type="button">How it works</button>
+  </div>
+  <nav class="tools" aria-label="Circuit tools">
+    <a href="#overview" data-nav="overview">Overview</a>
+    <a href="#setup" data-nav="setup">Setup</a>
+    <a href="#budget" data-nav="budget">Page Budget</a>
+    <a href="#portfolio" data-nav="portfolio">Portfolio Review</a>
+    <a href="#flashcards" data-nav="flashcards">Practice Library</a>
+    <button type="button" id="aiBtn">FTC AI Assistant</button>
+  </nav>
+</header>
+
+<main class="wrap">
+
+<!-- ============ OVERVIEW ============ -->
+<div class="view" id="view-overview">
+  <div class="hero">
+    <div>
+      <p class="eyebrow">Judging practice, rehearsed like a match</p>
+      <h1>Walk into judging ready for every follow-up.</h1>
+      <p class="lead">Circuit Judge turns your portfolio into a live rehearsal: timed presentation, judge personas, portfolio-aware questions and a scorecard that tells you exactly what to fix next.</p>
+      <div class="btnrow">
+        <a class="btn" href="#setup">Start a practice session →</a>
+        <a class="btn ghost" href="#flashcards" data-goto-bank>Explore the question bank</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>510</b><span>judge questions</span></div>
+        <div class="stat"><b>7</b><span>judge personas</span></div>
+        <div class="stat"><b>5 + 5</b><span>strict interview timing</span></div>
+        <div class="stat"><b>15</b><span>portfolio pages planned</span></div>
+      </div>
+    </div>
+    <div class="hero-art"><span class="mascot" role="img" aria-label="Circuit, the robot judge"></span></div>
+  </div>
+
+  <section>
+    <p class="eyebrow">Award showcase</p>
+    <h2>Aim at the award you want to win</h2>
+    <p class="lead">Pick a target in setup and Circuit biases its questions and feedback toward that award's evidence.</p>
+    <div class="tabs" id="awardTabs" role="tablist" aria-label="Award showcase"></div>
+    <div class="card award-panel">
+      <div><h3 id="awardTitle"></h3><p class="muted" id="awardBody" style="line-height:1.65"></p>
+      <p><a href="#budget">Plan your 15 pages →</a></p></div>
+      <div class="art"><span class="mascot" aria-hidden="true"></span></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">How a session flows</p>
+    <h2>From portfolio to scorecard in four steps</h2>
+    <div class="grid4">
+      <div class="card"><p class="stepnum">01</p><h3>Configure</h3><p class="muted">Team number, target award, mode and judge persona. Upload or paste your portfolio so questions use your evidence.</p></div>
+      <div class="card"><p class="stepnum">02</p><h3>Present</h3><p class="muted">A strict five-minute timer with live transcript, speaker tracking and delivery metrics.</p></div>
+      <div class="card"><p class="stepnum">03</p><h3>Answer</h3><p class="muted">Portfolio-aware follow-ups from your chosen persona, spoken aloud by Circuit.</p></div>
+      <div class="card"><p class="stepnum">04</p><h3>Improve</h3><p class="muted">A scored debrief with strengths, gaps, a full transcript and a downloadable report.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Practice tools</p>
+    <h2>Everything around the interview, too</h2>
+    <div class="grid3">
+      <div class="card"><h3>Page Budget</h3><p class="muted">Plan the cover + 15 content pages across six sections with a live stacked bar.</p><p><a href="#budget">Open page budget →</a></p></div>
+      <div class="card"><h3>Portfolio Review</h3><p class="muted">Paste sections and see award-pillar coverage, strengths and the gaps judges will probe.</p><p><a href="#portfolio">Review portfolio →</a></p></div>
+      <div class="card"><h3>Practice Library</h3><p class="muted">510 questions to browse, plus Stump the Team flashcards for quick drills.</p><p><a href="#flashcards">Browse the library →</a></p></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ SETUP ============ -->
+<div class="view" id="view-setup">
+  <section>
+    <p class="eyebrow">Session configuration</p>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap">
+      <h2>Set up your practice</h2>
+      <a class="btn ghost small" href="#flashcards" data-goto-bank>▤ Browse question bank</a>
+    </div>
+    <div id="firstQBanner"></div>
+    <div class="grid2">
+      <div class="card">
+        <h3>⌘ Team settings</h3>
+        <p class="muted">Configure your judging session.</p>
+        <label class="f" for="teamNumber">FTC team number</label>
+        <input type="text" id="teamNumber" inputmode="numeric" placeholder="e.g. 23889" autocomplete="off">
+        <p class="helper">Labels your practice session and scorecard. Nothing is sent or stored anywhere.</p>
+        <label class="f" for="targetAward">Target award</label>
+        <select id="targetAward"></select>
+        <label class="f" for="practiceMode">Practice mode</label>
+        <select id="practiceMode">
+          <option value="presentation">5-Minute Presentation</option>
+          <option value="qa">5-Minute Judge Q&amp;A</option>
+          <option value="pit">5-Minute Pit Timer · Voice Simulator</option>
+          <option value="strict">Strict 5 + 5 · Presentation &amp; Q&amp;A</option>
+        </select>
+        <label class="f" for="persona">Judge persona</label>
+        <select id="persona"></select>
+        <p class="helper" id="personaDesc"></p>
+        <label class="f" for="voiceSel">Circuit's voice</label>
+        <div style="display:flex;gap:10px">
+          <select id="voiceSel" style="flex:1"></select>
+          <button class="btn ghost small" id="voicePreview" type="button">▷ Preview</button>
+        </div>
+      </div>
+      <div class="card" id="portfolioCardSetup"></div>
+    </div>
+    <div style="text-align:right;margin-top:20px">
+      <p class="err" id="setupErr" role="alert"></p>
+      <button class="btn" id="enterRoom" type="button" style="font-size:17px;padding:16px 32px">Enter practice room →</button>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PRACTICE ROOM ============ -->
+<div class="view" id="view-room">
+  <div class="room-top">
+    <button class="btn ghost small" id="backSetup" type="button">‹ Back to setup</button>
+    <span class="pill" id="roomPill"></span>
+    <span class="pill" id="phasePill"></span>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div style="display:flex;justify-content:center"><span class="mascot" style="width:170px" role="img" aria-label="Circuit, the robot judge"></span></div>
+      <p class="eyebrow" style="text-align:center" id="roomPersona"></p>
+      <div class="bubble" id="speechBubble" aria-live="polite"></div>
+      <div class="btnrow">
+        <button class="btn ghost small" id="readAloud" type="button">🔊 Read question aloud</button>
+        <button class="btn ghost small" id="micBtn" type="button">🎤 Enable microphone</button>
+        <button class="btn ghost small" id="camBtn" type="button">📷 Enable camera</button>
+      </div>
+      <p class="helper" id="mediaMsg" role="status"></p>
+      <video class="cam" id="camVideo" autoplay playsinline muted></video>
+      <label id="pitNoiseWrap" style="display:none;gap:10px;align-items:center;margin-top:14px">
+        <input type="checkbox" id="pitNoise" style="width:20px;height:20px"> Play ambient pit noise
+      </label>
+      <p class="muted" id="answerChallenge" style="display:none">Answer challenge: finish each answer in under 45 seconds.</p>
+    </div>
+    <div class="card">
+      <div class="timer" id="timer">05:00</div>
+      <p class="tlabel" id="timerLabel">READY</p>
+      <div class="progress"><i id="timerBar"></i></div>
+      <div class="btnrow" style="justify-content:center">
+        <button class="btn" id="startTimer" type="button">▷ Start timer</button>
+        <button class="btn ghost" id="nextQ" type="button" disabled>Next question →</button>
+        <button class="btn ghost" id="endScore" type="button">End &amp; score</button>
+      </div>
+      <p class="err" id="roomErr" role="alert" style="text-align:center"></p>
+      <label class="f" for="transcript">Live transcript</label>
+      <textarea id="transcript" rows="6" placeholder="Your words will appear here as you speak. You can also type or paste a rehearsal transcript."></textarea>
+      <label class="f">Who is speaking?</label>
+      <div class="chips" id="speakerChips"></div>
+      <h3 style="margin-top:20px">Delivery metrics</h3>
+      <div class="metrics">
+        <div class="metric"><b id="mWords">0</b><span>Words spoken</span></div>
+        <div class="metric"><b id="mPace">0</b><span>Speaking pace / wpm</span></div>
+        <div class="metric"><b id="mFillers">0</b><span>Filler words</span></div>
+        <div class="metric"><b id="mSpeakers">0</b><span>Speakers heard</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ SCORECARD ============ -->
+<div class="view" id="view-score">
+  <section>
+    <p class="eyebrow">Session debrief</p>
+    <h2>Your practice scorecard</h2>
+    <p class="muted" id="scoreSub"></p>
+    <div class="card scorewrap">
+      <div>
+        <div class="scorecircle"><b id="scoreNum">0</b><span>/ 100</span></div>
+        <p id="scoreGrade" style="text-align:center;font-weight:700;max-width:230px"></p>
+      </div>
+      <div class="metrics" style="grid-template-columns:repeat(3,1fr);margin:0" id="scoreTiles"></div>
+    </div>
+    <div class="grid2" style="margin-top:20px">
+      <div class="card"><h3>What worked</h3><ul class="tight" id="workedList"></ul></div>
+      <div class="card"><h3>What to fix next</h3><ul class="tight" id="fixList"></ul></div>
+    </div>
+    <div class="card" style="margin-top:20px"><h3>Award readiness</h3><div id="readiness"></div></div>
+    <div class="card" style="margin-top:20px"><h3>Full transcript</h3>
+      <p class="muted" id="scoreTranscript" style="white-space:pre-wrap;line-height:1.65"></p></div>
+    <div class="btnrow">
+      <button class="btn" id="practiceAgain" type="button">Practice again</button>
+      <button class="btn ghost" id="downloadReport" type="button">Download report (.txt)</button>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PAGE BUDGET ============ -->
+<div class="view" id="view-budget">
+  <section>
+    <p class="eyebrow">Portfolio page budget</p>
+    <h2>Plan your 15 pages</h2>
+    <p class="lead">Allocate the cover + 15 content pages across the six portfolio sections. The bar updates live — aim for exactly 15.0 content pages.</p>
+    <div class="grid2">
+      <div class="card"><h3>Sections</h3><div id="budgetRows"></div></div>
+      <div>
+        <div class="card">
+          <h3>Live allocation</h3>
+          <div class="stack" id="budgetStack" aria-hidden="true"></div>
+          <p style="font-size:22px;font-weight:800;margin:6px 0"><span id="budgetTotal">15.0</span> / 15 pages</p>
+          <p id="budgetStatus" style="font-weight:700"></p>
+          <div id="budgetLegend"></div>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <h3>Estimate from PDF</h3>
+          <p class="muted">Upload a portfolio PDF and Circuit will estimate pages per section from its headings. The file is read locally in your browser — nothing is uploaded.</p>
+          <input type="file" id="budgetPdf" accept="application/pdf" hidden>
+          <button class="btn ghost" id="budgetPdfBtn" type="button">Choose PDF to estimate</button>
+          <p class="helper" id="budgetPdfMsg" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PORTFOLIO REVIEW ============ -->
+<div class="view" id="view-portfolio">
+  <section>
+    <p class="eyebrow">Portfolio review</p>
+    <h2>See your portfolio the way judges do</h2>
+    <p class="lead">Paste or upload your portfolio and Circuit scores coverage across the six award pillars, then flags the gaps judges will probe.</p>
+    <div class="grid2">
+      <div class="card" id="portfolioCardReview"></div>
+      <div>
+        <div class="card">
+          <h3>Live insights</h3>
+          <p style="font-size:20px;font-weight:800">Overall coverage <span id="coveragePct" style="color:var(--cyan2)">0%</span></p>
+          <div class="progress"><i id="coverageBar" style="width:0%"></i></div>
+          <h3 style="margin-top:20px">Strengths</h3>
+          <ul class="tight" id="strengthsList"></ul>
+          <h3 style="margin-top:16px">Gaps judges will probe</h3>
+          <ul class="tight" id="gapsList"></ul>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <h3>Award Path</h3>
+          <div class="radar-wrap"><svg id="radar" width="300" height="300" viewBox="0 0 300 300" role="img" aria-label="Award pillar coverage radar chart"></svg></div>
+          <div class="tabs" id="pillarTabs" style="justify-content:center"></div>
+          <h3 id="pillarTitle"></h3>
+          <p class="muted" id="pillarBody" style="line-height:1.65"></p>
+        </div>
+        <div class="card" style="margin-top:20px">
+          <h3>Season &amp; target awards</h3>
+          <label class="f" for="seasonSel">Season</label>
+          <select id="seasonSel">
+            <option>2025–2026 DECODE</option>
+            <option>2024–2025 INTO THE DEEP</option>
+            <option>2023–2024 CENTERSTAGE</option>
+          </select>
+          <label class="f" for="reviewAward">Target award</label>
+          <select id="reviewAward"></select>
+          <p class="helper">Coverage is scored against this season's award criteria.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ PRACTICE LIBRARY ============ -->
+<div class="view" id="view-flashcards">
+  <section>
+    <p class="eyebrow">Practice library</p>
+    <h2>Drill the questions judges actually ask</h2>
+    <p class="lead">Browse all 510 questions by topic, or flip through a Stump the Team deck generated from your portfolio gaps.</p>
+    <div class="tabs" role="tablist" aria-label="Practice library">
+      <button type="button" id="tabFlash" class="active">Flashcards</button>
+      <button type="button" id="tabBank">Question Bank</button>
+    </div>
+
+    <div id="flashPane">
+      <div class="card" style="text-align:center;max-width:760px;margin:0 auto" id="deckIntro">
+        <h3>Stump the Team</h3>
+        <p class="muted">A 12-card deck generated from your portfolio gaps and target award.</p>
+        <button class="btn" id="genDeck" type="button">Generate deck</button>
+      </div>
+      <div id="deckArea" style="display:none">
+        <p class="muted" style="text-align:center;font-weight:700" id="cardCount"></p>
+        <div class="flash" id="flashCard" tabindex="0" role="button" aria-label="Flashcard — activate to flip">
+          <div class="flash-in">
+            <div class="flash-face">
+              <p class="eyebrow" id="flashCat"></p>
+              <p class="q" id="flashQ"></p>
+              <p class="muted">Tap to flip</p>
+            </div>
+            <div class="flash-face flash-back">
+              <p class="eyebrow">Answer angle</p>
+              <p class="q" style="font-size:20px">Lead with the evidence: what you built, how you tested it, and the measurable result. Then connect it to your target award.</p>
+              <p class="muted">Tap to flip back</p>
+            </div>
+          </div>
+        </div>
+        <div class="btnrow" style="justify-content:center">
+          <button class="btn ghost" id="flashPrev" type="button">‹ Previous</button>
+          <button class="btn" id="flashNext" type="button">Next ›</button>
+          <button class="btn ghost" id="flashRegen" type="button">↻ Regenerate deck</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="bankPane" style="display:none">
+      <h3>Question bank</h3>
+      <p class="muted">510 questions across 27 topics. Pick one to practice it in a Q&amp;A session.</p>
+      <input type="text" id="bankSearch" placeholder="Search questions…" aria-label="Search questions">
+      <div class="tabs" id="topicChips"></div>
+      <p class="muted" id="bankCount" role="status"></p>
+      <div id="bankList"></div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p><b style="color:var(--text)">Circuit Judge</b> · judging practice for FTC teams</p>
+  <p>Made by Crazy Circuits 23889</p>
+</footer>
+</main>
+
+<!-- ============ MODALS ============ -->
+<div class="modal" id="howModal" role="dialog" aria-modal="true" aria-labelledby="howTitle">
+  <div class="modal-card">
+    <button class="modal-x" data-close type="button" aria-label="Close">×</button>
+    <p class="eyebrow">How practice works</p>
+    <h2 id="howTitle">How practice works</h2>
+    <p class="muted" style="line-height:1.65">A five-minute presentation, five minutes of judge questions, and a scorecard that tells you what to fix before the real room.</p>
+    <ul class="tight">
+      <li><b>1 Configure your session</b> — Pick a target award, mode and judge persona. Add your portfolio PDF or paste sections so questions use your own evidence.</li>
+      <li><b>2 Present against the clock</b> — Start the timer and talk. Circuit tracks your transcript, pace, filler words and who is speaking.</li>
+      <li><b>3 Answer the follow-ups</b> — Circuit asks portfolio-aware questions out loud. Use Next question to move on, just like a real panel.</li>
+      <li><b>4 Review your scorecard</b> — See your score, strengths, gaps and the full transcript, then download a report for your next practice.</li>
+    </ul>
+    <p class="eyebrow" style="margin-top:22px">Official sources</p>
+    <p><a href="https://www.firstinspires.org/robotics/ftc/game-and-season" target="_blank" rel="noopener">FIRST Tech Challenge Competition Manual ↗</a></p>
+    <p><a href="https://www.firstinspires.org/resource-library/ftc" target="_blank" rel="noopener">FTC Judging &amp; Awards ↗</a></p>
+  </div>
+</div>
+
+<div class="modal" id="aiModal" role="dialog" aria-modal="true" aria-labelledby="aiTitle">
+  <div class="modal-card">
+    <button class="modal-x" data-close type="button" aria-label="Close">×</button>
+    <div style="display:flex;justify-content:center"><span class="mascot" style="width:110px" aria-hidden="true"></span></div>
+    <h2 id="aiTitle" style="text-align:center">FTC AI Competition Manual Assistant</h2>
+    <p class="muted" style="line-height:1.65;text-align:center">Ask questions about the official FTC Competition Manual — rules, robot requirements, judging and awards. Answers come from the manual, with citations.</p>
+    <div class="chips" style="justify-content:center">
+      <a class="chip" href="https://notebooklm.google.com/" target="_blank" rel="noopener">What are the portfolio requirements?</a>
+      <a class="chip" href="https://notebooklm.google.com/" target="_blank" rel="noopener">How is the Inspire Award judged?</a>
+      <a class="chip" href="https://notebooklm.google.com/" target="_blank" rel="noopener">What can we bring into the judging room?</a>
+    </div>
+    <p style="text-align:center;margin-top:22px"><a class="btn" href="https://notebooklm.google.com/" target="_blank" rel="noopener">Open the manual assistant ↗</a></p>
+    <p class="helper" style="text-align:center">Opens in a new tab · Powered by NotebookLM</p>
+  </div>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+/* ---------- Mascot: Circuit, the robot judge (inline SVG) ---------- */
+const MASCOT=`<svg viewBox="0 0 240 260" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="width:100%;height:auto;display:block">
+<circle cx="120" cy="118" r="104" fill="rgba(56,189,248,.10)"/>
+<circle cx="120" cy="118" r="104" fill="none" stroke="#1e3a56" stroke-width="2" stroke-dasharray="5 7"/>
+<line x1="120" y1="34" x2="120" y2="14" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
+<circle cx="120" cy="11" r="7" fill="#f59e0b"/>
+<rect x="52" y="34" width="136" height="112" rx="30" fill="#155e8a"/>
+<rect x="52" y="34" width="136" height="112" rx="30" fill="none" stroke="#38bdf8" stroke-width="3"/>
+<rect x="38" y="76" width="16" height="36" rx="8" fill="#0e4a6e" stroke="#38bdf8" stroke-width="2"/>
+<rect x="186" y="76" width="16" height="36" rx="8" fill="#0e4a6e" stroke="#38bdf8" stroke-width="2"/>
+<rect x="68" y="54" width="104" height="72" rx="20" fill="#07111e"/>
+<circle cx="96" cy="84" r="10" fill="#7dd3fc"/><circle cx="144" cy="84" r="10" fill="#7dd3fc"/>
+<circle cx="99" cy="81" r="3.5" fill="#fff"/><circle cx="147" cy="81" r="3.5" fill="#fff"/>
+<path d="M96 108 Q120 124 144 108" fill="none" stroke="#7dd3fc" stroke-width="5" stroke-linecap="round"/>
+<rect x="74" y="146" width="92" height="66" rx="20" fill="#0e4a6e" stroke="#38bdf8" stroke-width="3"/>
+<path d="M120 162 L92 148 L92 176 Z" fill="#f59e0b"/><path d="M120 162 L148 148 L148 176 Z" fill="#f59e0b"/>
+<circle cx="120" cy="162" r="8" fill="#b45309"/>
+<circle cx="120" cy="196" r="6" fill="#22c55e"/>
+<path d="M74 168 Q44 182 40 208" fill="none" stroke="#38bdf8" stroke-width="11" stroke-linecap="round"/>
+<path d="M166 164 Q196 150 202 122" fill="none" stroke="#38bdf8" stroke-width="11" stroke-linecap="round"/>
+<g transform="rotate(28 206 108)">
+<rect x="200" y="104" width="11" height="42" rx="5" fill="#92400e"/>
+<rect x="182" y="78" width="47" height="28" rx="9" fill="#b45309"/>
+<rect x="182" y="78" width="47" height="9" rx="4" fill="#f59e0b"/>
+<rect x="182" y="97" width="47" height="9" rx="4" fill="#f59e0b"/>
+</g>
+<ellipse cx="120" cy="238" rx="62" ry="9" fill="rgba(56,189,248,.18)"/>
+</svg>`;
+document.querySelectorAll(".mascot").forEach(el=>{el.innerHTML=MASCOT;});
+
+/* ---------- Data ---------- */
+const AWARDS=["Inspire","Think","Connect","Innovate","Design","Control","Sustain","Reach"];
+const PERSONAS=[
+ ["Friendly Mentor","Warm and encouraging; great for a first rehearsal."],
+ ["Strict Technical Engineer","Challenges every claim; expects numbers, tests and trade-offs."],
+ ["Outreach & Impact Judge","Probes who you reached, how many, and what changed."],
+ ["Championship Rapid-Fire Panel","Fast, layered questions with little time to breathe."],
+ ["The Mechanical Engineer","Focuses on tolerances, torque, materials and failure modes."],
+ ["The Software Architect","Digs into state machines, sensor fusion and code structure."],
+ ["The Corporate Sponsor","Focuses on budget ROI, sustainability and community impact metrics."]];
+const PERSONA_TOPICS={
+ "Friendly Mentor":["Robot Design","Team & Sustainability","Motivate & Inspire","Portfolio & Presentation"],
+ "Strict Technical Engineer":["Think & Engineering Process","Robot Design","Design Award Deep Dive","Mechanical analysis"],
+ "Outreach & Impact Judge":["Outreach & Impact","Motivate & Inspire","Community partnerships"],
+ "Championship Rapid-Fire Panel":["Rapid Fire","Judge Follow-Ups","Strategy & Match Play"],
+ "The Mechanical Engineer":["Mechanical analysis","Manufacturing","Robot Design"],
+ "The Software Architect":["Software & Control","Control algorithms","Software validation","Control Award Deep Dive"],
+ "The Corporate Sponsor":["Financial planning","Team & Sustainability","Connect & Professionals"]};
+const AWARD_TOPICS={
+ Inspire:["Inspire Award","Motivate & Inspire"],Think:["Think & Engineering Process","Portfolio & Presentation"],
+ Connect:["Connect & Professionals","Community partnerships"],Innovate:["Innovation","Innovation review"],
+ Design:["Design Award Deep Dive","Design decisions"],Control:["Control Award Deep Dive","Software & Control"],
+ Sustain:["Team & Sustainability","Financial planning"],Reach:["Outreach & Impact","Motivate & Inspire"]};
+const SHOWCASE={
+ "Motivate":["Motivate Award — Tell the story that brings people in","Judges look for a team that sparks interest in FIRST and STEM in their community — events, demos and the students you inspired to join."],
+ "Team Spirit":["Team Spirit Award — Show the energy behind the robot","Judges look for enthusiasm, gracious professionalism and a team identity that carries through the pit, the stands and the community."],
+ "Connect":["Connect Award — Prove your professional network","Judges look for meaningful connections with engineers, companies and STEM professionals — and what your team learned from each one."],
+ "Reach":["Reach Award — Document who you reached","Judges look for outreach that reaches new audiences, with numbers: who, how many, and what changed because you showed up."]};
+const PILLARS={
+ Design:["Design evidence","Robot design process, CAD, mechanisms and iteration evidence.",["cad","design","mechanism","iteration","prototype","drivetrain","intake","3d print","manufactur"]],
+ Innovate:["Innovate evidence","Novel mechanisms, creative solutions and what makes the robot unique.",["innovat","novel","creative","unique","first time","custom","new approach"]],
+ Control:["Control evidence","Software, autonomous routines, sensors and driver control.",["autonomous","sensor","pid","encoder","imu","odometry","vision","apriltag","code","software","state machine"]],
+ Connect:["Connect evidence","Professional connections, mentors and industry learning.",["engineer","professional","company","mentor","industry","site visit","sponsor visit","career"]],
+ Motivate:["Motivate evidence","Outreach events, demos and inspiring new students.",["outreach","demo","event","inspire","students reached","community","stem night","workshop"]],
+ Sustain:["Sustain evidence","Budget, sponsors, fundraising and team continuity.",["budget","sponsor","fundrais","grant","continuity","recruit","training","sustainab","cost"]]};
+
+/* ---------- Question bank: 270 hand-written + 240 templated = 510 ---------- */
+const BANK={
+"Robot Design":["Walk us through your robot design process from kickoff to now.","What are the most important robot design trade-offs you made, and how did you decide?","Which mechanism went through the most iterations, and why?","How did you decide on your drivetrain, and what alternatives did you consider?","What does your robot do better than most teams at this event?","Where is your robot weakest, and what is your plan to fix it?","How did you use CAD in your design process?","What materials did you choose and why?","How do you make sure your robot is reliable match after match?","What was your biggest design failure this season?","How did game strategy drive your robot design?","What would you redesign if you had two more weeks?","How do you decide what to build versus buy?","Explain how your intake works and why you chose that design.","How did you test your scoring mechanism?","What tolerances matter most on your robot?","How is your robot designed for quick repairs in the pit?","What inspired your robot design?","How did you balance speed, power and precision?","What is the most innovative part of your robot?"],
+"Software & Control":["How does your autonomous routine work?","What sensors do you use and why?","How do you use encoders, IMU or odometry?","What is your driver control scheme and why?","How did you tune your PID or motion control?","How does your code handle a missed detection or sensor failure?","What is your autonomous success rate and how did you measure it?","How do you structure your code so new programmers can contribute?","What vision or AprilTag processing do you use?","How did you test autonomous under match conditions?","What was your hardest software bug this season?","How do you version-control and review code?","How does your robot recover if something goes wrong mid-match?","What data do you log and how do you use it?","How did software and hardware teams coordinate?","What would you add to your code with more time?","How do you make driver controls intuitive under pressure?","Explain your state machine or command structure.","How do you calibrate sensors before a match?","What did you learn about control systems this season?"],
+"Outreach & Impact":["Who did your outreach reach this season, and how many people?","What was your most impactful outreach event and why?","How do you measure outreach impact beyond headcount?","How did you reach audiences new to STEM?","What did participants take away from your events?","How do you follow up after an outreach event?","Which community partners did you work with?","How did outreach change your own team?","What outreach would you repeat, and what would you drop?","How do you make events accessible and inclusive?","Tell us about a student you inspired to join robotics.","How do you promote FIRST beyond your school?","What is your outreach plan for next season?","How did you adapt outreach when something went wrong?","What evidence shows your outreach worked?","How many new teams or students did you help start?","How do you train members to run outreach?","What did you learn from the community you served?","How does outreach connect to your target award?","Why does outreach matter to your team?"],
+"Team & Sustainability":["How is your team organized and who leads what?","How do you recruit and retain members?","How do you train new members?","What is your team budget and how do you fund it?","Who are your sponsors and what do they get in return?","How do you make sure the team continues after seniors graduate?","How do you resolve disagreements on the team?","What roles do mentors play versus students?","How do you plan your season timeline?","What is your biggest sustainability risk?","How do you document knowledge for future members?","How do you handle a member who is struggling?","What did your team learn about leadership this season?","How do you set and track team goals?","What would happen if you lost your main sponsor?","How do you keep costs down without hurting quality?","How do you celebrate wins and handle losses?","What makes your team culture distinct?","How do you onboard parents and supporters?","Where do you want this team to be in three years?"],
+"Strategy & Match Play":["What is your match strategy and how did you develop it?","How do you scout other teams?","How do you adapt strategy with alliance partners?","What is your autonomous strategy versus teleop?","How do you decide when to play defense?","What was your best match this season and why?","What match went wrong and what did you learn?","How do you prepare drivers for pressure?","How do you use match data to improve?","What is your endgame strategy?","How do you communicate during a match?","What alliance partner complements your robot best?","How do you handle a robot failure mid-match?","What is your cycle time and how did you measure it?","How did strategy change between events?","What do you do between matches at an event?","How do you brief a new drive coach?","What is the riskiest part of your strategy?","How do you practice match scenarios?","What would you change about your strategy for championships?"],
+"Portfolio & Presentation":["Why did you structure your portfolio the way you did?","What is the strongest page in your portfolio?","What did you leave out of the portfolio and why?","How did you decide page allocation across sections?","What evidence in your portfolio are you most proud of?","How does your presentation connect to your portfolio?","Who presents what, and why?","How did you practice for judging?","What question do you hope judges ask?","What question do you fear judges will ask?","How do you make sure every member can answer questions?","What feedback did you get at your last event?","How did you use judge feedback?","What is your team story in one sentence?","How do you show gracious professionalism in judging?","What numbers best prove your season impact?","How did you choose photos and graphics?","What would you add with one more portfolio page?","How do you handle a question you cannot answer?","Why should you win your target award?"],
+"Innovation":["What is the most innovative thing your team did this season?","How did you come up with that idea?","What existing solutions did you improve on?","How did you prototype your innovation?","What test proved your innovation worked?","What failed before the innovation worked?","How is your approach different from other teams?","What would make your innovation even better?","Did you share your innovation with other teams?","What tools or processes were new to your team?","How did constraints drive creativity?","What is your next innovation idea?","How do you decide an idea is worth pursuing?","What did you learn from innovating?","How does your innovation help in matches?","What was the cost of your innovation in time and money?","How would you explain your innovation to a non-engineer?","What feedback did you get on your innovation?","How did mentors support innovation without taking over?","Why does innovation matter in FTC?"],
+"Connect & Professionals":["Which professionals or companies did you connect with?","What did you learn from industry mentors?","How did a professional connection change your robot or team?","How do you find and approach professionals?","What did you give back to your connections?","How do you maintain relationships with sponsors and mentors?","Tell us about a site visit or job shadow.","What career paths did members explore?","How did connections help with fundraising?","What advice from a professional stuck with you?","How do you thank and recognize supporters?","Which connection are you most proud of?","How do you prepare questions for a professional meeting?","What did you learn about engineering careers?","How will you grow your network next season?","How do connections support your sustainability?","What surprised you about industry?","How did you connect with other FTC teams?","What did your team learn from other teams or professionals?","Why do professional connections matter?"],
+"Motivate & Inspire":["How does your team inspire others to join STEM?","What event best shows your team spirit?","How do you make robotics welcoming to beginners?","Tell us about someone your team motivated.","How do you share your story publicly?","What does gracious professionalism mean to your team?","How do you support other teams at events?","What traditions build your team identity?","How do you handle setbacks as a team?","Why should students join your team?","How did you promote FIRST in your school?","What is your team motto or story?","How do you include every member in team spirit?","What moment this season made you proudest?","How do you motivate members during build season crunch?","What did you do to help a struggling team?","How do you celebrate other teams' success?","What would a new member experience in week one?","How does your team give back to FIRST?","What legacy do you want to leave?"],
+"Think & Engineering Process":["Walk us through your engineering design process.","How do you define requirements before building?","How do you test and iterate systematically?","What data drives your design decisions?","How do you document iterations?","Tell us about a decision you reversed based on testing.","How do you prioritize improvements?","What calculations or simulations did you do?","How do you manage risk in design?","What did you learn from a failed prototype?","How do you decide a design is good enough?","How do you balance innovation with reliability?","What engineering standards or practices do you follow?","How do you review designs as a team?","What was your most rigorous test?","How do you track versions of parts and code?","What trade-off was hardest to make?","How do you use feedback from matches?","What would you teach a rookie team about process?","Why is process as important as the robot?"],
+"Design Award Deep Dive":["What design elements make your robot stand out?","How did aesthetics and function come together?","What CAD or modeling tools did you use?","How did you design for manufacturability?","What custom parts did you make and how?","How did you iterate the look and function of a mechanism?","What materials and finishes did you choose?","How is your robot designed for safety?","How did you design wiring and cable management?","What ergonomic design helps your drivers?","How did you design for maintenance?","What design detail are you proudest of?","How did you test design durability?","What feedback shaped your final design?","How do form and function balance on your robot?","What would you refine in the design next?","How did you document design decisions?","What inspired your robot's appearance?","How does design support your strategy?","Why does your robot deserve the Design Award?"],
+"Control Award Deep Dive":["What control features make your robot stand out?","How does your autonomous use sensors?","What feedback control do you implement?","How do you handle sensor noise and drift?","What driver-assist features did you build?","How did you tune control loops?","What happens when a sensor fails?","How do you log and analyze control data?","What is your autonomous consistency and how measured?","How did you improve control over the season?","What vision processing do you use?","How do you coordinate multiple mechanisms in code?","What safety limits are in your software?","How do you test control changes?","What was your hardest control problem?","How do drivers give feedback to programmers?","What control feature would you add next?","How does control give you a match advantage?","How do you document your software?","Why does your robot deserve the Control Award?"],
+"Inspire Award":["Why is your team an inspiration to others?","How do you embody gracious professionalism?","What is your team's overall impact this season?","How do robot, outreach and sustainability come together?","What makes your team a role model?","How did you grow as a team this season?","What challenges did you overcome together?","How do you support the FIRST community?","What is your proudest achievement?","Why should you win the Inspire Award?"],
+"Judge Follow-Ups":["Can you give a specific example?","What numbers support that claim?","Who on the team did that work?","What would you do differently?","How do you know that worked?","What was the hardest part?","Can you show us in the portfolio?","What did you learn from that?","How does that connect to your award?","What is next for your team?"],
+"Rapid Fire":["Describe your robot in three words.","Best match moment this season?","Biggest lesson learned?","One number that proves your impact?","Who is your team's unsung hero?","What mechanism are you proudest of?","Outreach event you would repeat?","Sponsor you are most grateful for?","What will you improve before next event?","Why FIRST?"]};
+const TEMPLATED={
+"Mechanical analysis":["your drivetrain gearing","your intake geometry","your lift or arm linkage","your chassis stiffness","your wheel selection"],
+"Manufacturing":["your 3D-printed parts","your CNC or laser-cut parts","your fastener choices","your spare-parts plan","your build quality checks"],
+"Control algorithms":["your PID tuning","your motion profiling","your sensor fusion","your autonomous pathing","your driver-assist features"],
+"Software validation":["your autonomous testing","your code reviews","your simulation or logging","your failure recovery","your version control"],
+"Design decisions":["your mechanism trade-offs","your material choices","your weight budget","your packaging layout","your repair access"],
+"Innovation review":["your novel mechanism","your prototyping process","your creative constraint solutions","your shared designs","your next innovation"],
+"Financial planning":["your season budget","your sponsor packages","your fundraising events","your cost controls","your travel planning"],
+"Community partnerships":["your school partnerships","your library or museum events","your sponsor relationships","your mentor network","your alumni involvement"],
+"Professional learning":["your engineer interviews","your site visits","your career exploration","your technical workshops","your conference talks"],
+"Leadership & culture":["your leadership structure","your member training","your conflict resolution","your team traditions","your recognition practices"],
+"Portfolio defense":["your page allocation","your evidence selection","your photo choices","your metrics presentation","your award narrative"],
+"Team reflection":["your season goals","your biggest setback","your proudest moment","your judge feedback","your next-season plan"]};
+const TEMPLATES=[
+ s=>"What evidence would you show a judge to explain "+s+"?",
+ s=>"What was the hardest decision your team made about "+s+", and why?",
+ s=>"How did you test or measure "+s+", and what changed?",
+ s=>"What would you do differently next season about "+s+"?"];
+for(const topic in TEMPLATED) BANK[topic]=TEMPLATED[topic].flatMap(s=>TEMPLATES.map(t=>t(s)));
+const TOPICS=Object.keys(BANK);
+const ALL_Q=TOPICS.flatMap(t=>BANK[t].map(q=>({topic:t,q})));
+
+/* ---------- State ---------- */
+const state={
+  sections:["","","","",""], pdfText:"", pdfName:"",
+  firstQuestion:null,
+  room:null, deck:[], deckIdx:0, bankTopic:"All topics", pillar:"Design"
+};
+const SECTION_DEFS=[
+ ["Team & season summary","Team & season summary — who you are, goals, season story…"],
+ ["Robot design & iterations","Robot design & iterations — mechanisms, CAD, testing, failures…"],
+ ["Software & control","Software & control — autonomous, sensors, driver control…"],
+ ["Outreach & community","Outreach & community — events, reach numbers, impact…"],
+ ["Sustainability & funding","Sustainability & funding — budget, sponsors, team continuity…"]];
+function portfolioText(){return (state.sections.join("\n")+"\n"+state.pdfText).trim();}
+
+/* ---------- Routing ---------- */
+const ROUTES=["overview","setup","budget","portfolio","flashcards"];
+function show(view){
+  document.querySelectorAll(".view").forEach(v=>v.classList.toggle("on",v.id==="view-"+view));
+  document.querySelectorAll("[data-nav]").forEach(a=>a.classList.toggle("active",a.dataset.nav===view));
+  window.scrollTo(0,0);
+}
+function route(){
+  const h=(location.hash||"#overview").slice(1);
+  show(ROUTES.includes(h)?h:"overview");
+}
+window.addEventListener("hashchange",route);
+
+/* ---------- Modals ---------- */
+function openModal(id){$(id).classList.add("on");}
+function closeModals(){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("on"));}
+$("howBtn").onclick=()=>openModal("howModal");
+$("aiBtn").onclick=()=>openModal("aiModal");
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModals);
+document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModals();}));
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModals();});
+
+/* ---------- Overview award showcase ---------- */
+const awardTabs=$("awardTabs");
+Object.keys(SHOWCASE).forEach((name,i)=>{
+  const b=document.createElement("button");
+  b.type="button";b.textContent=name;b.setAttribute("role","tab");
+  if(i===0)b.classList.add("active");
+  b.onclick=()=>{
+    awardTabs.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));
+    $("awardTitle").textContent=SHOWCASE[name][0];
+    $("awardBody").textContent=SHOWCASE[name][1];
+  };
+  awardTabs.appendChild(b);
+});
+$("awardTitle").textContent=SHOWCASE["Motivate"][0];
+$("awardBody").textContent=SHOWCASE["Motivate"][1];
+document.querySelectorAll("[data-goto-bank]").forEach(a=>a.addEventListener("click",()=>setLibraryTab("bank")));
+
+/* ---------- Setup selects & voices ---------- */
+function fillAwards(sel){AWARDS.forEach(a=>{const o=document.createElement("option");o.textContent=a;sel.appendChild(o);});}
+fillAwards($("targetAward"));fillAwards($("reviewAward"));
+$("reviewAward").onchange=e=>{$("targetAward").value=e.target.value;};
+$("targetAward").onchange=e=>{$("reviewAward").value=e.target.value;};
+PERSONAS.forEach(([name])=>{const o=document.createElement("option");o.textContent=name;$("persona").appendChild(o);});
+function personaDesc(){$("personaDesc").textContent=PERSONAS[$("persona").selectedIndex][1];}
+$("persona").onchange=personaDesc;personaDesc();
+
+function loadVoices(){
+  const sel=$("voiceSel");const cur=sel.value;sel.innerHTML="";
+  const def=document.createElement("option");def.value="";def.textContent="Warm default";sel.appendChild(def);
+  if("speechSynthesis" in window){
+    speechSynthesis.getVoices().forEach(v=>{
+      const o=document.createElement("option");o.value=v.name;
+      o.textContent=v.name+(v.localService?" · local":"");sel.appendChild(o);
+    });
+  }
+  if(cur)sel.value=cur;
+}
+loadVoices();
+if("speechSynthesis" in window)speechSynthesis.onvoiceschanged=loadVoices;
+function speak(text){
+  if(!("speechSynthesis" in window))return false;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  const v=speechSynthesis.getVoices().find(x=>x.name===$("voiceSel").value);
+  if(v)u.voice=v;
+  u.rate=.98;speechSynthesis.speak(u);return true;
+}
+$("voicePreview").onclick=()=>{
+  if(!speak("Welcome, team. I am Circuit, your practice judge. Walk into judging ready for every follow-up."))
+    $("setupErr").textContent="Speech is not available in this browser.";
+};
+
+/* ---------- PDF text extraction (client-side, no libraries) ---------- */
+async function extractPdfText(file){
+  const buf=new Uint8Array(await file.arrayBuffer());
+  const latin=new TextDecoder("latin1").decode(buf);
+  let text="";
+  const grab=s=>{
+    let out="";
+    const re=/\((?:\\.|[^()\\]){1,400}\)\s*(?:Tj|'|")|\[(?:[^\]]{0,2000})\]\s*TJ/g;let m;
+    while((m=re.exec(s))){
+      const parts=m[0].match(/\((?:\\.|[^()\\])*\)/g)||[];
+      out+=parts.map(p=>p.slice(1,-1).replace(/\\([()\\])/g,"$1").replace(/\\n/g," ")).join("")+" ";
+    }
+    return out;
+  };
+  text+=grab(latin);
+  // FlateDecode streams via DecompressionStream when available
+  if("DecompressionStream" in window){
+    const streamRe=/stream\r?\n/g;let m;let tried=0;
+    while((m=streamRe.exec(latin))&&tried<40){
+      const start=m.index+m[0].length;
+      const end=latin.indexOf("endstream",start);
+      if(end<0)break;
+      const chunk=buf.slice(start,end);
+      for(const fmt of["deflate","deflate-raw"]){
+        try{
+          const ds=new DecompressionStream(fmt);
+          const dec=await new Response(new Blob([chunk]).stream().pipeThrough(ds)).text();
+          const t=grab(dec);
+          if(t.trim().length>20){text+=" "+t;break;}
+        }catch(e){/* try next format */}
+      }
+      tried++;
+    }
+  }
+  return text.replace(/\s+/g," ").trim();
+}
+async function handlePdf(file,msgEl){
+  if(!file)return;
+  if(file.size>15*1024*1024){msgEl.textContent="That file is over 15 MB — please use a smaller PDF.";return;}
+  msgEl.textContent="Reading "+file.name+" locally…";
+  try{
+    const t=await extractPdfText(file);
+    state.pdfText=t;state.pdfName=file.name;
+    msgEl.textContent=t.length>40
+      ?"✓ "+file.name+" — extracted about "+t.split(/\s+/).length.toLocaleString()+" words. Questions and coverage now use it."
+      :"Could not extract readable text from "+file.name+" (it may be scanned images). Paste your sections instead — everything else still works.";
+  }catch(e){
+    msgEl.textContent="Could not read that PDF in this browser. Paste your sections instead.";
+  }
+  syncPortfolioUI();updateInsights();
+}
+
+/* ---------- Portfolio card (shared Setup / Review) ---------- */
+function portfolioCardHTML(prefix){
+  return `<h3>▤ Portfolio context</h3>
+  <p class="muted">Give Circuit evidence to personalize your questions.</p>
+  <div class="tabs" role="tablist">
+    <button type="button" data-ptab="upload" class="active">Upload PDF</button>
+    <button type="button" data-ptab="paste">Paste sections</button>
+  </div>
+  <div data-ppane="upload">
+    <div class="dropzone" data-drop tabindex="0" role="button" aria-label="Choose your portfolio PDF">
+      <p style="font-size:26px;margin:0">↑</p>
+      <p><b>Choose your portfolio PDF</b></p>
+      <p class="helper">Cover + up to 15 content pages · under 15 MB · read locally, never uploaded</p>
+      <p class="helper" data-pdfname>No file selected</p>
+    </div>
+    <input type="file" accept="application/pdf" hidden data-pdffile>
+    <p class="helper" data-pdfmsg role="status"></p>
+  </div>
+  <div data-ppane="paste" style="display:none">
+    ${SECTION_DEFS.map((s,i)=>`<label class="f">${esc(s[0])}</label><textarea data-section="${i}" placeholder="${esc(s[1])}"></textarea>`).join("")}
+  </div>
+  <details class="checker">
+    <summary>◈ Cross-examination checker</summary>
+    <p class="muted">Check a claim against the rest of your portfolio.</p>
+    <label class="f">Claim to verify</label>
+    <input type="text" data-claim placeholder="e.g. Our intake cycles in under 2 seconds">
+    <p style="margin:12px 0"><button class="btn ghost small" type="button" data-checkclaim>Check claim</button></p>
+    <p class="helper" data-claimresult role="status"></p>
+  </details>
+  <div class="privacy"><b>◈ Privacy first</b><br>Camera and microphone feeds are processed locally in your browser—no video or audio is ever recorded or stored.</div>`;
+}
+function wirePortfolioCard(root){
+  root.querySelectorAll("[data-ptab]").forEach(b=>b.onclick=()=>{
+    root.querySelectorAll("[data-ptab]").forEach(x=>x.classList.toggle("active",x===b));
+    root.querySelectorAll("[data-ppane]").forEach(p=>p.style.display=p.dataset.ppane===b.dataset.ptab?"":"none");
+  });
+  const drop=root.querySelector("[data-drop]"),file=root.querySelector("[data-pdffile]");
+  drop.onclick=()=>file.click();
+  drop.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();file.click();}};
+  ["dragover","dragenter"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("drag");}));
+  ["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("drag");}));
+  drop.addEventListener("drop",e=>handlePdf(e.dataTransfer.files[0],root.querySelector("[data-pdfmsg]")));
+  file.onchange=()=>handlePdf(file.files[0],root.querySelector("[data-pdfmsg]"));
+  root.querySelectorAll("[data-section]").forEach(t=>t.addEventListener("input",()=>{
+    state.sections[+t.dataset.section]=t.value;syncPortfolioUI(root);updateInsights();
+  }));
+  root.querySelector("[data-checkclaim]").onclick=()=>{
+    const claim=root.querySelector("[data-claim]").value.trim();
+    const out=root.querySelector("[data-claimresult]");
+    if(!claim){out.textContent="Type a claim first — e.g. “Our intake cycles in under 2 seconds.”";return;}
+    const text=portfolioText().toLowerCase();
+    if(text.length<40){out.textContent="Add your portfolio first (upload a PDF or paste sections), then check the claim against it.";return;}
+    const nums=claim.match(/\d+(?:\.\d+)?/g)||[];
+    const words=claim.toLowerCase().replace(/[^a-z0-9\s]/g,"").split(/\s+/)
+      .filter(w=>w.length>3&&!["our","the","and","with","that","this","from","under","over"].includes(w));
+    const numHits=nums.filter(n=>text.includes(n));
+    const wordHits=words.filter(w=>text.includes(w));
+    if(nums.length&&numHits.length===nums.length&&wordHits.length>=Math.ceil(words.length/2))
+      out.textContent="✓ Supported: the number"+(nums.length>1?"s":"")+" "+nums.join(", ")+" and the key terms appear in your portfolio. Be ready to show a judge where.";
+    else if(wordHits.length>=Math.ceil(words.length/2))
+      out.textContent="◐ Partly supported: the topic is in your portfolio"+(nums.length?", but the number "+nums.join(", ")+" does not appear — add the measurement or soften the claim.":". Add a measurable result to make it judge-proof.");
+    else
+      out.textContent="✗ Not found: this claim does not appear in your portfolio text. Judges will probe it — add evidence or drop the claim.";
+  };
+}
+$("portfolioCardSetup").innerHTML=portfolioCardHTML("setup");
+$("portfolioCardReview").innerHTML=portfolioCardHTML("review");
+wirePortfolioCard($("portfolioCardSetup"));
+wirePortfolioCard($("portfolioCardReview"));
+function syncPortfolioUI(except){
+  document.querySelectorAll("[data-section]").forEach(t=>{
+    if(except&&except.contains(t))return;
+    t.value=state.sections[+t.dataset.section];
+  });
+  document.querySelectorAll("[data-pdfname]").forEach(el=>{
+    el.textContent=state.pdfName?state.pdfName:"No file selected";
+  });
+}
+
+/* ---------- Portfolio insights / radar ---------- */
+function pillarScores(){
+  const text=portfolioText().toLowerCase();
+  const scores={};
+  for(const p in PILLARS){
+    const keys=PILLARS[p][2];
+    const hits=keys.filter(k=>text.includes(k)).length;
+    const words=text.split(/\s+/).filter(Boolean).length;
+    scores[p]=text.length<40?0:Math.min(100,Math.round(hits/keys.length*85+(words>250?15:words>100?8:0)));
+  }
+  return scores;
+}
+function updateInsights(){
+  const s=pillarScores();
+  const vals=Object.values(s);
+  const overall=Math.round(vals.reduce((a,b)=>a+b,0)/vals.length);
+  $("coveragePct").textContent=overall+"%";
+  $("coverageBar").style.width=overall+"%";
+  const sorted=Object.keys(s).sort((a,b)=>s[b]-s[a]);
+  const has=portfolioText().length>=40;
+  $("strengthsList").innerHTML=has
+    ?sorted.filter(p=>s[p]>=45).slice(0,3).map(p=>`<li><b>${p}</b> — ${s[p]}% coverage. ${esc(PILLARS[p][1])}</li>`).join("")
+      ||"<li>No pillar is strong yet — add evidence with numbers, tests and results.</li>"
+    :"<li>Add portfolio text to see strengths.</li>";
+  $("gapsList").innerHTML=has
+    ?sorted.slice(-3).reverse().map(p=>`<li><b>${p}</b> — only ${s[p]}%. Judges will ask: ${esc(BANK[(AWARD_TOPICS[p==="Motivate"?"Reach":p]||["Robot Design"])[0]][0]||"")}</li>`).join("")
+    :"<li>Paste sections or upload a PDF to generate gaps.</li>";
+  // pillar tabs
+  const tabs=$("pillarTabs");tabs.innerHTML="";
+  Object.keys(PILLARS).forEach(p=>{
+    const b=document.createElement("button");b.type="button";
+    b.textContent=p+" "+s[p]+"%";
+    if(p===state.pillar)b.classList.add("active");
+    b.onclick=()=>{state.pillar=p;updateInsights();};
+    tabs.appendChild(b);
+  });
+  $("pillarTitle").textContent=PILLARS[state.pillar][0]+" · "+s[state.pillar]+"%";
+  $("pillarBody").textContent=PILLARS[state.pillar][1];
+  drawRadar(s);
+}
+function drawRadar(s){
+  const names=Object.keys(PILLARS),cx=150,cy=150,R=105;
+  const pt=(i,r)=>{const a=-Math.PI/2+i*Math.PI/3;return[cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+  let g="";
+  [.25,.5,.75,1].forEach(f=>{
+    g+=`<polygon points="${names.map((_,i)=>pt(i,R*f).join(",")).join(" ")}" fill="none" stroke="#1e3a56"/>`;
+  });
+  names.forEach((n,i)=>{
+    const[x,y]=pt(i,R);const[lx,ly]=pt(i,R+24);
+    g+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#1e3a56"/>`;
+    g+=`<text x="${lx}" y="${ly}" fill="#9fb3c8" font-size="12" font-weight="700" text-anchor="middle" dominant-baseline="middle">${n}</text>`;
+  });
+  g+=`<polygon points="${names.map((n,i)=>pt(i,R*Math.max(s[n],2)/100).join(",")).join(" ")}"
+    fill="rgba(56,189,248,.35)" stroke="#38bdf8" stroke-width="2"/>`;
+  $("radar").innerHTML=g;
+}
+
+/* ---------- Page Budget ---------- */
+const BUDGET=[
+ ["Cover & team identity","Cover page, team intro, season summary",1.0,"#38bdf8"],
+ ["Robot design & iterations","Mechanisms, CAD, testing and failures",4.0,"#22d3ee"],
+ ["Software & control","Autonomous, sensors, driver control",3.0,"#2dd4bf"],
+ ["Outreach & community","Events, reach and impact evidence",3.0,"#f59e0b"],
+ ["Sustainability & funding","Budget, sponsors, continuity",2.0,"#a78bfa"],
+ ["Awards & reflection","Award evidence, lessons, next steps",2.0,"#f472b6"]];
+const budgetVals=BUDGET.map(b=>b[2]);
+function renderBudget(){
+  const rows=$("budgetRows");rows.innerHTML="";
+  BUDGET.forEach((b,i)=>{
+    const d=document.createElement("div");d.className="budget-row";
+    d.innerHTML=`<div><b>${esc(b[0])}</b><div class="helper">${esc(b[1])}</div></div>
+      <input type="number" min="0" max="15" step="0.5" value="${budgetVals[i].toFixed(1)}" aria-label="${esc(b[0])} pages">
+      <span class="muted">pages</span>`;
+    d.querySelector("input").addEventListener("input",e=>{
+      budgetVals[i]=Math.max(0,parseFloat(e.target.value)||0);updateBudget();
+    });
+    rows.appendChild(d);
+  });
+  $("budgetLegend").innerHTML=BUDGET.map((b,i)=>
+    `<p class="helper" style="margin:4px 0"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:${b[3]};margin-right:8px"></span>${esc(b[0])} — <b data-legend="${i}"></b> pages</p>`).join("");
+  updateBudget();
+}
+function updateBudget(){
+  const total=budgetVals.reduce((a,b)=>a+b,0);
+  $("budgetTotal").textContent=total.toFixed(1);
+  const st=$("budgetStatus");
+  if(Math.abs(total-15)<0.01){st.textContent="✓ Perfectly balanced";st.style.color="var(--green)";}
+  else if(total<15){st.textContent="◐ "+(15-total).toFixed(1)+" pages under — judges notice thin sections. Add evidence.";st.style.color="var(--orange)";}
+  else{st.textContent="✗ "+(total-15).toFixed(1)+" pages over the 15-page limit — trim before it costs you.";st.style.color="var(--red)";}
+  $("budgetStack").innerHTML=BUDGET.map((b,i)=>
+    `<i style="width:${total?budgetVals[i]/Math.max(total,15)*100:0}%;background:${b[3]}" title="${esc(b[0])}"></i>`).join("");
+  document.querySelectorAll("[data-legend]").forEach(el=>{
+    el.textContent=budgetVals[+el.dataset.legend].toFixed(1);
+  });
+}
+renderBudget();
+$("budgetPdfBtn").onclick=()=>$("budgetPdf").click();
+$("budgetPdf").onchange=async()=>{
+  const f=$("budgetPdf").files[0];if(!f)return;
+  const msg=$("budgetPdfMsg");msg.textContent="Reading "+f.name+" locally…";
+  try{
+    const t=(await extractPdfText(f)).toLowerCase();
+    if(t.length<80){msg.textContent="Could not extract readable text from that PDF (it may be scanned images). Adjust the sections manually above.";return;}
+    const heads=[["cover","team identity","season summary"],["robot","design","iteration","mechanism","cad"],
+      ["software","control","autonomous","sensor"],["outreach","community","impact","event"],
+      ["sustainability","funding","budget","sponsor"],["award","reflection","lessons","next steps"]];
+    const counts=heads.map(hs=>hs.reduce((n,h)=>n+(t.split(h).length-1),0));
+    const sum=counts.reduce((a,b)=>a+b,0)||1;
+    counts.forEach((c,i)=>{budgetVals[i]=Math.max(0.5,Math.round(c/sum*15*2)/2);});
+    // nudge rounding drift onto the largest section so the total is 15.0
+    const drift=15-budgetVals.reduce((a,b)=>a+b,0);
+    const big=budgetVals.indexOf(Math.max(...budgetVals));
+    budgetVals[big]=Math.max(0.5,budgetVals[big]+drift);
+    renderBudget();
+    msg.textContent="✓ Estimated from "+f.name+" headings — check each section and adjust. This is a rough keyword estimate, not a page count.";
+  }catch(e){msg.textContent="Could not read that PDF in this browser. Adjust the sections manually above.";}
+};
+
+/* ---------- Practice Library ---------- */
+function setLibraryTab(which){
+  $("tabFlash").classList.toggle("active",which==="flash");
+  $("tabBank").classList.toggle("active",which==="bank");
+  $("flashPane").style.display=which==="flash"?"":"none";
+  $("bankPane").style.display=which==="bank"?"":"none";
+  if(which==="bank")renderBank();
+}
+$("tabFlash").onclick=()=>setLibraryTab("flash");
+$("tabBank").onclick=()=>setLibraryTab("bank");
+
+function generateDeck(){
+  const s=pillarScores();
+  const gapTopics=Object.keys(s).filter(p=>s[p]<45)
+    .flatMap(p=>AWARD_TOPICS[p==="Motivate"?"Reach":p]||[]);
+  const awardTopics=AWARD_TOPICS[$("targetAward").value]||[];
+  const pool=[...new Set([...gapTopics,...awardTopics,...TOPICS])];
+  let deck=[];
+  for(const t of shuffle(pool)){
+    if(deck.length>=12)break;
+    const q=shuffle(BANK[t])[0];
+    if(q&&!deck.some(d=>d.q===q))deck.push({topic:t,q});
+  }
+  while(deck.length<12){
+    const pick=ALL_Q[Math.floor(Math.random()*ALL_Q.length)];
+    if(!deck.some(d=>d.q===pick.q))deck.push(pick);
+  }
+  state.deck=deck;state.deckIdx=0;
+  $("deckIntro").style.display="none";$("deckArea").style.display="";
+  showCard();
+}
+function showCard(){
+  const c=state.deck[state.deckIdx];if(!c)return;
+  $("flashCard").classList.remove("flipped");
+  $("cardCount").textContent="Card "+(state.deckIdx+1)+" of "+state.deck.length;
+  $("flashCat").textContent=c.topic.toUpperCase();
+  $("flashQ").textContent=c.q;
+}
+$("genDeck").onclick=generateDeck;
+$("flashRegen").onclick=generateDeck;
+$("flashNext").onclick=()=>{state.deckIdx=Math.min(state.deck.length-1,state.deckIdx+1);showCard();};
+$("flashPrev").onclick=()=>{state.deckIdx=Math.max(0,state.deckIdx-1);showCard();};
+$("flashCard").onclick=()=>$("flashCard").classList.toggle("flipped");
+$("flashCard").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();$("flashCard").classList.toggle("flipped");}};
+
+function renderTopicChips(){
+  const wrap=$("topicChips");wrap.innerHTML="";
+  ["All topics",...TOPICS].forEach(t=>{
+    const b=document.createElement("button");b.type="button";b.textContent=t;
+    if(t===state.bankTopic)b.classList.add("active");
+    b.onclick=()=>{state.bankTopic=t;renderTopicChips();renderBank();};
+    wrap.appendChild(b);
+  });
+}
+function renderBank(){
+  const q=($("bankSearch").value||"").toLowerCase();
+  let shown=0;let html="";
+  for(const t of TOPICS){
+    if(state.bankTopic!=="All topics"&&t!==state.bankTopic)continue;
+    const items=BANK[t].filter(x=>!q||x.toLowerCase().includes(q));
+    if(!items.length)continue;
+    shown+=items.length;
+    html+=`<h3 class="topic-h">${esc(t)} · ${items.length}</h3>`+items.map(x=>
+      `<div class="qrow"><p>${esc(x)}</p><button class="btn ghost small" type="button" data-practice="${esc(x)}">Practice</button></div>`).join("");
+  }
+  $("bankList").innerHTML=html||'<p class="muted">No questions match that search.</p>';
+  $("bankCount").textContent=shown+" of 510 questions shown";
+  $("bankList").querySelectorAll("[data-practice]").forEach(b=>b.onclick=()=>{
+    state.firstQuestion=b.dataset.practice;
+    $("practiceMode").value="qa";
+    renderFirstQBanner();
+    location.hash="#setup";
+  });
+}
+$("bankSearch").addEventListener("input",renderBank);
+renderTopicChips();
+
+function renderFirstQBanner(){
+  const el=$("firstQBanner");
+  if(!state.firstQuestion){el.innerHTML="";return;}
+  el.innerHTML=`<div class="banner"><div><b>First question</b><div>${esc(state.firstQuestion)}</div></div>
+    <button class="btn ghost small" type="button" id="clearFirstQ">Clear</button></div>`;
+  $("clearFirstQ").onclick=()=>{state.firstQuestion=null;renderFirstQBanner();};
+}
+
+/* ---------- Practice room ---------- */
+const MODES={presentation:"5-Minute Presentation",qa:"5-Minute Judge Q&A",
+  pit:"5-Minute Pit Timer · Voice Simulator",strict:"Strict 5 + 5 · Presentation & Q&A"};
+const SPEAKERS=["Presenter 1","Presenter 2","Driver","Coach"];
+const FILLERS=["um","uh","like","er","ah","umm","uhh","erm"];
+let recognition=null,camStream=null,pitAudio=null;
+
+function questionPool(){
+  const persona=$("persona").value,award=$("targetAward").value;
+  const topics=[...new Set([...(PERSONA_TOPICS[persona]||[]),...(AWARD_TOPICS[award]||[])])];
+  let pool=topics.flatMap(t=>(BANK[t]||[]).map(q=>({topic:t,q})));
+  // portfolio-aware: bias toward topics whose keywords appear in portfolio text
+  const text=portfolioText().toLowerCase();
+  if(text.length>60){
+    const scored=pool.map(item=>{
+      const words=item.q.toLowerCase().replace(/[^a-z\s]/g,"").split(/\s+/).filter(w=>w.length>5);
+      return{item,score:words.filter(w=>text.includes(w)).length};
+    }).sort((a,b)=>b.score-a.score);
+    pool=[...scored.slice(0,40).map(s=>s.item),...shuffle(scored.slice(40).map(s=>s.item))];
+    return pool;
+  }
+  return shuffle(pool);
+}
+function personaOpener(q){
+  const p=$("persona").value;
+  const openers={
+    "Friendly Mentor":"I'd love to hear more about this. ",
+    "Strict Technical Engineer":"Let's be precise. ",
+    "Outreach & Impact Judge":"Show me the impact. ",
+    "Championship Rapid-Fire Panel":"Quickly now — ",
+    "The Mechanical Engineer":"From a mechanical standpoint: ",
+    "The Software Architect":"On the software side: ",
+    "The Corporate Sponsor":"From a sponsor's seat: "};
+  return (openers[p]||"")+q;
+}
+
+$("enterRoom").onclick=()=>{
+  const team=$("teamNumber").value.trim();
+  if(!team){
+    $("setupErr").textContent="Please fill out the FTC team number field.";
+    $("teamNumber").focus();return;
+  }
+  $("setupErr").textContent="";
+  const mode=$("practiceMode").value;
+  state.room={
+    mode,persona:$("persona").value,award:$("targetAward").value,team,
+    phase:(mode==="qa"||mode==="pit")?"qa":"presentation",
+    secondsLeft:300,elapsed:0,running:false,started:false,timerId:null,
+    questions:questionPool(),qIdx:0,asked:0,
+    speakers:new Set(["Presenter 1"]),speaker:"Presenter 1",usedWordsAtStart:0
+  };
+  $("transcript").value="";
+  $("roomErr").textContent="";$("mediaMsg").textContent="";
+  $("roomPill").textContent=MODES[mode]+" · "+state.room.persona+" · Team "+team;
+  $("roomPersona").textContent="CIRCUIT · "+state.room.persona.toUpperCase();
+  $("pitNoiseWrap").style.display=mode==="pit"?"flex":"none";
+  $("answerChallenge").style.display=(mode==="qa"||mode==="pit")?"":"none";
+  renderSpeakerChips();updateRoomPrompt();updateTimerUI();updateMetrics();
+  show("room");
+};
+function currentQuestion(){
+  const r=state.room;
+  if(state.firstQuestion&&r.asked===0)return state.firstQuestion;
+  const item=r.questions[r.qIdx%r.questions.length];
+  return item?item.q:"What is next for your team?";
+}
+function updateRoomPrompt(){
+  const r=state.room;if(!r)return;
+  $("phasePill").textContent=r.phase==="presentation"?"Presentation phase":"Judge Q&A phase";
+  if(r.phase==="presentation"){
+    $("speechBubble").textContent=r.mode==="strict"
+      ?"Welcome, team. Strict 5 + 5: five minutes to present, then five minutes of my questions. Press Start timer when you're ready."
+      :"Welcome, team. You have five minutes to present. Press Start timer when you're ready.";
+  }else{
+    $("speechBubble").textContent=personaOpener(currentQuestion());
+  }
+  $("nextQ").disabled=!(r.started&&r.phase==="qa");
+}
+function fmt(s){s=Math.max(0,Math.round(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");}
+function updateTimerUI(){
+  const r=state.room;if(!r)return;
+  const t=$("timer");t.textContent=fmt(r.secondsLeft);
+  t.className="timer"+(r.secondsLeft<=0?" done":r.secondsLeft<=60?" low":"");
+  $("timerBar").style.width=(r.secondsLeft/300*100)+"%";
+  $("timerLabel").textContent=!r.started?"READY":r.running?(r.phase==="presentation"?"PRESENTING":"ANSWERING"):"PAUSED";
+  $("startTimer").textContent=!r.started?"▷ Start timer":r.running?"❚❚ Pause":"▷ Resume";
+}
+$("startTimer").onclick=()=>{
+  const r=state.room;if(!r)return;
+  if(!r.started){
+    r.started=true;
+    if(r.phase==="qa"){r.asked=1;}
+    updateRoomPrompt();
+  }
+  r.running=!r.running;
+  clearInterval(r.timerId);
+  if(r.running){
+    r.timerId=setInterval(()=>{
+      r.secondsLeft--;r.elapsed++;
+      if(r.secondsLeft<=0){
+        r.secondsLeft=0;
+        if(r.mode==="strict"&&r.phase==="presentation"){
+          r.phase="qa";r.secondsLeft=300;r.asked=1;
+          $("speechBubble").textContent="Time. Presentation over — now my questions. "+personaOpener(currentQuestion());
+          speak("Time. Now my questions. "+currentQuestion());
+          updateRoomPrompt();
+        }else{
+          r.running=false;clearInterval(r.timerId);
+          $("speechBubble").textContent="Time's up. End & score when you're ready to see your debrief.";
+          speak("Time's up.");
+        }
+      }
+      updateTimerUI();updateMetrics();
+    },1000);
+  }
+  updateTimerUI();
+};
+$("nextQ").onclick=()=>{
+  const r=state.room;if(!r||r.phase!=="qa")return;
+  if(state.firstQuestion&&r.asked<=1){/* first was the banner question */}
+  r.qIdx++;r.asked++;
+  updateRoomPrompt();
+  speak(currentQuestion());
+};
+$("readAloud").onclick=()=>{
+  if(!speak($("speechBubble").textContent))
+    $("mediaMsg").textContent="Speech is not available in this browser — read the prompt on screen instead.";
+};
+function stopMedia(){
+  if(recognition){try{recognition.stop();}catch(e){}recognition=null;$("micBtn").textContent="🎤 Enable microphone";}
+  if(camStream){camStream.getTracks().forEach(t=>t.stop());camStream=null;
+    $("camVideo").style.display="none";$("camBtn").textContent="📷 Enable camera";}
+  stopPitNoise();
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+}
+$("backSetup").onclick=()=>{
+  const r=state.room;
+  if(r){clearInterval(r.timerId);r.running=false;}
+  stopMedia();show("setup");
+};
+$("micBtn").onclick=()=>{
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(recognition){stopMedia();$("mediaMsg").textContent="Microphone off.";return;}
+  if(!SR){$("mediaMsg").textContent="Live speech-to-text is not available in this browser (Chrome works best). You can type or paste your transcript instead.";return;}
+  recognition=new SR();recognition.continuous=true;recognition.interimResults=false;
+  recognition.onresult=e=>{
+    let add="";
+    for(let i=e.resultIndex;i<e.results.length;i++)
+      if(e.results[i].isFinal)add+=e.results[i][0].transcript+" ";
+    if(add){$("transcript").value=($("transcript").value+" "+add).trim();updateMetrics();}
+  };
+  recognition.onerror=e=>{
+    $("mediaMsg").textContent=e.error==="not-allowed"
+      ?"Microphone permission was denied. Allow it in your browser, or type your transcript."
+      :"Microphone stopped ("+e.error+"). You can type your transcript instead.";
+    recognition=null;$("micBtn").textContent="🎤 Enable microphone";
+  };
+  recognition.onend=()=>{if(recognition){try{recognition.start();}catch(e){}}};
+  try{recognition.start();$("micBtn").textContent="🎤 Microphone on — tap to stop";
+    $("mediaMsg").textContent="Listening locally — speech becomes transcript text in this tab only.";}
+  catch(e){$("mediaMsg").textContent="Could not start the microphone in this browser.";recognition=null;}
+};
+$("camBtn").onclick=async()=>{
+  if(camStream){stopMedia();$("mediaMsg").textContent="Camera off.";return;}
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    $("mediaMsg").textContent="Camera is not available in this browser or context.";return;
+  }
+  try{
+    camStream=await navigator.mediaDevices.getUserMedia({video:true,audio:false});
+    const v=$("camVideo");v.srcObject=camStream;v.style.display="block";
+    $("camBtn").textContent="📷 Camera on — tap to stop";
+    $("mediaMsg").textContent="Camera preview is local only — nothing is recorded or sent.";
+  }catch(e){
+    $("mediaMsg").textContent="Camera permission was denied or no camera was found. Practice works fine without it.";
+  }
+};
+function stopPitNoise(){
+  if(pitAudio){try{pitAudio.ctx.close();}catch(e){}pitAudio=null;}
+  const cb=$("pitNoise");if(cb)cb.checked=false;
+}
+$("pitNoise").onchange=e=>{
+  if(!e.target.checked){stopPitNoise();return;}
+  try{
+    const ctx=new(window.AudioContext||window.webkitAudioContext)();
+    const len=ctx.sampleRate*2,buf=ctx.createBuffer(1,len,ctx.sampleRate),d=buf.getChannelData(0);
+    let last=0;
+    for(let i=0;i<len;i++){const w=Math.random()*2-1;last=(last+.02*w)/1.02;d[i]=last*3.2;}
+    const src=ctx.createBufferSource();src.buffer=buf;src.loop=true;
+    const filter=ctx.createBiquadFilter();filter.type="lowpass";filter.frequency.value=520;
+    const gain=ctx.createGain();gain.gain.value=.16;
+    const lfo=ctx.createOscillator();lfo.frequency.value=.13;
+    const lfoGain=ctx.createGain();lfoGain.gain.value=.05;
+    lfo.connect(lfoGain);lfoGain.connect(gain.gain);
+    src.connect(filter);filter.connect(gain);gain.connect(ctx.destination);
+    src.start();lfo.start();
+    pitAudio={ctx};
+  }catch(err){$("mediaMsg").textContent="Ambient audio is not available in this browser.";e.target.checked=false;}
+};
+function renderSpeakerChips(){
+  const wrap=$("speakerChips");wrap.innerHTML="";
+  SPEAKERS.forEach(name=>{
+    const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=name;
+    if(state.room&&state.room.speaker===name)b.classList.add("active");
+    b.onclick=()=>{
+      if(!state.room)return;
+      state.room.speaker=name;state.room.speakers.add(name);
+      renderSpeakerChips();updateMetrics();
+    };
+    wrap.appendChild(b);
+  });
+}
+function transcriptStats(){
+  const text=$("transcript").value.trim();
+  const words=text?text.split(/\s+/).filter(Boolean):[];
+  const fillers=words.filter(w=>FILLERS.includes(w.toLowerCase().replace(/[^a-z]/g,""))).length;
+  const elapsed=state.room?state.room.elapsed:0;
+  const pace=elapsed>5?Math.round(words.length/(elapsed/60)):0;
+  return{text,words:words.length,fillers,pace,elapsed};
+}
+function updateMetrics(){
+  const s=transcriptStats();
+  $("mWords").textContent=s.words;
+  $("mPace").textContent=s.pace;
+  $("mFillers").textContent=s.fillers;
+  $("mSpeakers").textContent=state.room?state.room.speakers.size:0;
+}
+$("transcript").addEventListener("input",updateMetrics);
+
+/* ---------- Scorecard ---------- */
+const SIGNALS=[
+ {key:"testing",label:"testing or iteration",re:/test|iterat|prototype|trial|measured|experiment/i,
+  good:"You mentioned testing or iteration, which judges love to hear.",
+  fix:"Talk about testing: what you tried, what the data said, what changed."},
+ {key:"numbers",label:"concrete numbers",re:/\d/,
+  good:"You included at least one concrete number.",
+  fix:"Add measurable results: cycle times, success rates, people reached."},
+ {key:"outreach",label:"outreach or community impact",re:/outreach|community|demo|inspire|students reached|event/i,
+  good:"You referenced outreach or community impact.",
+  fix:"Name who you reached, how many, and what changed because you showed up."},
+ {key:"failure",label:"a failure and the fix",re:/fail|broke|problem|struggl|didn't work|went wrong/i,
+  good:"You named a problem honestly — judges trust teams that do.",
+  fix:"Name a failure and what changed because of it."},
+ {key:"engineering",label:"CAD, sensors or mechanisms",re:/cad|sensor|mechanism|drivetrain|intake|encoder|pid|autonomous/i,
+  good:"You grounded claims in mechanisms, CAD or sensors.",
+  fix:"Connect design choices to CAD, sensors and mechanism evidence."},
+ {key:"budget",label:"budget or sustainability",re:/budget|sponsor|fundrais|grant|cost|sustainab/i,
+  good:"You covered budget or sustainability.",
+  fix:"Mention budget, sponsors and how the team continues next season."},
+ {key:"process",label:"engineering process",re:/process|requirements|trade-?off|decision|document/i,
+  good:"You showed an engineering process, not just a robot.",
+  fix:"Walk through requirements, trade-offs and how decisions were made."},
+ {key:"teamwork",label:"teamwork and roles",re:/team|mentor|coach|roles|leadership|training/i,
+  good:"You showed how the team works together.",
+  fix:"Say who does what, and how new members are trained."}];
+$("endScore").onclick=()=>{
+  const r=state.room;if(!r)return;
+  if(!r.started){$("roomErr").textContent="Start the timer before ending the session.";return;}
+  clearInterval(r.timerId);r.running=false;stopMedia();
+  const s=transcriptStats();
+  const text=s.text.toLowerCase();
+  const hit={};SIGNALS.forEach(sig=>hit[sig.key]=sig.re.test(s.text));
+  let score=18;
+  SIGNALS.forEach(sig=>{if(hit[sig.key])score+=7;});
+  if(s.words>=350)score+=10;else if(s.words>=180)score+=7;else if(s.words>=80)score+=4;
+  if(s.pace>=110&&s.pace<=170)score+=6;else if(s.pace>=80&&s.pace<=200)score+=3;
+  if(s.words>40&&s.fillers/Math.max(s.words,1)<0.02)score+=4;
+  if(r.speakers.size>=3)score+=4;else if(r.speakers.size===2)score+=2;
+  if(r.elapsed>=240)score+=4;else if(r.elapsed>=120)score+=2;
+  score=Math.max(5,Math.min(97,Math.round(score)));
+  const grade=score>=85?"Championship-ready — polish and rehearse the follow-ups."
+    :score>=70?"Strong rehearsal — tighten the gaps below and run it again."
+    :score>=50?"Getting there — judges need more evidence behind the claims."
+    :"Keep rehearsing — judges need more evidence.";
+  $("scoreSub").textContent=MODES[r.mode]+" · "+r.persona+" · Team "+r.team;
+  $("scoreNum").textContent=score;
+  $("scoreGrade").textContent=grade;
+  const tiles=[["Time used",fmt(r.elapsed)],["Words spoken",s.words],
+    ["Speaking pace",s.pace+" wpm"],["Filler words",s.fillers],
+    ["Questions answered",r.phase==="qa"||r.mode!=="presentation"?Math.max(r.asked,0):0],
+    ["Speakers heard",r.speakers.size]];
+  $("scoreTiles").innerHTML=tiles.map(t=>
+    `<div class="metric"><b>${esc(t[1])}</b><span>${esc(t[0])}</span></div>`).join("");
+  const worked=SIGNALS.filter(sig=>hit[sig.key]).map(sig=>sig.good);
+  if(s.pace>=110&&s.pace<=170)worked.push("Your pace ("+s.pace+" wpm) sits in the comfortable judging range.");
+  if(r.speakers.size>=2)worked.push("More than one voice presented — judges notice shared ownership.");
+  if(!worked.length)worked.push("You finished a timed rehearsal — that alone puts you ahead. Now add evidence.");
+  const fixes=SIGNALS.filter(sig=>!hit[sig.key]).map(sig=>sig.fix);
+  fixes.push("Connect each claim back to your target award ("+r.award+").");
+  if(s.fillers>Math.max(6,s.words*0.03))fixes.push("Cut filler words ("+s.fillers+" heard) — pause instead of filling silence.");
+  if(s.pace>190)fixes.push("Slow down: "+s.pace+" wpm is hard to follow. Aim for 120–160.");
+  if(s.pace>0&&s.pace<90&&s.words>60)fixes.push("Pick up the pace a little: "+s.pace+" wpm leaves judging time unused.");
+  $("workedList").innerHTML=worked.slice(0,6).map(x=>"<li>"+esc(x)+"</li>").join("");
+  $("fixList").innerHTML=fixes.slice(0,6).map(x=>"<li>"+esc(x)+"</li>").join("");
+  const ps=pillarScores();
+  const readiness=AWARDS.map(a=>{
+    const topics=AWARD_TOPICS[a]||[];
+    let v=28+Math.round(score*0.35);
+    if(a==="Design")v+=Math.round(ps.Design*0.3);
+    if(a==="Innovate")v+=Math.round(ps.Innovate*0.3);
+    if(a==="Control")v+=Math.round(ps.Control*0.3);
+    if(a==="Connect")v+=Math.round(ps.Connect*0.3);
+    if(a==="Sustain")v+=Math.round(ps.Sustain*0.3);
+    if(a==="Reach")v+=Math.round(ps.Motivate*0.3);
+    if(a==="Think")v+=(hit.process?14:0)+(hit.testing?10:0);
+    if(a==="Inspire")v+=Math.round((ps.Design+ps.Motivate+ps.Sustain)/10);
+    if(topics.some(t=>text.includes(t.split(" ")[0].toLowerCase())))v+=4;
+    if(a===r.award)v+=3;
+    return[a,Math.max(8,Math.min(96,v))];
+  });
+  $("readiness").innerHTML=readiness.map(([a,v])=>
+    `<div class="bar-row"><span>${esc(a)}</span><div class="bar"><i style="width:${v}%"></i></div><span>${v}%</span></div>`).join("");
+  $("scoreTranscript").textContent=s.text||"(No transcript captured — type or speak during the session to get delivery feedback.)";
+  state.lastReport={score,grade,tiles,worked:worked.slice(0,6),fixes:fixes.slice(0,6),readiness,transcript:s.text};
+  show("score");
+};
+$("practiceAgain").onclick=()=>show("setup");
+$("downloadReport").onclick=()=>{
+  const r=state.room,rep=state.lastReport;if(!r||!rep)return;
+  const lines=[
+    "Circuit Judge — practice scorecard",
+    MODES[r.mode]+" · "+r.persona+" · Team "+r.team+" · Target award: "+r.award,
+    "Score: "+rep.score+" / 100 — "+rep.grade,"",
+    ...rep.tiles.map(t=>t[0]+": "+t[1]),"",
+    "What worked:",...rep.worked.map(x=>"  - "+x),"",
+    "What to fix next:",...rep.fixes.map(x=>"  - "+x),"",
+    "Award readiness:",...rep.readiness.map(([a,v])=>"  "+a+": "+v+"%"),"",
+    "Full transcript:",rep.transcript||"(none)","",
+    "Made by Crazy Circuits 23889"];
+  const blob=new Blob([lines.join("\n")],{type:"text/plain"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="circuit-judge-report-team-"+r.team+".txt";
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+};
+
+/* ---------- Init ---------- */
+updateInsights();
+route();
+</script>
+</body>
+</html>
