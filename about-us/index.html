@@ -539,18 +539,6 @@ button("Boost the line", $("sponsors"), marquee.nextSibling, e => {
   document.querySelector(".track").style.animationDuration = fast ? "6s" : "20s";
   e.target.textContent = fast ? "Normal speed" : "Boost the line";
 });
-// Join FIRST: checklist with progress
-const steps = [...$("first").querySelectorAll("details")];
-const joined = meter($("first"), steps[0]);
-steps.forEach(d => {
-  const label = add("label", " I did this step", d);
-  const box = document.createElement("input");
-  box.type = "checkbox";
-  box.style.width = "auto";
-  label.prepend(box);
-  label.style.display = "block";
-  box.onchange = () => joined.style.width = `${$("first").querySelectorAll("input:checked").length / steps.length * 100}%`;
-});
 // Contact: copy the email address
 button("Copy email", $("contact"), null, e => {
   const b = e.target;
