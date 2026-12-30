@@ -188,22 +188,22 @@
   .login-overlay::before{
     width:56vmax; height:56vmax; left:-14vmax; top:-20vmax;
     background:radial-gradient(circle,rgba(98,217,107,.55),rgba(62,217,122,.18) 55%,transparent 72%);
-    animation:loginGlowA 13s ease-in-out infinite alternate;
+    animation:loginGlowA 28s ease-in-out infinite alternate;
   }
   .login-overlay::after{
     width:48vmax; height:48vmax; right:-12vmax; bottom:-18vmax;
     background:radial-gradient(circle,rgba(34,211,238,.42),rgba(184,241,105,.16) 55%,transparent 72%);
-    animation:loginGlowB 17s ease-in-out infinite alternate;
+    animation:loginGlowB 34s ease-in-out infinite alternate;
   }
   @keyframes loginGlowA{
-    from{transform:translate(0,0) scale(1); opacity:.75}
+    from{transform:translate(0,0) scale(1); opacity:.8}
     50%{opacity:1}
-    to{transform:translate(16vmax,11vmax) scale(1.18); opacity:.85}
+    to{transform:translate(6vmax,4vmax) scale(1.06); opacity:.85}
   }
   @keyframes loginGlowB{
-    from{transform:translate(0,0) scale(1.12); opacity:.65}
+    from{transform:translate(0,0) scale(1.04); opacity:.7}
     50%{opacity:.95}
-    to{transform:translate(-15vmax,-10vmax) scale(.94); opacity:.8}
+    to{transform:translate(-5vmax,-4vmax) scale(.97); opacity:.8}
   }
   @media (prefers-reduced-motion:reduce){
     .login-overlay::before,.login-overlay::after{animation:none}
