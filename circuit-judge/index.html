@@ -74,6 +74,25 @@ section{padding:44px 0 8px}
 .tabs button{background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:999px;
   padding:9px 18px;font-weight:600;font-size:14.5px}
 .tabs button.active{background:linear-gradient(180deg,var(--cyan2),var(--cyan));color:#06283d;border-color:transparent}
+.meet{padding-top:44px}
+.meet-title{font-size:clamp(34px,5.2vw,58px);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
+.meet-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:start;margin-top:26px}
+.meet-caps{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.meet-caps .card h3{color:var(--cyan2)}
+.meet-chat{background:linear-gradient(160deg,rgba(56,189,248,.14),rgba(14,30,51,.6));
+  border:1px solid var(--line);border-radius:26px;padding:24px}
+.meet-chat .chat-head{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.meet-chat .chat-head .mascot{width:110px;flex:none}
+.meet-chat .chat-head b{display:block;font-size:17px}
+.meet-chat .chat-head span{color:var(--muted);font-size:13px}
+.chat-bubble{border-radius:18px;padding:13px 16px;line-height:1.55;font-size:15px;margin:10px 0;max-width:92%}
+.chat-bubble.circuit{background:var(--panel2);border:1px solid var(--line);border-bottom-left-radius:6px}
+.chat-bubble.you{background:linear-gradient(180deg,var(--cyan2),var(--cyan));color:#06283d;
+  margin-left:auto;border-bottom-right-radius:6px;font-weight:600}
+.chat-bubble .who{display:block;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.75;margin-bottom:4px}
+.award-badge{display:inline-block;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.55);
+  color:#fbbf24;border-radius:999px;padding:6px 14px;font-weight:700;font-size:13.5px;margin-bottom:12px}
+.award-badge.target{background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.55);color:var(--cyan2)}
 .award-panel{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
 .award-panel .art{display:flex;justify-content:center}
 .award-panel .art .mascot{display:block;width:min(220px,70%)}
@@ -145,12 +164,12 @@ footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 8px;color
 ul.tight{margin:8px 0;padding-left:20px;line-height:1.65;color:var(--muted)}
 ul.tight b{color:var(--text)}
 @media(max-width:900px){
-  .hero,.grid2,.award-panel,.scorewrap{grid-template-columns:1fr}
+  .hero,.grid2,.award-panel,.scorewrap,.meet-grid{grid-template-columns:1fr}
   .grid3,.grid4{grid-template-columns:1fr 1fr}
   .stats,.metrics{grid-template-columns:1fr 1fr}
   .scorewrap{justify-items:center;text-align:center}
 }
-@media(max-width:560px){.grid3,.grid4{grid-template-columns:1fr}.budget-row{grid-template-columns:1fr 92px 46px}}
+@media(max-width:560px){.grid3,.grid4,.meet-caps{grid-template-columns:1fr}.budget-row{grid-template-columns:1fr 92px 46px}}
 </style>
 </head>
 <body>
@@ -177,6 +196,34 @@ ul.tight b{color:var(--text)}
 
 <!-- ============ OVERVIEW ============ -->
 <div class="view" id="view-overview">
+  <section class="meet" aria-labelledby="meetTitle">
+    <p class="eyebrow">Meet Circuit · AI portfolio coach</p>
+    <h2 class="meet-title" id="meetTitle">Meet Circuit</h2>
+    <p class="lead">Circuit is Crazy Circuits' AI chatbot for portfolio and judging prep. Bring your portfolio, and Circuit helps you turn it into answers judges believe.</p>
+    <div class="meet-grid">
+      <div class="meet-caps">
+        <div class="card"><h3>Asks like a judge</h3><p class="muted">Circuit reads your own portfolio and asks the judge-style follow-ups your evidence invites.</p></div>
+        <div class="card"><h3>Scores your coverage</h3><p class="muted">See how your pages cover each award pillar, and which gaps judges will probe first.</p></div>
+        <div class="card"><h3>Plans your 15 pages</h3><p class="muted">Budget your cover + 15 content pages across robot, outreach, sustainability and more.</p></div>
+        <div class="card"><h3>Rehearses you live</h3><p class="muted">Practice with judge personas, strict 5 + 5 timing, and a scorecard of what to fix next.</p></div>
+      </div>
+      <div class="meet-chat" aria-label="Sample chat with Circuit">
+        <div class="chat-head">
+          <span class="mascot" role="img" aria-label="Crazy Circuits 23889 logo"></span>
+          <span><b>Circuit</b><span>AI chatbot · portfolio + judging prep</span></span>
+        </div>
+        <div class="chat-bubble you"><span class="who">You</span>Our portfolio says our outreach reached 300 students. Is that enough?</div>
+        <div class="chat-bubble circuit"><span class="who">Circuit</span>Good start. A judge will ask: who were they, what did they do, and what changed? Add one photo and one result, and that page proves impact instead of just counting heads.</div>
+        <div class="chat-bubble you"><span class="who">You</span>Okay — quiz me on it like a real judge.</div>
+      </div>
+    </div>
+    <div class="btnrow">
+      <a class="btn" href="#setup">Start a practice session →</a>
+      <a class="btn ghost" href="#portfolio">Review my portfolio</a>
+      <button class="btn ghost" type="button" id="askCircuitBtn">Ask Circuit</button>
+    </div>
+  </section>
+
   <div class="hero">
     <div>
       <p class="eyebrow">Judging practice, rehearsed like a match</p>
@@ -198,11 +245,11 @@ ul.tight b{color:var(--text)}
 
   <section>
     <p class="eyebrow">Award showcase</p>
-    <h2>Aim at the award you want to win</h2>
-    <p class="lead">Pick a target in setup and Circuit biases its questions and feedback toward that award's evidence.</p>
+    <h2>Awards we've won — and the one we're chasing</h2>
+    <p class="lead">Crazy Circuits 23889 has won the Motivate, Team Spirit, Connect and Reach awards — and now we're going for Inspire. Pick a target in setup and Circuit biases its questions and feedback toward that award's evidence.</p>
     <div class="tabs" id="awardTabs" role="tablist" aria-label="Award showcase"></div>
     <div class="card award-panel">
-      <div><h3 id="awardTitle"></h3><p class="muted" id="awardBody" style="line-height:1.65"></p>
+      <div><span class="award-badge" id="awardBadge"></span><h3 id="awardTitle"></h3><p class="muted" id="awardBody" style="line-height:1.65"></p>
       <p><a href="#budget">Plan your 15 pages →</a></p></div>
       <div class="art"><span class="mascot" aria-hidden="true"></span></div>
     </div>
@@ -245,7 +292,7 @@ ul.tight b{color:var(--text)}
         <p class="muted">Configure your judging session.</p>
         <label class="f" for="teamNumber">FTC team number</label>
         <input type="text" id="teamNumber" inputmode="numeric" placeholder="e.g. 23889" autocomplete="off">
-        <p class="helper">Labels your practice session and scorecard. Nothing is sent or stored anywhere.</p>
+        <p class="helper">Labels your practice session and scorecard. Heads up: the apps hub login (your email and team) and the time you spend in each app are collected by Crazy Circuits 23889 to see who is using our tools.</p>
         <label class="f" for="targetAward">Target award</label>
         <select id="targetAward"></select>
         <label class="f" for="practiceMode">Practice mode</label>
@@ -546,10 +593,11 @@ const AWARD_TOPICS={
  Design:["Design Award Deep Dive","Design decisions"],Control:["Control Award Deep Dive","Software & Control"],
  Sustain:["Team & Sustainability","Financial planning"],Reach:["Outreach & Impact","Motivate & Inspire"]};
 const SHOWCASE={
- "Motivate":["Motivate Award — Tell the story that brings people in","Judges look for a team that sparks interest in FIRST and STEM in their community — events, demos and the students you inspired to join."],
- "Team Spirit":["Team Spirit Award — Show the energy behind the robot","Judges look for enthusiasm, gracious professionalism and a team identity that carries through the pit, the stands and the community."],
- "Connect":["Connect Award — Prove your professional network","Judges look for meaningful connections with engineers, companies and STEM professionals — and what your team learned from each one."],
- "Reach":["Reach Award — Document who you reached","Judges look for outreach that reaches new audiences, with numbers: who, how many, and what changed because you showed up."]};
+ "Inspire":["Inspire Award — The role-model team","Judges look for a team that is a role model in every way at once: a strong robot, real outreach impact and a sustainable team, all carried with gracious professionalism. It is the award that says the whole program inspires others.","🎯 Our target — Crazy Circuits is going for Inspire"],
+ "Motivate":["Motivate Award — Tell the story that brings people in","Judges look for a team that sparks interest in FIRST and STEM in their community — events, demos and the students you inspired to join.","🏆 Won by Crazy Circuits 23889"],
+ "Team Spirit":["Team Spirit Award — Show the energy behind the robot","Judges look for enthusiasm, gracious professionalism and a team identity that carries through the pit, the stands and the community.","🏆 Won by Crazy Circuits 23889"],
+ "Connect":["Connect Award — Prove your professional network","Judges look for meaningful connections with engineers, companies and STEM professionals — and what your team learned from each one.","🏆 Won by Crazy Circuits 23889"],
+ "Reach":["Reach Award — Document who you reached","Judges look for outreach that reaches new audiences, with numbers: who, how many, and what changed because you showed up.","🏆 Won by Crazy Circuits 23889"]};
 const PILLARS={
  Design:["Design evidence","Robot design process, CAD, mechanisms and iteration evidence.",["cad","design","mechanism","iteration","prototype","drivetrain","intake","3d print","manufactur"]],
  Innovate:["Innovate evidence","Novel mechanisms, creative solutions and what makes the robot unique.",["innovat","novel","creative","unique","first time","custom","new approach"]],
@@ -629,25 +677,35 @@ function openModal(id){$(id).classList.add("on");}
 function closeModals(){document.querySelectorAll(".modal").forEach(m=>m.classList.remove("on"));}
 $("howBtn").onclick=()=>openModal("howModal");
 $("aiBtn").onclick=()=>openModal("aiModal");
+$("askCircuitBtn").onclick=()=>openModal("aiModal");
 document.querySelectorAll("[data-close]").forEach(b=>b.onclick=closeModals);
 document.querySelectorAll(".modal").forEach(m=>m.addEventListener("click",e=>{if(e.target===m)closeModals();}));
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeModals();});
 
 /* ---------- Overview award showcase ---------- */
 const awardTabs=$("awardTabs");
+function setAward(name){
+  $("awardTitle").textContent=SHOWCASE[name][0];
+  $("awardBody").textContent=SHOWCASE[name][1];
+  const badge=$("awardBadge");
+  badge.textContent=SHOWCASE[name][2]||"";
+  badge.classList.toggle("target",name==="Inspire");
+}
 Object.keys(SHOWCASE).forEach((name,i)=>{
   const b=document.createElement("button");
   b.type="button";b.textContent=name;b.setAttribute("role","tab");
+  b.setAttribute("aria-selected",i===0?"true":"false");
   if(i===0)b.classList.add("active");
   b.onclick=()=>{
-    awardTabs.querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));
-    $("awardTitle").textContent=SHOWCASE[name][0];
-    $("awardBody").textContent=SHOWCASE[name][1];
+    awardTabs.querySelectorAll("button").forEach(x=>{
+      x.classList.toggle("active",x===b);
+      x.setAttribute("aria-selected",x===b?"true":"false");
+    });
+    setAward(name);
   };
   awardTabs.appendChild(b);
 });
-$("awardTitle").textContent=SHOWCASE["Motivate"][0];
-$("awardBody").textContent=SHOWCASE["Motivate"][1];
+setAward(Object.keys(SHOWCASE)[0]);
 document.querySelectorAll("[data-goto-bank]").forEach(a=>a.addEventListener("click",()=>setLibraryTab("bank")));
 
 /* ---------- Setup selects & voices ---------- */
@@ -1358,5 +1416,9 @@ $("downloadReport").onclick=()=>{
 updateInsights();
 route();
 </script>
+<!-- Mouse glow: same tech as the Our Website tab (360px radial glow that follows the pointer), in this site's color -->
+<style>#glow{position:fixed;left:0;top:0;width:360px;height:360px;margin:-180px;border-radius:50%;background:radial-gradient(color-mix(in srgb,var(--glow) 25%,transparent),transparent 70%);opacity:.5;pointer-events:none;z-index:5}</style>
+<div id="glow" aria-hidden="true" style="--glow:var(--cyan)"></div>
+<script>addEventListener("pointermove",e=>document.getElementById("glow").style.translate=`${e.clientX}px ${e.clientY}px`);</script>
 </body>
 </html>
