@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Crazy Circuits 23889 — Apps</title>
-<meta name="description" content="Free FTC tools made by Crazy Circuits 23889: Shooter Hood Simulator and BIOBUZZ Wordle.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%2300a884'/%3E%3Ctext x='50' y='66' font-size='44' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'%3ECC%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Free FTC tools made by Crazy Circuits 23889: Shooter Hood Simulator, BIOBUZZ Wordle, Circuit Court, and Code Circuit.">
+<link rel="icon" type="image/png" href="logo.png">
 <style>
   :root{
     --green:#00a884; --green-dark:#008069; --teal:#075e54;
@@ -52,8 +52,8 @@
   body.collapsed .item{justify-content:center; padding:10px 6px}
   body.collapsed .item .avatar{width:44px; height:44px; font-size:15px}
   .side-head .logo{height:40px; width:auto; max-width:170px; object-fit:contain}
-  .collapsed-mark{display:none}
-  body.collapsed .collapsed-mark{display:flex}
+  .collapsed-mark{display:none; width:54px; height:auto}
+  body.collapsed .collapsed-mark{display:block}
   .toggle{
     flex:none; margin-left:auto; background:none; border:none; cursor:pointer;
     color:var(--muted); font-size:19px; line-height:1; padding:7px 8px; border-radius:8px;
@@ -69,9 +69,12 @@
     display:flex; align-items:center; justify-content:center;
     color:#fff; font-weight:700; font-size:15px; user-select:none;
   }
-  .avatar.cc{background:var(--green)}
+  .avatar.cc{background:#fff; border:1px solid var(--border); overflow:hidden; padding:2px}
+  .avatar img{width:100%; height:auto; display:block}
   .avatar.sim{background:#1f7a5c}
   .avatar.wordle{background:#b8860b}
+  .avatar.court{background:#6b4fa1}
+  .avatar.code{background:#2563a8}
   .side-head .who{line-height:1.25; min-width:0}
   .side-head .who b{font-size:16px; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .side-head .who span{font-size:12.5px; color:var(--muted)}
@@ -170,7 +173,7 @@
   <aside class="sidebar">
     <div class="side-head">
       <img class="logo" src="logo.png" alt="Crazy Circuits #23889">
-      <div class="avatar cc collapsed-mark">CC</div>
+      <img class="collapsed-mark" src="logo.png" alt="Crazy Circuits #23889">
     </div>
     <div class="search"><input id="search" type="search" placeholder="Search apps" aria-label="Search apps"></div>
     <nav class="list" id="list" aria-label="Apps"></nav>
@@ -181,7 +184,7 @@
     <div class="main-head">
       <button class="toggle" id="toggleMain" title="Show or hide panel" aria-label="Show or hide panel" style="margin-left:0">&#9776;</button>
       <button class="back" id="back" aria-label="Back to apps">&#8592;</button>
-      <div class="avatar cc" id="headAvatar">CC</div>
+      <div class="avatar cc" id="headAvatar"><img src="logo.png" alt="Crazy Circuits #23889"></div>
       <div class="who"><b id="headTitle">Crazy Circuits 23889</b><span id="headSub">Pick an app on the left</span></div>
       <button class="head-btn" id="reload" title="Reload app" hidden>&#8635;<span class="lbl">Reload</span></button>
       <a class="head-btn" id="openTab" href="#" target="_blank" rel="noopener" title="Open in a new tab" hidden>&#8599;<span class="lbl">Open</span></a>
@@ -216,6 +219,22 @@
       initials: "BW",
       cls: "wordle",
       url: "https://crazycircuitsrobotics-sketch.github.io/23889-biobuzz-wordle/"
+    },
+    {
+      id: "circuit-court",
+      name: "Circuit Court",
+      sub: "Judging practice arena",
+      initials: "CC",
+      cls: "court",
+      url: "https://circuit-court-crazy-circuits.onrender.com/#overview"
+    },
+    {
+      id: "code-circuit",
+      name: "Code Circuit",
+      sub: "FTC code quiz",
+      initials: "{}",
+      cls: "code",
+      url: "https://ftc-circuit-frenzy.base44.app/quiz/code"
     }
   ];
 
@@ -288,7 +307,8 @@
       document.getElementById("item-" + a.id).classList.remove("active");
     });
     var ha = document.getElementById("headAvatar");
-    ha.className = "avatar cc"; ha.textContent = "CC";
+    ha.className = "avatar cc";
+    ha.innerHTML = '<img src="logo.png" alt="Crazy Circuits #23889">';
     document.getElementById("headTitle").textContent = "Crazy Circuits 23889";
     document.getElementById("headSub").textContent = "Pick an app on the left";
     document.getElementById("openTab").hidden = true;
