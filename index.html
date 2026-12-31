@@ -337,6 +337,192 @@
     .app-loading .ring{animation-duration:1.6s}
   }
 
+
+  /* ---------- Circuit Points leaderboard ---------- */
+  .cp-chip{
+    flex:none; display:inline-flex; align-items:center; gap:6px; cursor:pointer;
+    border:1px solid rgba(62,217,122,.55); background:rgba(62,217,122,.12);
+    color:var(--text); font:inherit; font-weight:900; font-size:13.5px;
+    border-radius:999px; padding:8px 13px; min-height:38px;
+    transition:background .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .cp-chip:hover{background:rgba(62,217,122,.25); box-shadow:0 0 16px rgba(62,217,122,.45); transform:translateY(-1px)}
+  .cp-chip:active{transform:scale(.95)}
+  .cp-chip .bolt{color:#3ed97a}
+  .lb-nav{border-top:1px solid var(--border); flex:none}
+  .lb-nav .item .avatar{background:linear-gradient(145deg,#f59e0b,#92400e); border-color:#fbbf24; box-shadow:0 0 14px rgba(251,191,36,.4); font-size:21px}
+  body.collapsed .lb-nav .item .meta,body.collapsed .lb-nav .item .chev{display:none}
+  @media (max-width:820px){ body.collapsed .lb-nav .item .meta{display:block} }
+  .lb-banner{
+    width:100%; margin-top:34px; border-radius:20px; padding:clamp(22px,3.5vw,34px);
+    text-align:left; color:#eafff1; position:relative; overflow:hidden;
+    background:linear-gradient(120deg,#052e1b,#0a5c34 55%,#0e7a43);
+    border:1px solid rgba(62,217,122,.55);
+    box-shadow:0 18px 44px rgba(0,0,0,.35),0 0 30px rgba(62,217,122,.25);
+    display:flex; align-items:center; gap:22px; flex-wrap:wrap;
+  }
+  .lb-banner .trophy{font-size:54px; animation:trophyBob 2.2s ease-in-out infinite; filter:drop-shadow(0 6px 14px rgba(0,0,0,.4))}
+  @keyframes trophyBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+  .lb-banner h2{font-size:clamp(22px,3vw,30px); font-weight:900; text-transform:uppercase; line-height:1.1}
+  .lb-banner p{color:#b9f4cd; line-height:1.55; margin-top:6px; max-width:560px; font-size:14.5px}
+  .lb-banner .lb-banner-stats{font-family:var(--mono); font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:#8ff0b3; margin-top:10px}
+  .lb-banner button{
+    margin-left:auto; border:none; cursor:pointer; font:inherit; font-weight:900;
+    background:#3ed97a; color:#052e1b; border-radius:999px; padding:14px 22px; min-height:50px;
+    transition:background .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .lb-banner button:hover{background:#62e894; transform:translateY(-2px); box-shadow:0 10px 24px rgba(62,217,122,.5)}
+  .lb-banner button:active{transform:scale(.96)}
+  .leaderboard-view{
+    position:absolute; inset:0; overflow-y:auto; overflow-x:hidden; padding:30px 22px 44px;
+    background-image:radial-gradient(700px 420px at 85% -5%,rgba(62,217,122,.16),transparent 60%),
+      radial-gradient(600px 400px at -10% 30%,rgba(251,191,36,.08),transparent 60%),var(--circuit);
+    background-attachment:fixed;
+    opacity:0; visibility:hidden; pointer-events:none; transition:opacity .25s ease, visibility .25s;
+  }
+  .leaderboard-view.show{opacity:1; visibility:visible; pointer-events:auto}
+  .lb-inner{max-width:980px; margin:0 auto; display:flex; flex-direction:column; gap:18px}
+  .lb-hero{text-align:center}
+  .lb-hero .trophy{font-size:58px; display:inline-block; animation:trophyBob 2.2s ease-in-out infinite; filter:drop-shadow(0 8px 18px rgba(251,191,36,.45))}
+  .lb-hero h1{font-size:clamp(28px,4vw,42px); font-weight:900; text-transform:uppercase; line-height:1.05}
+  .lb-hero p{color:var(--muted); margin-top:8px; line-height:1.55}
+  .lb-refresh{
+    margin-top:14px; border:1px solid var(--border); background:var(--panel); color:var(--text);
+    font:inherit; font-weight:800; border-radius:999px; padding:9px 17px; cursor:pointer; min-height:42px;
+    transition:border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+  }
+  .lb-refresh:hover{border-color:#3ed97a; box-shadow:0 0 16px rgba(62,217,122,.4)}
+  .lb-refresh:active{transform:scale(.95)}
+  .lb-card{background:var(--panel); border:1px solid var(--border); border-radius:20px; padding:clamp(18px,3vw,28px); box-shadow:var(--shadow)}
+  .lb-profile-top{display:flex; align-items:center; gap:18px; flex-wrap:wrap}
+  .lb-avatar{
+    width:64px; height:64px; border-radius:50%; flex:none; display:flex; align-items:center; justify-content:center;
+    font-weight:900; font-size:24px; color:#fff; border:3px solid rgba(62,217,122,.7);
+    box-shadow:0 0 18px rgba(62,217,122,.4);
+  }
+  .lb-profile-top h2{font-size:22px; font-weight:900; line-height:1.15}
+  .lb-profile-top .sub{color:var(--muted); font-size:13.5px; margin-top:3px}
+  .lb-cp-total{margin-left:auto; text-align:right}
+  .lb-cp-total .num{font-size:38px; font-weight:900; color:#3ed97a; line-height:1; text-shadow:0 0 18px rgba(62,217,122,.5)}
+  .lb-cp-total .lbl{font-family:var(--mono); font-size:11px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-top:4px}
+  .lb-streak-row{display:flex; gap:14px; flex-wrap:wrap; margin-top:20px}
+  .lb-stat{
+    flex:1 1 150px; border:1px solid var(--border); border-radius:16px; padding:15px;
+    background:var(--panel-head); text-align:center;
+  }
+  .lb-stat .big{font-size:27px; font-weight:900; line-height:1.1}
+  .lb-stat .lbl{font-family:var(--mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--muted); margin-top:5px; line-height:1.5}
+  .flame{display:inline-block; animation:flameFlicker 1s ease-in-out infinite alternate; transform-origin:50% 85%}
+  @keyframes flameFlicker{from{transform:scale(1) rotate(-3deg)}to{transform:scale(1.16) rotate(3deg)}}
+  .lb-goal{margin-top:20px}
+  .lb-goal-head{display:flex; justify-content:space-between; gap:12px; font-weight:800; font-size:14px; flex-wrap:wrap}
+  .lb-goal-head span:last-child{color:#3ed97a}
+  .lb-bar{height:16px; border-radius:999px; background:var(--panel-head); border:1px solid var(--border); overflow:hidden; margin-top:9px}
+  .lb-bar i{
+    display:block; height:100%; width:0; border-radius:999px;
+    background:linear-gradient(90deg,#1db954,#3ed97a,#c6f16d);
+    box-shadow:0 0 14px rgba(62,217,122,.7); transition:width .7s cubic-bezier(.2,.9,.25,1);
+  }
+  .lb-challenges{list-style:none; margin-top:16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:10px}
+  .lb-challenges li{
+    border:1px solid var(--border); border-radius:14px; padding:12px 14px; font-size:13.5px; font-weight:700;
+    display:flex; gap:9px; align-items:center; background:var(--panel);
+  }
+  .lb-challenges li.done{border-color:rgba(62,217,122,.7); background:rgba(62,217,122,.1); color:var(--text)}
+  .lb-challenges li .check{font-size:17px}
+  .lb-next{margin-top:14px; color:var(--muted); font-size:14px; line-height:1.55}
+  .lb-next b{color:var(--text)}
+  .lb-login-cta{
+    border:none; cursor:pointer; font:inherit; font-weight:900; background:#1db954; color:#fff;
+    border-radius:999px; padding:13px 21px; min-height:48px; margin-top:14px;
+    transition:filter .18s ease, transform .18s ease;
+  }
+  .lb-login-cta:hover{filter:brightness(1.1)} .lb-login-cta:active{transform:scale(.96)}
+  .lb-tabs{display:flex; gap:9px; overflow-x:auto; padding:4px 2px 10px; scrollbar-width:thin}
+  .lb-tab{
+    flex:none; border:1px solid var(--border); background:var(--panel); color:var(--muted);
+    font:inherit; font-weight:800; font-size:13.5px; border-radius:999px; padding:11px 16px;
+    cursor:pointer; min-height:44px; transition:all .2s ease;
+  }
+  .lb-tab:hover{border-color:#3ed97a; color:var(--text)}
+  .lb-tab.active{background:#1db954; border-color:#1db954; color:#fff; box-shadow:0 8px 20px rgba(62,217,122,.45)}
+  .lb-list{display:flex; flex-direction:column; gap:10px; animation:lbFade .3s ease}
+  @keyframes lbFade{from{opacity:0; transform:translateY(8px)}to{opacity:1; transform:none}}
+  .lb-row{
+    display:flex; align-items:center; gap:14px; background:var(--panel);
+    border:1px solid var(--border); border-radius:16px; padding:13px 16px; box-shadow:var(--shadow);
+    transition:transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+  }
+  .lb-row:hover{transform:translateY(-2px); border-color:rgba(62,217,122,.7); box-shadow:0 12px 28px rgba(0,0,0,.25),0 0 18px rgba(62,217,122,.3)}
+  .lb-row.me{border-color:#3ed97a; box-shadow:0 0 0 1px #3ed97a,0 0 22px rgba(62,217,122,.45)}
+  .lb-row.top1{background:linear-gradient(100deg,rgba(251,191,36,.22),var(--panel) 55%); border-color:#fbbf24; box-shadow:0 0 26px rgba(251,191,36,.5)}
+  .lb-row.top2{background:linear-gradient(100deg,rgba(203,213,225,.2),var(--panel) 55%); border-color:#cbd5e1}
+  .lb-row.top3{background:linear-gradient(100deg,rgba(217,119,6,.2),var(--panel) 55%); border-color:#d97706}
+  .lb-rank{font-size:21px; font-weight:900; min-width:44px; text-align:center}
+  .lb-row .lb-avatar{width:48px; height:48px; font-size:18px; border-width:2px}
+  .lb-who{flex:1; min-width:0}
+  .lb-who b{display:block; font-size:16px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .lb-who span{color:var(--muted); font-size:12.5px; display:block; margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .lb-who .mini-badges{font-size:14px; letter-spacing:2px; margin-top:3px}
+  .lb-metric{text-align:right; flex:none}
+  .lb-metric .val{font-size:21px; font-weight:900; color:#3ed97a}
+  .lb-metric .unit{font-family:var(--mono); font-size:10px; letter-spacing:.13em; text-transform:uppercase; color:var(--muted)}
+  .lb-empty{text-align:center; color:var(--muted); line-height:1.6; padding:26px 16px}
+  .lb-empty b{color:var(--text); display:block; font-size:17px; margin-bottom:5px}
+  .lb-two{display:grid; grid-template-columns:1fr 1fr; gap:18px}
+  .lb-two h3,.lb-card>h3{font-size:15px; font-weight:900; text-transform:uppercase; letter-spacing:.1em; margin-bottom:14px}
+  .lb-calendar{display:grid; grid-template-columns:repeat(7,1fr); gap:7px}
+  .lb-day{
+    aspect-ratio:1; border-radius:10px; border:1px solid var(--border); background:var(--panel-head);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1px;
+    font-size:11px; font-weight:800; color:var(--muted); min-height:42px;
+  }
+  .lb-day .dow{font-family:var(--mono); font-size:8.5px; letter-spacing:.08em; text-transform:uppercase}
+  .lb-day.done{background:linear-gradient(145deg,#1db954,#0a5c34); border-color:#3ed97a; color:#fff; box-shadow:0 0 12px rgba(62,217,122,.55)}
+  .lb-day.today{outline:2px solid #fbbf24; outline-offset:1px}
+  .lb-badges{display:grid; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:11px}
+  .lb-badge{
+    border:1px solid var(--border); border-radius:16px; padding:15px 10px; text-align:center;
+    background:var(--panel-head); opacity:.45; filter:grayscale(.8);
+    transition:transform .2s ease, opacity .2s ease, box-shadow .2s ease;
+  }
+  .lb-badge.earned{opacity:1; filter:none; border-color:rgba(251,191,36,.75); background:linear-gradient(160deg,rgba(251,191,36,.16),var(--panel)); box-shadow:0 0 16px rgba(251,191,36,.3)}
+  .lb-badge:hover{transform:translateY(-3px) scale(1.03)}
+  .lb-badge .icon{font-size:33px; display:block}
+  .lb-badge b{display:block; font-size:12.5px; margin-top:7px; line-height:1.3}
+  .lb-badge span{display:block; font-size:11px; color:var(--muted); margin-top:4px; line-height:1.4}
+  .lb-how{color:var(--muted); line-height:1.65; font-size:14px}
+  .lb-how b{color:#3ed97a}
+  #confettiCanvas{position:fixed; inset:0; z-index:400; pointer-events:none}
+  .cp-popup{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%,140%); z-index:401;
+    width:min(430px,calc(100vw - 32px)); background:#052e1b; color:#eafff1;
+    border:1px solid #3ed97a; border-radius:20px; padding:20px 22px; text-align:center;
+    box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 34px rgba(62,217,122,.55);
+    transition:transform .45s cubic-bezier(.2,1.4,.35,1);
+  }
+  .cp-popup.show{transform:translate(-50%,0)}
+  .cp-popup .plus{font-size:36px; font-weight:900; color:#3ed97a; text-shadow:0 0 18px rgba(62,217,122,.8)}
+  .cp-popup .what{font-weight:800; margin-top:4px; line-height:1.45}
+  .cp-popup .rank{color:#9fe8bb; font-size:13.5px; margin-top:7px; line-height:1.5}
+  .cp-popup button{
+    margin-top:14px; border:none; cursor:pointer; font:inherit; font-weight:900;
+    background:#3ed97a; color:#052e1b; border-radius:999px; padding:11px 19px; min-height:44px;
+  }
+  .cp-popup button.ghost{background:transparent; color:#9fe8bb; border:1px solid rgba(62,217,122,.6); margin-left:8px}
+  @media (max-width:820px){
+    .leaderboard-view{padding:22px 14px 36px}
+    .lb-two{grid-template-columns:1fr}
+    .lb-cp-total{margin-left:0; text-align:left}
+    .lb-banner button{margin-left:0; width:100%}
+    .lb-rank{min-width:36px; font-size:18px}
+    .lb-metric .val{font-size:18px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .lb-banner .trophy,.lb-hero .trophy,.flame{animation:none}
+    .lb-list{animation:none}
+  }
+
   /* ---------- Futuristic loading animation (real logo, untouched) ---------- */
   .splash{
     position:fixed; inset:0; z-index:300; display:flex; align-items:center; justify-content:center;
@@ -546,6 +732,7 @@
     </div>
     <div class="search"><input id="search" type="search" placeholder="Search apps" aria-label="Search apps" autocomplete="off"></div>
     <nav class="list" id="list" aria-label="Apps"></nav>
+    <div class="lb-nav"><button class="item" id="lbNavBtn" title="Circuit Leaderboard"><div class="avatar" aria-hidden="true">🏆</div><div class="meta"><b>Circuit Leaderboard</b><span>Circuit Points · Streaks · Badges</span></div><span class="chev" aria-hidden="true">›</span></button></div>
     <div class="side-foot">
       <div id="userBox" hidden><span id="userLine"></span><br><button type="button" id="switchAccount">Switch account</button></div>
       <div>Made by Crazy Circuits 23889</div>
@@ -558,6 +745,7 @@
       <button class="back" id="back" aria-label="Back to apps">&#8592;</button>
       <div class="avatar cc" id="headAvatar" style="display:none"><img src="logo-square.png" alt="Crazy Circuits #23889"></div>
       <div class="who"><b id="headTitle"></b><span id="headSub"></span></div>
+      <button type="button" class="cp-chip" id="cpChip" title="Your Circuit Points — view leaderboard" aria-label="Your Circuit Points, view leaderboard"><span class="bolt" aria-hidden="true">⚡</span><span id="cpChipNum">0</span> CP</button>
       <button type="button" class="head-btn" id="soundToggle" aria-pressed="false" title="Mute sound effects" aria-label="Mute sound effects"><span id="soundIcon" aria-hidden="true">&#128266;</span><span class="lbl" id="soundLabel">Sound on</span></button>
     </div>
     <div class="stage" id="stage">
@@ -580,6 +768,16 @@
             Try a different name, or clear the search to see every application.
             <br><button type="button" id="clearSearchBtn">Clear search</button>
           </div>
+
+          <section class="lb-banner" aria-label="Circuit Leaderboard">
+            <span class="trophy" aria-hidden="true">🏆</span>
+            <div>
+              <h2>Circuit Leaderboard</h2>
+              <p>Earn Circuit Points, keep your Wordle flame alive, collect badges and climb the ranks against FTC teams everywhere.</p>
+              <div class="lb-banner-stats" id="lbBannerStats">Daily Wordle +10 CP · Circuit Frenzy +25 CP · Portfolio milestone +50 CP</div>
+            </div>
+            <button type="button" id="lbBannerBtn">View leaderboard →</button>
+          </section>
 
           <section class="about-section" aria-labelledby="aboutTitle">
             <p class="eyebrow">About Crazy Circuits</p>
@@ -615,6 +813,48 @@
             </nav>
             <div class="foot-small">Built by Crazy Circuits FTC Team.<br>&copy; <span id="footerYear">2026</span> Crazy Circuits FTC Team #23889. All rights reserved.</div>
           </footer>
+        </div>
+      </div>
+      <div class="leaderboard-view" id="leaderboardView" aria-label="Circuit Points leaderboard">
+        <div class="lb-inner">
+          <div class="lb-hero">
+            <span class="trophy" aria-hidden="true">🏆</span>
+            <h1>Circuit Leaderboard</h1>
+            <p>Earn Circuit Points, build your Wordle streak, collect badges, and climb the ranks with FTC teams everywhere. Weekly Champions reset every Monday (Eastern Time) — all-time records are forever.</p>
+            <button type="button" class="lb-refresh" id="lbRefresh">↻ Refresh leaderboard</button>
+          </div>
+
+          <section class="lb-card" id="lbProfile" aria-label="Your Circuit Points profile"></section>
+
+          <div>
+            <div class="lb-tabs" id="lbTabs" role="tablist" aria-label="Leaderboard sections"></div>
+            <div class="lb-list" id="lbList"></div>
+          </div>
+
+          <div class="lb-two">
+            <section class="lb-card" aria-label="Your streak calendar">
+              <h3>🔥 Streak calendar</h3>
+              <div class="lb-calendar" id="lbCalendar"></div>
+              <p class="lb-next" id="lbCalendarNote"></p>
+            </section>
+            <section class="lb-card" aria-label="Your badges">
+              <h3>🎖️ Badge collection</h3>
+              <div class="lb-badges" id="lbBadges"></div>
+            </section>
+          </div>
+
+          <section class="lb-card" aria-label="How to earn Circuit Points">
+            <h3>⚡ How to earn Circuit Points</h3>
+            <p class="lb-how">
+              <b>+10 CP</b> complete the Daily Wordle &nbsp;·&nbsp;
+              <b>+25 CP</b> complete a Circuit Frenzy circuit &nbsp;·&nbsp;
+              <b>+50 CP</b> complete an Engineering Portfolio milestone in Circuit Judge &nbsp;·&nbsp;
+              <b>+5 CP</b> first visit to each application &nbsp;·&nbsp;
+              <b>+20 CP</b> reach your daily goal &nbsp;·&nbsp;
+              <b>bonus CP</b> at 3, 7, 14, 30, 50 and 100-day streaks.<br>
+              Points are awarded once per completion — refreshing or reopening an activity never double-counts. Streaks use Eastern Time, matching the Daily Wordle's 5:00 AM ET rollover.
+            </p>
+          </section>
         </div>
       </div>
     </div>
@@ -894,6 +1134,8 @@
 
   function open(id) {
     id = resolveId(id);
+    if (id === "leaderboard") { openLeaderboard(); return; }
+    if (typeof hideLeaderboard === "function") hideLeaderboard();
     var app = APPS.filter(function (a) { return a.id === id; })[0];
     if (!app) return;
     if (app.gated && !isLoggedIn()) { requireLogin(id); return; }
@@ -931,9 +1173,13 @@
     document.title = app.name + " — Crazy Circuits 23889";
     if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
     document.body.classList.add("open");   // mobile: show the app pane
+    if (typeof awardCp === "function" && isLoggedIn()) {
+      awardCp("explore", "explore:" + id, id);
+    }
   }
 
   function home() {
+    if (typeof hideLeaderboard === "function") hideLeaderboard();
     current = null;
     viewingList = false;
     Object.keys(frames).forEach(function (k) { frames[k].classList.remove("show"); });
@@ -1004,7 +1250,7 @@
     if (id && id.indexOf("id_token=") === -1) open(id); else if (!id) home();
   });
 
-  if (location.hash.length > 1 && location.hash.indexOf("id_token=") === -1) open(location.hash.slice(1));
+  if (location.hash.length > 1 && location.hash !== "#leaderboard" && location.hash.indexOf("id_token=") === -1) open(location.hash.slice(1));
   /* Mobile lands on the home page (search, card grid, About, footer);
      the back button still returns to the app list. */
   else if (window.innerWidth <= 820) document.body.classList.add("open");
@@ -1127,6 +1373,7 @@
     logLogin(user, user.method);
     overlay.hidden = true;
     showUserBox();
+    if (typeof processCpQueue === "function") setTimeout(processCpQueue, 250);
     var next = pendingAppId;
     if (!next) { try { next = sessionStorage.getItem(PENDING_KEY); } catch (e) {} }
     pendingAppId = null;
@@ -1317,6 +1564,633 @@
     }
     /* Otherwise: browse freely — login appears only for the gated apps. */
   })();
+
+  /* ---------- Circuit Points, streaks, badges & leaderboard ----------
+     Real shared data: CP events are stored by the Apps Script collector
+     in the team Google Sheet (server-deduped by eventId, points decided
+     server-side) and the leaderboard is read back from the same sheet,
+     so everyone sees the same rankings. */
+  var CP_VALUES = { wordle: 10, frenzy: 25, portfolio: 50, explore: 5, "daily-goal": 20 };
+  var CP_LABELS = {
+    wordle: "Daily Wordle completed", frenzy: "Circuit Frenzy circuit completed",
+    portfolio: "Engineering Portfolio milestone completed",
+    explore: "New application explored", "daily-goal": "Daily goal reached",
+    "streak-bonus": "Streak milestone bonus"
+  };
+  var DAILY_GOAL = 50;
+  var STREAK_MILESTONES = [3, 7, 14, 30, 50, 100];
+  var STREAK_BONUS_CP = { 3: 15, 7: 30, 14: 60, 30: 120, 50: 200, 100: 400 };
+  var APP_IDS = ["our-website", "wordle", "simulator", "circuit-judge", "circuit-frenzy"];
+  var FRENZY_CIRCUITS = ["code", "cad", "build", "outreach", "marketing", "fundraising"];
+
+  var BADGES = [
+    { id: "first-wordle", icon: "🐝", name: "First Buzz", desc: "Complete your first Daily Wordle",
+      test: function (u) { return u.wordleCount >= 1; },
+      progress: function (u) { return [Math.min(u.wordleCount, 1), 1]; } },
+    { id: "cp-100", icon: "⚡", name: "Charged Up", desc: "Earn 100 Circuit Points",
+      test: function (u) { return u.totalCp >= 100; },
+      progress: function (u) { return [Math.min(u.totalCp, 100), 100]; } },
+    { id: "cp-500", icon: "🔋", name: "Full Battery", desc: "Earn 500 Circuit Points",
+      test: function (u) { return u.totalCp >= 500; },
+      progress: function (u) { return [Math.min(u.totalCp, 500), 500]; } },
+    { id: "cp-1000", icon: "🏆", name: "Circuit Champion", desc: "Earn 1,000 Circuit Points",
+      test: function (u) { return u.totalCp >= 1000; },
+      progress: function (u) { return [Math.min(u.totalCp, 1000), 1000]; } },
+    { id: "streak-7", icon: "🔥", name: "On Fire", desc: "Reach a 7-day Wordle streak",
+      test: function (u) { return u.longestStreak >= 7; },
+      progress: function (u) { return [Math.min(u.longestStreak, 7), 7]; } },
+    { id: "streak-30", icon: "🌋", name: "Unstoppable", desc: "Reach a 30-day Wordle streak",
+      test: function (u) { return u.longestStreak >= 30; },
+      progress: function (u) { return [Math.min(u.longestStreak, 30), 30]; } },
+    { id: "streak-100", icon: "👑", name: "Streak Royalty", desc: "Reach a 100-day Wordle streak",
+      test: function (u) { return u.longestStreak >= 100; },
+      progress: function (u) { return [Math.min(u.longestStreak, 100), 100]; } },
+    { id: "first-frenzy", icon: "🧠", name: "Circuit Closed", desc: "Complete your first Circuit Frenzy circuit",
+      test: function (u) { return u.frenzyCount >= 1; },
+      progress: function (u) { return [Math.min(u.frenzyCount, 1), 1]; } },
+    { id: "all-circuits", icon: "🎛️", name: "Master of Circuits", desc: "Complete all 6 Circuit Frenzy circuits",
+      test: function (u) { return FRENZY_CIRCUITS.every(function (c) { return u.frenzyCircuits.indexOf(c) !== -1; }); },
+      progress: function (u) { return [FRENZY_CIRCUITS.filter(function (c) { return u.frenzyCircuits.indexOf(c) !== -1; }).length, 6]; } },
+    { id: "first-portfolio", icon: "📁", name: "Portfolio Pro", desc: "Complete your first Engineering Portfolio milestone",
+      test: function (u) { return u.portfolioCount >= 1; },
+      progress: function (u) { return [Math.min(u.portfolioCount, 1), 1]; } },
+    { id: "all-apps", icon: "🌐", name: "All Circuits Connected", desc: "Explore every application",
+      test: function (u) { return APP_IDS.every(function (a) { return u.exploredApps.indexOf(a) !== -1; }); },
+      progress: function (u) { return [APP_IDS.filter(function (a) { return u.exploredApps.indexOf(a) !== -1; }).length, APP_IDS.length]; } }
+  ];
+
+  var LB_TABS = [
+    { id: "overall", label: "⚡ Overall Circuit Points", unit: "CP",
+      metric: function (u) { return u.totalCp; } },
+    { id: "longest-streak", label: "🔥 Longest Wordle Streak", unit: "day streak",
+      metric: function (u) { return u.longestStreak; } },
+    { id: "current-streak", label: "🌡️ Current Wordle Streak", unit: "days active",
+      metric: function (u) { return u.currentStreak; } },
+    { id: "frenzy", label: "🧠 Circuit Frenzy Champions", unit: "circuits",
+      metric: function (u) { return u.frenzyCount; } },
+    { id: "portfolio", label: "📁 Engineering Portfolio", unit: "milestones",
+      metric: function (u) { return u.portfolioCount; } },
+    { id: "weekly", label: "📅 Weekly Champions", unit: "CP this week",
+      metric: function (u) { return u.weeklyCp; } }
+  ];
+
+  var lbData = null;          // last leaderboard payload from the sheet
+  var lbTab = "overall";
+  var myHash = null;          // SHA-256 of my email, matches server ids
+  var displayedCp = 0;        // animated CP counter value
+  var popupQueue = [];
+  var popupShowing = false;
+
+  function escHtml(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+  function avatarColor(seed) {
+    var colors = ["#1db954", "#0891b2", "#7c3aed", "#db2777", "#ea580c", "#2563eb", "#ca8a04", "#0d9488"];
+    var h = 0;
+    for (var i = 0; i < seed.length; i++) h = (h * 31 + seed.charCodeAt(i)) >>> 0;
+    return colors[h % colors.length];
+  }
+  function initials(name) {
+    var parts = String(name || "?").trim().split(/\s+/);
+    return ((parts[0] || "?")[0] + (parts.length > 1 ? parts[parts.length - 1][0] : "")).toUpperCase();
+  }
+  function myStats() {
+    if (!lbData || !myHash) return null;
+    for (var i = 0; i < lbData.users.length; i++) {
+      if (lbData.users[i].id === myHash) return lbData.users[i];
+    }
+    return null;
+  }
+  function myRank(tabId) {
+    if (!lbData || !myHash) return null;
+    var tab = LB_TABS.filter(function (t) { return t.id === (tabId || "overall"); })[0];
+    var sorted = lbData.users.slice().sort(function (a, b) { return tab.metric(b) - tab.metric(a); });
+    for (var i = 0; i < sorted.length; i++) if (sorted[i].id === myHash) return i + 1;
+    return null;
+  }
+  function computeMyHash() {
+    var user = currentUser || savedUser();
+    if (!user || !window.crypto || !crypto.subtle) { myHash = null; return Promise.resolve(null); }
+    return crypto.subtle.digest("SHA-256", new TextEncoder().encode(user.email.toLowerCase()))
+      .then(function (buf) {
+        myHash = Array.prototype.map.call(new Uint8Array(buf), function (b) {
+          return ("0" + b.toString(16)).slice(-2);
+        }).join("");
+        return myHash;
+      }).catch(function () { myHash = null; return null; });
+  }
+
+  /* ----- confetti (no library, Crazy Circuits colors) ----- */
+  function confettiBurst(big) {
+    var canvas = document.getElementById("confettiCanvas");
+    if (!canvas) {
+      canvas = document.createElement("canvas");
+      canvas.id = "confettiCanvas";
+      document.body.appendChild(canvas);
+    }
+    canvas.width = window.innerWidth; canvas.height = window.innerHeight;
+    var ctx = canvas.getContext("2d");
+    var colors = ["#3ed97a", "#c6f16d", "#fbbf24", "#22d3ee", "#ffffff", "#1db954"];
+    var pieces = [];
+    var count = big ? 220 : 120;
+    for (var i = 0; i < count; i++) {
+      pieces.push({
+        x: window.innerWidth / 2 + (Math.random() - 0.5) * window.innerWidth * 0.7,
+        y: window.innerHeight * 0.35 + (Math.random() - 0.5) * 120,
+        vx: (Math.random() - 0.5) * 13, vy: -(Math.random() * 11 + 5),
+        w: Math.random() * 9 + 5, h: Math.random() * 6 + 4,
+        rot: Math.random() * Math.PI, vr: (Math.random() - 0.5) * 0.3,
+        color: colors[i % colors.length], circle: Math.random() < 0.3
+      });
+    }
+    var start = performance.now();
+    (function frame(now) {
+      var t = (now - start) / 1000;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      pieces.forEach(function (p) {
+        p.x += p.vx; p.y += p.vy; p.vy += 0.32; p.vx *= 0.99; p.rot += p.vr;
+        ctx.save();
+        ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+        ctx.globalAlpha = Math.max(0, 1 - t / 2.6);
+        ctx.fillStyle = p.color;
+        if (p.circle) { ctx.beginPath(); ctx.arc(0, 0, p.w / 2, 0, Math.PI * 2); ctx.fill(); }
+        else ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+        ctx.restore();
+      });
+      if (t < 2.7) requestAnimationFrame(frame);
+      else ctx.clearRect(0, 0, canvas.width, canvas.height);
+    })(start);
+  }
+  function playFanfare(big) {
+    if (soundMuted) return;
+    tone(659.25, 0, 0.22, 0.05, "triangle");
+    tone(783.99, 0.1, 0.24, 0.05, "triangle");
+    tone(1046.5, 0.2, 0.4, 0.055, "sine");
+    if (big) { tone(1318.5, 0.34, 0.5, 0.05, "sine"); tone(1567.98, 0.48, 0.6, 0.045, "triangle"); }
+  }
+
+  /* ----- CP celebration popup (queued, one at a time) ----- */
+  function showCpPopup(item) {
+    popupQueue.push(item);
+    if (!popupShowing) nextCpPopup();
+  }
+  function nextCpPopup() {
+    var item = popupQueue.shift();
+    if (!item) { popupShowing = false; return; }
+    popupShowing = true;
+    var el = document.getElementById("cpPopup");
+    if (!el) {
+      el = document.createElement("div");
+      el.id = "cpPopup"; el.className = "cp-popup"; el.setAttribute("role", "status");
+      document.body.appendChild(el);
+    }
+    el.innerHTML =
+      (item.plus ? '<div class="plus">+' + item.plus + " CP ⚡</div>" : '<div class="plus">' + (item.icon || "🎉") + "</div>") +
+      '<div class="what">' + escHtml(item.title) + "</div>" +
+      '<div class="rank" id="cpPopupRank">' + escHtml(item.detail || "") + "</div>" +
+      '<button type="button" id="cpPopupLb">View leaderboard</button>' +
+      '<button type="button" class="ghost" id="cpPopupClose">Keep going</button>';
+    requestAnimationFrame(function () { el.classList.add("show"); });
+    confettiBurst(!!item.big);
+    playFanfare(!!item.big);
+    var done = false;
+    function close() {
+      if (done) return; done = true;
+      el.classList.remove("show");
+      setTimeout(nextCpPopup, 350);
+    }
+    document.getElementById("cpPopupClose").addEventListener("click", close);
+    document.getElementById("cpPopupLb").addEventListener("click", function () {
+      close(); openLeaderboard();
+    });
+    setTimeout(close, item.big ? 6500 : 4800);
+  }
+  function updatePopupRank() {
+    var el = document.getElementById("cpPopupRank");
+    var me = myStats(), rank = myRank("overall");
+    if (el && me && rank) {
+      el.textContent = "You now have " + me.totalCp + " CP — ranked #" + rank +
+        " of " + lbData.users.length + " on the Overall leaderboard.";
+    }
+  }
+
+  /* ----- animated CP counter ----- */
+  function animateCpTo(target) {
+    var from = displayedCp, start = performance.now(), dur = 900;
+    function step(now) {
+      var t = Math.min(1, (now - start) / dur);
+      var eased = 1 - Math.pow(1 - t, 3);
+      displayedCp = Math.round(from + (target - from) * eased);
+      var chip = document.getElementById("cpChipNum");
+      if (chip) chip.textContent = displayedCp;
+      var big = document.getElementById("lbCpNum");
+      if (big) big.textContent = displayedCp;
+      if (t < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* ----- fetching the shared leaderboard (JSONP: Apps Script has no CORS) ----- */
+  var lbFetching = false;
+  function fetchLeaderboard() {
+    if (lbFetching) return Promise.resolve(lbData);
+    lbFetching = true;
+    return computeMyHash().then(function () {
+      return new Promise(function (resolve) {
+        var cb = "ccLbCb" + Date.now().toString(36);
+        var script = document.createElement("script");
+        var settled = false;
+        var timer = setTimeout(function () { finish(null); }, 15000);
+        function finish(data) {
+          if (settled) return; settled = true;
+          clearTimeout(timer);
+          try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+          if (script.parentNode) script.parentNode.removeChild(script);
+          lbFetching = false;
+          if (data && data.ok) {
+            lbData = data;
+            try { localStorage.setItem("cc23889-lb-cache", JSON.stringify(data)); } catch (e) {}
+            renderLeaderboard();
+            checkCelebrations();
+          }
+          resolve(lbData);
+        }
+        window[cb] = finish;
+        script.onerror = function () { finish(null); };
+        script.src = DATA_ENDPOINT + "?action=leaderboard&callback=" + cb + "&t=" + Date.now();
+        document.head.appendChild(script);
+      });
+    });
+  }
+
+  /* ----- awarding CP ----- */
+  function claimedKey() {
+    var user = currentUser || savedUser();
+    return "cc23889-cp-claimed:" + (user ? user.email.toLowerCase() : "guest");
+  }
+  function claimedSet() {
+    try { return JSON.parse(localStorage.getItem(claimedKey()) || "[]"); } catch (e) { return []; }
+  }
+  function markClaimed(eventId) {
+    var set = claimedSet();
+    if (set.indexOf(eventId) === -1) {
+      set.push(eventId);
+      try { localStorage.setItem(claimedKey(), JSON.stringify(set.slice(-400))); } catch (e) {}
+    }
+  }
+  function etDateKey(ts) {
+    var parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/New_York", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hour12: false
+    }).formatToParts(new Date(ts || Date.now()));
+    var v = {};
+    parts.forEach(function (p) { v[p.type] = p.value; });
+    var d = new Date(Date.UTC(+v.year, +v.month - 1, +v.day));
+    if (+v.hour < 5) d.setUTCDate(d.getUTCDate() - 1);   // Wordle 5 AM ET rollover
+    return d.toISOString().slice(0, 10);
+  }
+  function awardCp(activity, eventId, detail, opts) {
+    opts = opts || {};
+    var user = currentUser || savedUser();
+    if (!user) return false;
+    if (claimedSet().indexOf(eventId) !== -1) return false;
+    markClaimed(eventId);
+    var points = activity === "streak-bonus" ? (STREAK_BONUS_CP[opts.milestone] || 0) : (CP_VALUES[activity] || 0);
+    postData({
+      type: "cp", email: user.email, name: user.name || "",
+      teamName: user.teamName, teamNumber: user.teamNumber,
+      activity: activity, eventId: eventId, detail: detail || "",
+      milestone: opts.milestone || "",
+      dateKey: opts.dateKey || etDateKey(opts.at)
+    });
+    if (!opts.quiet && points) {
+      showCpPopup({
+        plus: points, big: points >= 50,
+        title: (CP_LABELS[activity] || "Activity completed") + (detail && activity === "frenzy" ? " — " + detail + " circuit" : ""),
+        detail: "Updating your leaderboard position…"
+      });
+    }
+    setTimeout(function () { fetchLeaderboard().then(updatePopupRank); }, 1100);
+    return true;
+  }
+  /* Events queued by the apps (Wordle / Frenzy / Judge) via localStorage. */
+  function processCpQueue() {
+    if (!CP_VALUES) return;   /* module not initialized yet */
+    var queue = [];
+    try { queue = JSON.parse(localStorage.getItem("cc23889-cp-queue") || "[]"); } catch (e) {}
+    if (!queue.length) return;
+    var user = currentUser || savedUser();
+    if (!user) {
+      /* Keep the events safe until they log in — then CP is claimed. */
+      showCpPopup({
+        icon: "⚡", title: "You earned Circuit Points!",
+        detail: "Log in so your CP, streaks and badges are saved to the leaderboard."
+      });
+      return;
+    }
+    try { localStorage.removeItem("cc23889-cp-queue"); } catch (e) {}
+    queue.forEach(function (ev) {
+      var dateKey = null;
+      if (ev.activity === "wordle" && ev.eventId.indexOf("wordle:") === 0) {
+        dateKey = ev.eventId.slice("wordle:".length);
+      }
+      awardCp(ev.activity, ev.eventId, ev.detail, { at: ev.at, dateKey: dateKey });
+    });
+  }
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin) return;
+    if (e.data && e.data.type === "cc-cp-event") setTimeout(processCpQueue, 150);
+  });
+  window.addEventListener("storage", function (e) {
+    if (e.key === "cc23889-cp-queue") processCpQueue();
+  });
+
+  /* ----- celebrations driven by fresh shared data ----- */
+  function checkCelebrations() {
+    var me = myStats();
+    if (!me) return;
+    animateCpTo(me.totalCp);
+    var user = currentUser || savedUser();
+    var storeKey = "cc23889-lb-state:" + (user ? user.email.toLowerCase() : "guest");
+    var prev = null;
+    try { prev = JSON.parse(localStorage.getItem(storeKey) || "null"); } catch (e) {}
+    var earnedNow = BADGES.filter(function (b) { return b.test(me); }).map(function (b) { return b.id; });
+    var rank = myRank("overall");
+    if (prev) {
+      /* New badges */
+      earnedNow.forEach(function (id) {
+        if (prev.badges.indexOf(id) === -1) {
+          var badge = BADGES.filter(function (b) { return b.id === id; })[0];
+          showCpPopup({ icon: badge.icon, big: true,
+            title: "Badge unlocked: " + badge.name + "!",
+            detail: badge.desc + " — it's now on your leaderboard profile." });
+        }
+      });
+      /* Personal streak record */
+      if (me.currentStreak > prev.longest && me.currentStreak > 1) {
+        showCpPopup({ icon: "🔥", big: true,
+          title: "New personal record: " + me.currentStreak + "-day streak!",
+          detail: "You beat your previous best of " + prev.longest + " days. Keep the flame alive!" });
+      }
+      /* Rank movement */
+      if (rank && prev.rank && rank < prev.rank) {
+        showCpPopup({ icon: "📈",
+          title: "You moved up to #" + rank + "!",
+          detail: "Up from #" + prev.rank + " on the Overall Circuit Points leaderboard." });
+      }
+    }
+    try {
+      localStorage.setItem(storeKey, JSON.stringify({
+        badges: earnedNow, longest: Math.max(me.longestStreak, prev ? prev.longest : 0), rank: rank
+      }));
+    } catch (e) {}
+
+    /* Streak milestone bonus (once per milestone per streak run) */
+    if (me.todayActivities.indexOf("wordle") !== -1 &&
+        STREAK_MILESTONES.indexOf(me.currentStreak) !== -1) {
+      var startKey = etDateKey(Date.now() - (me.currentStreak - 1) * 86400000);
+      var awarded = awardCp("streak-bonus", "streak:" + me.currentStreak + ":" + startKey,
+        me.currentStreak + "-day streak", { milestone: me.currentStreak });
+      if (awarded) {
+        showCpPopup({ icon: "🔥", big: true,
+          title: me.currentStreak + "-day streak milestone!",
+          detail: "Bonus Circuit Points are on their way to your total." });
+      }
+    }
+    /* Daily goal bonus (once per day) */
+    if (me.todayCp >= DAILY_GOAL && lbData.todayKey) {
+      awardCp("daily-goal", "daily-goal:" + lbData.todayKey, "Daily goal " + DAILY_GOAL + " CP");
+    }
+  }
+
+  /* ----- rendering ----- */
+  function dailyChallenges(me) {
+    var today = (me && me.todayActivities) || [];
+    var weekday = new Date().getDay();
+    var rotating = [
+      { label: "Explore a new application (+5 CP)", done: today.indexOf("explore") !== -1 },
+      { label: "Complete a portfolio milestone (+50 CP)", done: today.indexOf("portfolio") !== -1 },
+      { label: "Earn " + DAILY_GOAL + " CP today", done: !!me && me.todayCp >= DAILY_GOAL }
+    ][weekday % 3];
+    return [
+      { label: "Complete today's Daily Wordle (+10 CP)", done: today.indexOf("wordle") !== -1 },
+      { label: "Complete a Circuit Frenzy circuit (+25 CP)", done: today.indexOf("frenzy") !== -1 },
+      rotating
+    ];
+  }
+  function nextAchievement(me) {
+    var best = null;
+    BADGES.forEach(function (b) {
+      if (b.test(me)) return;
+      var p = b.progress(me);
+      var ratio = p[1] ? p[0] / p[1] : 0;
+      if (!best || ratio > best.ratio) best = { badge: b, cur: p[0], target: p[1], ratio: ratio };
+    });
+    return best;
+  }
+  function renderProfile() {
+    var box = document.getElementById("lbProfile");
+    var user = currentUser || savedUser();
+    var me = myStats();
+    if (!user) {
+      box.innerHTML =
+        '<div class="lb-profile-top"><div class="lb-avatar" style="background:#1db954">⚡</div>' +
+        "<div><h2>Join the leaderboard</h2>" +
+        '<div class="sub">Log in once and your Circuit Points, streaks and badges are saved — then compete with every FTC team using these tools.</div></div></div>' +
+        '<button type="button" class="lb-login-cta" id="lbLoginBtn">Log in to earn Circuit Points</button>';
+      document.getElementById("lbLoginBtn").addEventListener("click", function () { requireLogin("leaderboard"); });
+      return;
+    }
+    var name = (me && me.name) || user.name || user.teamName;
+    var todayCp = me ? me.todayCp : 0;
+    var goalPct = Math.min(100, Math.round(todayCp / DAILY_GOAL * 100));
+    var rank = myRank("overall");
+    var next = me ? nextAchievement(me) : null;
+    box.innerHTML =
+      '<div class="lb-profile-top">' +
+        '<div class="lb-avatar" style="background:' + avatarColor(name + user.teamNumber) + '">' + escHtml(initials(name)) + "</div>" +
+        "<div><h2>" + escHtml(name) + "</h2>" +
+        '<div class="sub">' + escHtml(user.teamName) + " #" + escHtml(user.teamNumber) +
+          (rank ? " · Ranked #" + rank + " overall" : "") + "</div></div>" +
+        '<div class="lb-cp-total"><div class="num"><span id="lbCpNum">' + displayedCp + '</span> ⚡</div>' +
+        '<div class="lbl">Circuit Points</div></div>' +
+      "</div>" +
+      '<div class="lb-streak-row">' +
+        '<div class="lb-stat"><div class="big"><span class="flame">🔥</span> ' + (me ? me.currentStreak : 0) + '</div><div class="lbl">Current Wordle streak (days)</div></div>' +
+        '<div class="lb-stat"><div class="big">🏅 ' + (me ? me.longestStreak : 0) + '</div><div class="lbl">Longest streak ever</div></div>' +
+        '<div class="lb-stat"><div class="big">📅 ' + (me ? me.weeklyCp : 0) + ' CP</div><div class="lbl">This week (resets Monday ET)</div></div>' +
+        '<div class="lb-stat"><div class="big">🎖️ ' + (me ? BADGES.filter(function (b) { return b.test(me); }).length : 0) + "/" + BADGES.length + '</div><div class="lbl">Badges collected</div></div>' +
+      "</div>" +
+      '<div class="lb-goal"><div class="lb-goal-head"><span>🎯 Daily goal</span><span>' +
+        todayCp + " / " + DAILY_GOAL + " CP" + (todayCp >= DAILY_GOAL ? " — goal reached! 🎉" : "") + "</span></div>" +
+      '<div class="lb-bar"><i style="width:' + goalPct + '%"></i></div></div>' +
+      '<ul class="lb-challenges">' + dailyChallenges(me).map(function (c) {
+        return '<li class="' + (c.done ? "done" : "") + '"><span class="check">' + (c.done ? "✅" : "⬜") +
+          "</span>" + escHtml(c.label) + "</li>";
+      }).join("") + "</ul>" +
+      (next
+        ? '<p class="lb-next">Next achievement: <b>' + next.badge.icon + " " + escHtml(next.badge.name) +
+          "</b> — " + escHtml(next.badge.desc) + " (" + next.cur + " / " + next.target + ").</p>"
+        : '<p class="lb-next">👑 Every badge collected — you are a true Circuit Champion!</p>');
+  }
+  function renderTabs() {
+    var wrap = document.getElementById("lbTabs");
+    wrap.innerHTML = "";
+    LB_TABS.forEach(function (tab) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "lb-tab" + (tab.id === lbTab ? " active" : "");
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", tab.id === lbTab ? "true" : "false");
+      b.textContent = tab.label;
+      b.addEventListener("click", function () {
+        if (lbTab === tab.id) return;
+        lbTab = tab.id;
+        playAppSound();
+        renderTabs(); renderList();
+      });
+      wrap.appendChild(b);
+    });
+  }
+  function renderList() {
+    var list = document.getElementById("lbList");
+    var tab = LB_TABS.filter(function (t) { return t.id === lbTab; })[0];
+    if (!lbData) {
+      list.innerHTML = '<div class="lb-empty"><b>Loading the leaderboard…</b>Fetching the latest Circuit Points.</div>';
+      return;
+    }
+    var users = lbData.users.slice().sort(function (a, b) {
+      return tab.metric(b) - tab.metric(a) || b.totalCp - a.totalCp;
+    });
+    if (!users.length) {
+      list.innerHTML = '<div class="lb-empty"><b>No players yet — be the first! ⚡</b>' +
+        "Log in, complete today's Daily Wordle, and claim the #1 spot.</div>";
+      return;
+    }
+    var trophies = ["🥇", "🥈", "🥉"];
+    list.innerHTML = users.map(function (u, i) {
+      var earned = BADGES.filter(function (b) { return b.test(u); });
+      var mini = earned.slice(0, 6).map(function (b) { return b.icon; }).join("");
+      var flame = u.currentStreak > 0 ? ' <span class="flame">🔥</span>' + u.currentStreak : "";
+      return '<div class="lb-row' + (i < 3 ? " top" + (i + 1) : "") + (u.id === myHash ? " me" : "") + '">' +
+        '<div class="lb-rank">' + (i < 3 ? trophies[i] : "#" + (i + 1)) + "</div>" +
+        '<div class="lb-avatar" style="background:' + avatarColor(u.name + u.teamNumber) + '">' + escHtml(initials(u.name)) + "</div>" +
+        '<div class="lb-who"><b>' + escHtml(u.name) + (u.id === myHash ? " (you)" : "") + flame + "</b>" +
+        "<span>" + escHtml(u.teamName || "FTC team") + (u.teamNumber ? " #" + escHtml(u.teamNumber) : "") +
+          " · " + u.totalCp + " CP total</span>" +
+        (mini ? '<span class="mini-badges" title="' + earned.length + ' badges">' + mini + "</span>" : "") +
+        "</div>" +
+        '<div class="lb-metric"><div class="val">' + tab.metric(u) + '</div><div class="unit">' + tab.unit + "</div></div>" +
+      "</div>";
+    }).join("");
+    /* restart the fade animation on section switch */
+    list.style.animation = "none";
+    void list.offsetWidth;
+    list.style.animation = "";
+  }
+  function renderCalendarAndBadges() {
+    var me = myStats();
+    var cal = document.getElementById("lbCalendar");
+    var note = document.getElementById("lbCalendarNote");
+    if (!me) {
+      cal.innerHTML = "";
+      note.textContent = "Log in and complete the Daily Wordle to start your streak calendar.";
+    } else {
+      var dows = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      cal.innerHTML = me.calendar.map(function (day, i) {
+        var d = new Date(day.date + "T12:00:00Z");
+        return '<div class="lb-day' + (day.done ? " done" : "") + (i === me.calendar.length - 1 ? " today" : "") +
+          '" title="' + day.date + (day.done ? " — Wordle completed" : "") + '">' +
+          '<span class="dow">' + dows[d.getUTCDay()] + "</span>" + d.getUTCDate() +
+          (day.done ? "<span>🔥</span>" : "") + "</div>";
+      }).join("");
+      note.innerHTML = me.currentStreak > 0
+        ? "Current streak: <b>" + me.currentStreak + " day" + (me.currentStreak === 1 ? "" : "s") +
+          "</b> · Longest ever: <b>" + me.longestStreak + "</b>. Milestone bonuses at 3, 7, 14, 30, 50 and 100 days!"
+        : "Complete today's Daily Wordle to light the flame and start a streak!";
+    }
+    document.getElementById("lbBadges").innerHTML = BADGES.map(function (b) {
+      var earned = me && b.test(me);
+      var p = me ? b.progress(me) : [0, 1];
+      return '<div class="lb-badge' + (earned ? " earned" : "") + '">' +
+        '<span class="icon">' + b.icon + "</span><b>" + escHtml(b.name) + "</b>" +
+        "<span>" + escHtml(b.desc) + (earned ? " ✓" : " (" + p[0] + "/" + p[1] + ")") + "</span></div>";
+    }).join("");
+  }
+  function renderLeaderboard() {
+    renderProfile();
+    renderTabs();
+    renderList();
+    renderCalendarAndBadges();
+    var me = myStats();
+    var banner = document.getElementById("lbBannerStats");
+    if (banner) {
+      banner.textContent = me
+        ? "You: " + me.totalCp + " CP · 🔥 " + me.currentStreak + "-day streak · ranked #" + (myRank("overall") || "—")
+        : "Daily Wordle +10 CP · Circuit Frenzy +25 CP · Portfolio milestone +50 CP";
+    }
+    if (me) animateCpTo(me.totalCp);
+  }
+
+  function openLeaderboard() {
+    current = null;
+    viewingList = false;
+    Object.keys(frames).forEach(function (k) { frames[k].classList.remove("show"); });
+    welcome.classList.add("hide");
+    document.getElementById("leaderboardView").classList.add("show");
+    document.getElementById("leaderboardView").scrollTop = 0;
+    APPS.forEach(function (a) {
+      document.getElementById("item-" + a.id).classList.remove("active");
+    });
+    var ha = document.getElementById("headAvatar");
+    ha.style.display = "";
+    ha.className = "avatar";
+    ha.style.background = "linear-gradient(145deg,#f59e0b,#92400e)";
+    ha.innerHTML = "🏆";
+    document.getElementById("headTitle").textContent = "Circuit Leaderboard";
+    document.getElementById("headSub").textContent = "Circuit Points · Streaks · Badges";
+    document.title = "Circuit Leaderboard — Crazy Circuits 23889";
+    if (location.hash !== "#leaderboard") history.replaceState(null, "", "#leaderboard");
+    document.body.classList.add("open");
+    renderLeaderboard();
+    fetchLeaderboard();
+  }
+  function hideLeaderboard() {
+    var view = document.getElementById("leaderboardView");
+    if (view) view.classList.remove("show");
+    var ha = document.getElementById("headAvatar");
+    if (ha) ha.style.background = "";
+  }
+  document.getElementById("lbRefresh").addEventListener("click", function () {
+    playAppSound();
+    fetchLeaderboard();
+  });
+  document.getElementById("lbNavBtn").addEventListener("click", function () {
+    playAppSound();
+    openLeaderboard();
+  });
+  document.getElementById("lbBannerBtn").addEventListener("click", function () {
+    playAppSound();
+    openLeaderboard();
+  });
+  document.getElementById("cpChip").addEventListener("click", function () {
+    playAppSound();
+    openLeaderboard();
+  });
+
+  /* First paint from cache, then live data; claim anything queued. */
+  try {
+    var cached = JSON.parse(localStorage.getItem("cc23889-lb-cache") || "null");
+    if (cached && cached.ok) lbData = cached;
+  } catch (e) {}
+  computeMyHash().then(function () {
+    renderLeaderboard();
+    fetchLeaderboard();
+    processCpQueue();
+  });
+  if (location.hash === "#leaderboard") openLeaderboard();
+
 </script>
 </body>
 </html>
