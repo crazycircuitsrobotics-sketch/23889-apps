@@ -39,6 +39,7 @@ nav{flex-wrap:wrap;justify-content:center}
 .chips{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}.chips button{padding:.5rem 1.2rem;border:1px solid var(--light);background:#000;color:#fff}.chips button.on{background:var(--light);color:#000}
 details,.box{background:#000a;border:1px solid color-mix(in srgb,var(--light) 33%,transparent);border-radius:16px;padding:1rem 1.25rem;margin-bottom:.8rem}summary{cursor:pointer;font-weight:700}
 dialog .photo{max-height:45vh;width:100%;background-size:contain;background-repeat:no-repeat}dialog{margin:auto;width:min(420px,90vw);background:#000;color:#fff;border:2px solid var(--light);border-radius:20px;padding:1.25rem}dialog::backdrop{background:#000c}
+.sponsor-grid{display:flex;flex-wrap:wrap;gap:.6rem;margin:.6rem 0 1.4rem}.sponsor-grid span{padding:.7rem 1.2rem;background:#000;border:1px solid var(--light);border-radius:999px;font-weight:700;color:#fff}
 .marquee{overflow:hidden}.track{display:flex;width:max-content;animation:roll 20s linear infinite}
 .track span{margin-right:1rem;padding:1.2rem 2rem;min-width:220px;text-align:center;white-space:nowrap;background:#000;border:2px solid var(--light);border-radius:16px;font-weight:700}
 .marquee:hover .track{animation-play-state:paused}
@@ -118,6 +119,12 @@ footer .credit{color:#fff;font-weight:700}
     <h1>Sponsors</h1>
     <p>Thank you to the people and businesses who support our robots.</p>
     <h2>Our sponsors</h2><div class="marquee"><div class="track" id="backers"></div></div>
+    <p>Queen City Robotics Alliance company sponsors who make our season possible:</p>
+    <h3>Alliance Sponsors</h3><div class="sponsor-grid"><span>Rexroth — A Bosch Company</span><span>Sullenberger Aviation Museum</span><span>Arts & Science Council</span></div>
+    <h3>Gold Sponsors</h3><div class="sponsor-grid"><span>MHI</span><span>Bosch</span><span>AIG</span><span>Ashley Charitable Foundation Ltd.</span><span>SIM Charlotte Region</span><span>PMMI Foundation</span><span>Infosys Foundation USA</span><span>Recore Electric</span></div>
+    <h3>Silver Sponsors</h3><div class="sponsor-grid"><span>Faster Glass</span><span>JLL</span><span>Columbus McKinnon (CMCO)</span></div>
+    <h3>Bronze Sponsors</h3><div class="sponsor-grid"><span>Attolero</span><span>Dualboot Partners</span><span>Beacon Partners</span></div>
+    <h3>Sponsors</h3><div class="sponsor-grid"><span>Flow Control Group (FCG)</span><span>RightHand Robotics</span><span>RLH Consulting, LLC</span></div>
     <h2>Become a sponsor</h2><div class="box"><p>Every sponsor is equal to us. Any support helps our team build, learn and compete.</p><br><button id="pick" style="padding:.7rem 1.4rem">Ask about sponsoring</button></div>
   </section>
   <section id="first">
@@ -190,7 +197,7 @@ const MENTORS = [
   {name:"Goutham Mallapragada", role:"Mentor: Code", about:"My name is Goutham Mallapragada and I am the team's code mentor. I help with all of our coding, and I like to teach it calmly, step by step.", photo:""},
   {name:"Sudhakar Mattem", role:"Mentor: CAD", about:"My name is Sudhakar Mattem and I am a mentor. I help the team with CAD and give general feedback on the whole robot.", photo:""}
 ];
-const SPONSORS = ["Sponsor name 1", "Sponsor name 2"];
+const SPONSORS = ["Rexroth \u2014 A Bosch Company", "Sullenberger Aviation Museum", "Arts & Science Council", "MHI", "Bosch", "AIG", "Ashley Charitable Foundation Ltd.", "SIM Charlotte Region", "PMMI Foundation", "Infosys Foundation USA", "Recore Electric", "Faster Glass", "JLL", "Columbus McKinnon (CMCO)", "Attolero", "Dualboot Partners", "Beacon Partners", "Flow Control Group (FCG)", "RightHand Robotics", "RLH Consulting, LLC"];
 // paste your full links between the quotes, starting with https://
 const ONSHAPE_LINK = "";
 const GITHUB_LINK = "https://github.com/crazycircuitsftc23889/CrazyCircuitsBiobuzz";
