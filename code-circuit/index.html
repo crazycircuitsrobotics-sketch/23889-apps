@@ -590,6 +590,19 @@ function startTimer() {
 
 function norm(s) { return String(s).toLowerCase().trim().replace(/[.!?]+$/, "").replace(/\s+/g, " "); }
 
+
+/* Crazy Circuits Circuit Points: queue a completed activity for the hub
+   leaderboard. The hub awards CP once per eventId (server-deduped). */
+function ccQueueCp(activity, eventId, detail){
+  try{
+    var q = JSON.parse(localStorage.getItem("cc23889-cp-queue") || "[]");
+    if(!q.some(function(e){ return e.eventId === eventId; })){
+      q.push({activity:activity, eventId:eventId, detail:detail || "", at:Date.now()});
+      localStorage.setItem("cc23889-cp-queue", JSON.stringify(q));
+    }
+  }catch(e){}
+  try{ if(window.parent !== window) window.parent.postMessage({type:"cc-cp-event"}, "*"); }catch(e){}
+}
 function finish(timedOut) {
   quiz.locked = true;
   cancelAnimationFrame(quiz.timer);
@@ -659,6 +672,7 @@ function finish(timedOut) {
   nb.focus();
   nb.addEventListener("click", () => {
     if (last) {
+      ccQueueCp("frenzy", "frenzy:" + quiz.cat.id + ":" + Date.now().toString(36) + Math.random().toString(36).slice(2,8), quiz.cat.id);
       lastResult = {cat: quiz.cat.id, score: quiz.score, correct: quiz.correct,
         total: quiz.questions.length, bestStreak: quiz.bestStreak, claimed: false};
       location.hash = "#/results/" + quiz.cat.id;
