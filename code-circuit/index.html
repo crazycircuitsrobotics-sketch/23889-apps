@@ -278,7 +278,10 @@ const CATEGORIES = [
  {id:"fundraising", name:"Fundraising & Sponsors", short:"Fundraising", title:"FUNDRAISING CIRCUIT", icon:"🐷", color:"#facc15", pill:"SUSTAINABILITY",
   desc:"Sponsor decks, budgets and paying for the season.", tags:["Sponsor outreach","Budgets","Grants","Thank-yous"], badge:"FUNDING PRO"}
 ];
-const catById = id => CATEGORIES.find(c => c.id === id);
+/* Mixed Circuit: Quick Start only — not a seventh circuit card. */
+const MIXED = {id:"mixed", name:"Mixed Circuit", short:"Mixed", title:"MIXED CIRCUIT",
+  icon:"⚡", color:"#c6f16d", pill:"QUICK START", badge:"FRENZY MASTER"};
+const catById = id => id === "mixed" ? MIXED : CATEGORIES.find(c => c.id === id);
 const app = document.getElementById("app");
 const esc = s => String(s).replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const rich = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>");
@@ -333,7 +336,7 @@ function viewHome() {
       <h1 class="display" style="margin-top:22px">Buzz in.<br><span class="g">Build a streak.</span><br>Take the board.</h1>
       <p class="lead">Perfect for new students. Start with a free trial round, then add your name and team to finish, keep your scores on this device and climb the leaderboard.</p>
       <div class="hero-cta">
-        <a class="btn" href="#/quiz/code">▶ Quick Start</a>
+        <a class="btn" href="#/quiz/mixed">▶ Quick Start</a>
         <a class="btn ghost" href="#/leaderboard">🏆 Leaderboard</a>
       </div>
       <p class="caption">✨ New to FTC? Start anywhere, every answer comes with a Circuit Tip. Written in plain English for rookie members.</p>
@@ -407,8 +410,14 @@ function startQuiz(catId) {
   if (!cat) return view404();
   document.title = cat.title.charAt(0) + cat.title.slice(1).toLowerCase() + " | Crazy Circuits";
   const bank = QUESTION_BANK[catId] || [];
+  /* Quick Start (mixed): 2 questions from each of the 6 circuits, shuffled. */
+  const questions = catId === "mixed"
+    ? shuffle(CATEGORIES.flatMap(c =>
+        shuffle(QUESTION_BANK[c.id] || []).slice(0, ROUND / CATEGORIES.length)
+          .map(q => ({...q, _cat: c}))))
+    : shuffle(bank).slice(0, Math.min(ROUND, bank.length));
   quiz = {
-    cat, questions: shuffle(bank).slice(0, Math.min(ROUND, bank.length)),
+    cat, questions,
     idx: 0, score: 0, streak: 0, bestStreak: 0, correct: 0, answered: 0,
     volts: 2, timer: null, deadline: 0, locked: true, claimed: false
   };
@@ -439,9 +448,10 @@ function renderQuestion() {
   const cat = quiz.cat, mult = multFor(quiz.streak);
   const segs = quiz.questions.map((_, i) =>
     `<i class="${i < quiz.idx ? "done" : i === quiz.idx ? "now" : ""}"></i>`).join("");
+  const qCat = q._cat || cat;
   const diffPill = q.t === "poll"
-    ? `<span class="diff Poll">${cat.short.toUpperCase()} · POLL · NO WRONG ANSWER</span>`
-    : `<span class="diff ${q.d}">${cat.short.toUpperCase()} · ${q.d.toUpperCase()}</span>`;
+    ? `<span class="diff Poll">${qCat.short.toUpperCase()} · POLL · NO WRONG ANSWER</span>`
+    : `<span class="diff ${q.d}">${qCat.short.toUpperCase()} · ${q.d.toUpperCase()}</span>`;
   let body = "";
   if (q.t === "mc" || q.t === "poll" || q.t === "select" || q.t === "order") {
     body = `<div class="opts" role="group" aria-label="Answer options">` + p.opts.map((o, i) => `
