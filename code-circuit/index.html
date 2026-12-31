@@ -8,7 +8,7 @@
 <meta name="description" content="Circuit Frenzy: a student-made FTC quiz game from Crazy Circuits #23889. Six circuits, twelve questions a round, streaks, volts and power-ups.">
 <style>
 :root{
-  --bg:#050807; --panel:#0b120e; --panel2:#0e1711; --line:#1e2e22; --line2:#2a4231;
+  --bg:#000; --panel:#0b120e; --panel2:#0e1711; --line:#1e2e22; --line2:#2a4231;
   --text:#f2f7f2; --muted:#9db3a4; --green:#3ed97a; --green2:#22c55e; --lime:#c6f16d;
   --red:#ff5d5d; --yellow:#ffd23e; --radius:18px;
   --font:"Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
@@ -19,10 +19,8 @@ html{scroll-behavior:smooth}
 body{
   font-family:var(--font);color:var(--text);background:var(--bg);min-height:100dvh;
   background-image:
-    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%2322c55e' stroke-opacity='.14'><path d='M0 40H50L70 60H160M30 160V110L50 90H100M120 0V30L140 50V120L160 140'/><circle cx='100' cy='90' r='3'/><circle cx='30' cy='110' r='3'/></svg>"),
-    radial-gradient(700px 420px at 85% -5%,rgba(62,217,122,.16),transparent 60%),
-    radial-gradient(600px 400px at -10% 30%,rgba(34,211,238,.10),transparent 60%);
-  background-size:160px 160px,auto,auto;
+    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%2322c55e' stroke-opacity='.14'><path d='M0 40H50L70 60H160M30 160V110L50 90H100M120 0V30L140 50V120L160 140'/><circle cx='100' cy='90' r='3'/><circle cx='30' cy='110' r='3'/></svg>");
+  background-size:160px 160px;background-attachment:fixed;
 }
 a{color:inherit}
 button{font:inherit;cursor:pointer}
@@ -30,7 +28,7 @@ button{font:inherit;cursor:pointer}
 .wrap{max-width:1150px;margin:0 auto;padding:0 20px 56px}
 header.top{
   position:sticky;top:0;z-index:20;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
-  background:rgba(5,8,7,.92);border-bottom:1px solid var(--line);
+  background:rgba(0,0,0,.92);border-bottom:1px solid var(--line);
 }
 .top-in{max-width:1150px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none}
