@@ -186,6 +186,11 @@ ul.tight b{color:var(--text)}
   .dim-row:last-child{border-bottom:0}
   .dim-head{display:flex;justify-content:space-between;gap:14px;font-weight:800}
   .dim-why{color:var(--muted);line-height:1.6;margin-top:5px}
+  .meet-head{display:flex;align-items:center;justify-content:space-between;gap:28px}
+  .meet-head-text{min-width:0}
+  .meet-robot{flex:none;margin-bottom:0}
+  .meet-robot .circuit-robot{width:230px}
+  @media(max-width:900px){.meet-head{flex-direction:column;align-items:flex-start}.meet-robot{align-self:center}}
 </style>
 </head>
 <body>
@@ -212,9 +217,30 @@ ul.tight b{color:var(--text)}
 <!-- ============ OVERVIEW ============ -->
 <div class="view" id="view-overview">
   <section class="meet" aria-labelledby="meetTitle">
-    <p class="eyebrow">Meet Circuit · AI portfolio coach</p>
-    <h2 class="meet-title" id="meetTitle">Meet Circuit</h2>
-    <p class="lead">Circuit is Crazy Circuits' AI chatbot for portfolio and judging prep. Bring your portfolio, and Circuit helps you turn it into answers judges believe.</p>
+    <div class="meet-head">
+      <div class="meet-head-text">
+        <p class="eyebrow">Meet Circuit · AI portfolio coach</p>
+        <h2 class="meet-title" id="meetTitle">Meet Circuit</h2>
+        <p class="lead">Circuit is Crazy Circuits' AI chatbot for portfolio and judging prep. Bring your portfolio, and Circuit helps you turn it into answers judges believe.</p>
+      </div>
+      <div class="circuit-robot-wrap meet-robot">
+        <svg class="circuit-robot" viewBox="0 0 220 190" role="img" aria-label="Circuit, the friendly AI robot">
+          <path d="M110 34V16" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="110" cy="12" r="7" fill="#22d3ee"/>
+          <rect x="42" y="34" width="136" height="104" rx="34" fill="#06181f" stroke="#22d3ee" stroke-width="4"/>
+          <rect x="58" y="52" width="104" height="68" rx="24" fill="#0b2b36"/>
+          <circle cx="88" cy="82" r="10" fill="#22d3ee"/><circle cx="132" cy="82" r="10" fill="#22d3ee"/>
+          <circle cx="91" cy="79" r="3" fill="#e0fbff"/><circle cx="135" cy="79" r="3" fill="#e0fbff"/>
+          <path d="M88 104c12 10 32 10 44 0" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="68" cy="98" r="6" fill="#155e75"/><circle cx="152" cy="98" r="6" fill="#155e75"/>
+          <rect x="28" y="72" width="14" height="34" rx="7" fill="#0b2b36" stroke="#22d3ee" stroke-width="3"/>
+          <rect x="178" y="72" width="14" height="34" rx="7" fill="#0b2b36" stroke="#22d3ee" stroke-width="3"/>
+          <path d="M84 138v16M136 138v16M66 168h88" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/>
+          <path d="M58 150c-14 4-22 14-24 28M162 150c14 4 22 14 24 28" fill="none" stroke="#22d3ee" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <div class="circuit-bubble">I&rsquo;m Circuit</div>
+      </div>
+    </div>
     <div class="meet-grid">
       <div class="meet-caps">
         <div class="card"><h3>Asks like a judge</h3><p class="muted">Circuit reads your own portfolio and asks the judge-style follow-ups your evidence invites.</p></div>
