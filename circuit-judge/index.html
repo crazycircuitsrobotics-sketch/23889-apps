@@ -157,7 +157,8 @@ video.cam{width:100%;border-radius:14px;border:1px solid var(--line);background:
 .modal-card{background:var(--panel);border:1px solid var(--line);border-radius:22px;max-width:640px;width:100%;
   max-height:88vh;overflow:auto;padding:30px;position:relative}
 .modal-x{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--muted);font-size:26px;line-height:1}
-footer{border-top:1px solid var(--line);margin-top:60px;padding:26px 0 8px;color:var(--muted);text-align:center;font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:26px 20px;text-align:center;color:var(--muted);font-size:14px;line-height:1.7}
+footer .credit{color:var(--text);font-weight:700}
 .radar-wrap{display:flex;justify-content:center}
 ul.tight{margin:8px 0;padding-left:20px;line-height:1.65;color:var(--muted)}
 ul.tight b{color:var(--text)}
@@ -516,8 +517,8 @@ ul.tight b{color:var(--text)}
 </div>
 
 <footer>
-  <p><b style="color:var(--text)">Circuit Judge</b> · judging practice for FTC teams</p>
-  <p>Made by Crazy Circuits 23889</p>
+  Circuit Judge · a student-made judging practice tool from Crazy Circuits #23889, not an official FIRST publication.<br>
+  <span class="credit">Made by Crazy Circuits 23889</span>
 </footer>
 </main>
 
@@ -792,6 +793,31 @@ async function handlePdf(file,msgEl){
   syncPortfolioUI();updateInsights();
 }
 
+
+/* Crazy Circuits Circuit Points: queue a completed activity for the hub
+   leaderboard. The hub awards CP once per eventId (server-deduped). */
+function ccQueueCp(activity, eventId, detail){
+  try{
+    var q = JSON.parse(localStorage.getItem("cc23889-cp-queue") || "[]");
+    if(!q.some(function(e){ return e.eventId === eventId; })){
+      q.push({activity:activity, eventId:eventId, detail:detail || "", at:Date.now()});
+      localStorage.setItem("cc23889-cp-queue", JSON.stringify(q));
+    }
+  }catch(e){}
+  try{ if(window.parent !== window) window.parent.postMessage({type:"cc-cp-event"}, "*"); }catch(e){}
+}
+function ccClaimedMilestones(){
+  try{ return JSON.parse(localStorage.getItem("cc23889-portfolio-claimed") || "[]"); }catch(e){ return []; }
+}
+function ccMarkMilestone(id, label, btn){
+  var claimed = ccClaimedMilestones();
+  if(claimed.indexOf(id) !== -1){ if(btn) btn.textContent = "✓ Milestone complete (+50 CP claimed)"; return; }
+  claimed.push(id);
+  try{ localStorage.setItem("cc23889-portfolio-claimed", JSON.stringify(claimed)); }catch(e){}
+  ccQueueCp("portfolio", "portfolio:" + id, label);
+  if(btn) btn.textContent = "✓ Milestone complete! +50 CP on the leaderboard";
+}
+
 /* ---------- Portfolio card (shared Setup / Review) ---------- */
 function portfolioCardHTML(prefix){
   return `<h3>▤ Portfolio context</h3>
@@ -809,9 +835,11 @@ function portfolioCardHTML(prefix){
     </div>
     <input type="file" accept="application/pdf" hidden data-pdffile>
     <p class="helper" data-pdfmsg role="status"></p>
+    <p style="margin:12px 0"><button class="btn ghost small" type="button" data-milestone="pdf">🏆 Mark milestone complete: portfolio PDF ready (+50 CP)</button></p>
   </div>
   <div data-ppane="paste" style="display:none">
-    ${SECTION_DEFS.map((s,i)=>`<label class="f">${esc(s[0])}</label><textarea data-section="${i}" placeholder="${esc(s[1])}"></textarea>`).join("")}
+    ${SECTION_DEFS.map((s,i)=>`<label class="f">${esc(s[0])}</label><textarea data-section="${i}" placeholder="${esc(s[1])}"></textarea><p style="margin:6px 0 14px"><button class="btn ghost small" type="button" data-milestone="section-${i}">🏆 Mark milestone complete: ${esc(s[0])} (+50 CP)</button></p>`).join("")}
+    <p class="helper">Milestones earn 50 Circuit Points on the Crazy Circuits leaderboard. Write at least a few sentences in a section before marking it complete.</p>
   </div>
   <details class="checker">
     <summary>◈ Cross-examination checker</summary>
@@ -838,6 +866,26 @@ function wirePortfolioCard(root){
   root.querySelectorAll("[data-section]").forEach(t=>t.addEventListener("input",()=>{
     state.sections[+t.dataset.section]=t.value;syncPortfolioUI(root);updateInsights();
   }));
+  root.querySelectorAll("[data-milestone]").forEach(btn=>{
+    const id=btn.dataset.milestone;
+    if(ccClaimedMilestones().indexOf(id)!==-1) btn.textContent="✓ Milestone complete (+50 CP claimed)";
+    btn.onclick=()=>{
+      if(id==="pdf"){
+        if(!state.pdfName){ btn.textContent="Choose your portfolio PDF first, then mark this milestone"; return; }
+        ccMarkMilestone(id,"Portfolio PDF ready",btn);
+      }else{
+        const i=+id.split("-")[1];
+        if((state.sections[i]||"").trim().length<80){
+          btn.textContent="Write a few sentences in this section first (80+ characters)";
+          return;
+        }
+        ccMarkMilestone(id,SECTION_DEFS[i][0],btn);
+      }
+      document.querySelectorAll('[data-milestone="'+id+'"]').forEach(b=>{
+        if(b!==btn) b.textContent="✓ Milestone complete (+50 CP claimed)";
+      });
+    };
+  });
   root.querySelector("[data-checkclaim]").onclick=()=>{
     const claim=root.querySelector("[data-claim]").value.trim();
     const out=root.querySelector("[data-claimresult]");
