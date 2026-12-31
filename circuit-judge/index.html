@@ -8,7 +8,7 @@
 <meta name="description" content="Circuit Judge — judging practice for FTC teams. Timed presentation, judge personas, portfolio-aware questions and a scorecard. Made by Crazy Circuits 23889.">
 <style>
 :root{
-  --bg:#07111e; --bg2:#0a1728; --panel:#0e1e33; --panel2:#0b1a2e; --line:#1e3a56;
+  --bg:#000; --bg2:#000; --panel:#0e1e33; --panel2:#0b1a2e; --line:#1e3a56;
   --text:#f2f7fc; --muted:#9fb3c8; --cyan:#38bdf8; --cyan2:#7dd3fc; --orange:#f59e0b;
   --green:#22c55e; --red:#f87171; --radius:18px;
   --font:"Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;
@@ -17,16 +17,13 @@
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--font);color:var(--text);background:
-  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%2338bdf8' stroke-opacity='.14'><path d='M0 40H50L70 60H160M30 160V110L50 90H100M120 0V30L140 50V120L160 140'/><circle cx='100' cy='90' r='3'/><circle cx='30' cy='110' r='3'/></svg>"),
-  radial-gradient(900px 500px at 85% -5%,rgba(56,189,248,.16),transparent 60%),
-  radial-gradient(700px 500px at -10% 30%,rgba(56,189,248,.08),transparent 60%),
-  linear-gradient(180deg,var(--bg2),var(--bg));
-  background-size:160px 160px,auto,auto,auto;background-attachment:fixed,fixed,fixed,fixed;min-height:100vh}
+  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160' fill='none' stroke='%2338bdf8' stroke-opacity='.14'><path d='M0 40H50L70 60H160M30 160V110L50 90H100M120 0V30L140 50V120L160 140'/><circle cx='100' cy='90' r='3'/><circle cx='30' cy='110' r='3'/></svg>");
+  background-color:#000;background-size:160px 160px;background-attachment:fixed;min-height:100vh}
 a{color:var(--cyan2)}
 button{font-family:inherit;cursor:pointer}
 :focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
 .wrap{max-width:1280px;margin:0 auto;padding:0 20px 48px}
-header.top{position:sticky;top:0;z-index:40;background:rgba(7,17,30,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top{position:sticky;top:0;z-index:40;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top-in{max-width:1280px;margin:0 auto;padding:12px 20px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);margin-right:auto}
 .brand .mark{width:93px;height:44px;flex:none}
