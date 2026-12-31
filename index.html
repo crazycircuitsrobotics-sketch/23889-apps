@@ -141,12 +141,29 @@
   .stage{flex:1; position:relative; min-height:0}
   .stage iframe{
     position:absolute; inset:0; width:100%; height:100%; border:none; background:#fff;
-    display:none;
+    opacity:0; visibility:hidden; pointer-events:none;
+    transition:opacity .25s ease, visibility .25s;
   }
-  .stage iframe.show{display:block}
+  .stage iframe.show{opacity:1; visibility:visible; pointer-events:auto}
+  /* Loading indicator, shown only while an app genuinely loads */
+  .app-loading{
+    position:absolute; inset:0; z-index:5; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:16px; text-align:center;
+    background:rgba(4,18,11,.72); color:#d9fbe7; backdrop-filter:blur(3px);
+    opacity:0; visibility:hidden; transition:opacity .2s ease, visibility .2s;
+  }
+  .app-loading.show{opacity:1; visibility:visible}
+  .app-loading .ring{
+    width:54px; height:54px; border-radius:50%;
+    border:3px solid rgba(62,217,122,.25); border-top-color:#3ed97a;
+    animation:spin .8s linear infinite;
+  }
+  .app-loading p{font-family:var(--mono); font-size:12px; letter-spacing:.16em; text-transform:uppercase}
+  @keyframes spin{to{transform:rotate(360deg)}}
   .welcome{
-    position:absolute; inset:0; overflow:hidden; display:flex; flex-direction:column;
-    align-items:center; justify-content:center; text-align:center; padding:20px 24px; gap:10px;
+    position:absolute; inset:0; overflow-y:auto; overflow-x:hidden; display:block;
+    text-align:center; padding:34px 24px 0;
+    opacity:1; visibility:visible; transition:opacity .25s ease, visibility .25s;
     background-image:
       radial-gradient(700px 420px at 85% -5%,rgba(62,217,122,.14),transparent 60%),
       radial-gradient(600px 400px at -10% 30%,rgba(34,211,238,.08),transparent 60%),
@@ -173,22 +190,193 @@
   @media (prefers-reduced-motion:reduce){
     .welcome::before,.welcome::after{animation:none}
   }
-  .welcome.hide{display:none}
+  .welcome.hide{opacity:0; visibility:hidden; pointer-events:none}
+  .home-inner{max-width:1180px; margin:0 auto; display:flex; flex-direction:column; align-items:center; gap:12px; min-height:100%}
   .welcome .big{width:min(230px,60vw); height:auto}
   .welcome h1{font-size:clamp(26px,3.4vw,38px); max-width:920px; margin:0; font-weight:900; text-transform:uppercase; letter-spacing:-.01em; line-height:1.05}
-  .welcome p{color:var(--muted); font-size:14.5px; max-width:560px; line-height:1.5; margin:0}
-  .cards{display:flex; gap:12px; flex-wrap:wrap; justify-content:center; margin-top:6px; max-width:780px}
-  .card{
-    width:230px; text-align:left; background:var(--panel); border:1px solid var(--border);
-    border-radius:12px; padding:15px; cursor:pointer; color:var(--text); font:inherit;
-    box-shadow:var(--shadow); transition:transform .12s ease;
+  .welcome .lede{color:var(--muted); font-size:15px; max-width:640px; line-height:1.55; margin:0}
+  /* Main-page app search */
+  .home-search{
+    position:relative; width:min(560px,100%); margin-top:10px;
   }
-  .card:hover{transform:translateY(-4px); border-color:var(--cat,var(--border)); box-shadow:0 14px 34px rgba(0,0,0,.35),0 0 0 1px var(--cat,transparent)}
-  .card .avatar{width:46px; height:46px; border-radius:13px; margin-bottom:10px}
-  .card b{font-size:17px; font-weight:900; text-transform:uppercase; letter-spacing:.01em; display:block; margin-bottom:5px}
-  .card span{font-size:13.5px; color:var(--muted); line-height:1.45; display:block}
-  .welcome .credit{font-family:var(--mono); font-size:11.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-top:4px}
-  @media (max-width:820px){ .welcome{overflow-y:auto; justify-content:flex-start} }
+  .home-search input{
+    width:100%; min-height:52px; border-radius:999px; outline:none;
+    border:1px solid var(--border); background:var(--panel); color:var(--text);
+    padding:13px 52px 13px 48px; font-size:16px; font-family:inherit;
+    box-shadow:var(--shadow);
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%238696a0' stroke-width='2.4'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:18px center;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .home-search input:focus{border-color:#3ed97a; box-shadow:0 0 0 3px rgba(62,217,122,.28),0 10px 30px rgba(0,0,0,.18)}
+  .home-search .clear-search{
+    position:absolute; right:7px; top:50%; transform:translateY(-50%);
+    width:38px; height:38px; border-radius:50%; border:none; cursor:pointer;
+    background:var(--panel-head); color:var(--text); font-size:18px; line-height:1;
+    display:none; align-items:center; justify-content:center;
+    transition:background .15s ease, transform .15s ease;
+  }
+  .home-search .clear-search:hover{background:rgba(62,217,122,.25)}
+  .home-search .clear-search:active{transform:translateY(-50%) scale(.92)}
+  .home-search.has-query .clear-search{display:flex}
+  .no-results{
+    width:min(560px,100%); padding:26px 22px; border:1px dashed var(--border);
+    border-radius:16px; background:var(--panel); color:var(--muted); line-height:1.55;
+  }
+  .no-results[hidden]{display:none}
+  .no-results b{color:var(--text); display:block; font-size:17px; margin-bottom:4px}
+  .no-results button{
+    margin-top:14px; border:none; cursor:pointer; font:inherit; font-weight:800;
+    background:#1db954; color:#fff; border-radius:999px; padding:10px 18px;
+    transition:filter .15s ease, transform .15s ease;
+  }
+  .no-results button:hover{filter:brightness(1.08)}
+  .no-results button:active{transform:scale(.96)}
+  /* App cards: one horizontal row on desktop, clean grid below that */
+  .cards{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(205px,1fr));
+    gap:14px; width:100%; margin-top:10px; text-align:left;
+  }
+  .card{
+    position:relative; display:flex; flex-direction:column; align-items:flex-start;
+    text-align:left; background:var(--panel); border:1px solid var(--border);
+    border-radius:16px; padding:18px; cursor:pointer; color:var(--text); font:inherit;
+    box-shadow:var(--shadow);
+    transition:transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+  }
+  .card:hover,.card:focus-visible{
+    transform:translateY(-6px) scale(1.02); border-color:#3ed97a;
+    box-shadow:0 18px 40px rgba(0,0,0,.32),0 0 0 1px rgba(62,217,122,.75),0 0 26px rgba(62,217,122,.45);
+  }
+  .card:active{transform:translateY(-2px) scale(.985)}
+  .card .avatar{width:50px; height:50px; border-radius:14px; margin-bottom:12px; transition:transform .25s ease}
+  .card:hover .avatar,.card:focus-visible .avatar{transform:scale(1.1) rotate(-4deg)}
+  .card b{font-size:17px; font-weight:900; text-transform:uppercase; letter-spacing:.01em; display:block; margin-bottom:6px; line-height:1.2}
+  .card .desc{font-size:13.5px; color:var(--muted); line-height:1.55; display:block; flex:1}
+  .card .cta{
+    margin-top:16px; display:inline-flex; align-items:center; gap:7px;
+    font-weight:800; font-size:13.5px; color:#0b3d22; background:#3ed97a;
+    border-radius:999px; padding:9px 15px;
+    transition:background .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .card:hover .cta,.card:focus-visible .cta{background:#62e894; box-shadow:0 6px 18px rgba(62,217,122,.45)}
+  .card .cta .arrow{transition:transform .18s ease}
+  .card:hover .cta .arrow{transform:translateX(3px)}
+  /* About Crazy Circuits */
+  .about-section{
+    width:100%; margin-top:44px; text-align:left;
+    background:var(--panel); border:1px solid var(--border); border-radius:20px;
+    padding:clamp(24px,4vw,42px); box-shadow:var(--shadow);
+  }
+  .about-section .eyebrow{margin-bottom:10px}
+  .about-section h2{font-size:clamp(24px,3vw,34px); font-weight:900; text-transform:uppercase; line-height:1.1; margin-bottom:16px}
+  .about-section p{color:var(--muted); font-size:15.5px; line-height:1.65; margin-bottom:14px; max-width:820px}
+  .about-section p strong{color:var(--text)}
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:26px; margin-top:24px}
+  .about-grid h3{font-size:14px; font-weight:900; text-transform:uppercase; letter-spacing:.12em; margin-bottom:12px; color:var(--frenzy-green)}
+  .awards{list-style:none; display:flex; flex-wrap:wrap; gap:9px}
+  .awards li{
+    border:1px solid rgba(62,217,122,.5); color:var(--text); font-weight:700; font-size:13.5px;
+    border-radius:999px; padding:8px 14px; background:rgba(62,217,122,.08);
+  }
+  .mission{font-size:16.5px !important; color:var(--text) !important; font-weight:600; border-left:3px solid #3ed97a; padding-left:16px}
+  .insta-link{
+    display:inline-flex; align-items:center; gap:8px; margin-top:8px;
+    color:#0b3d22; background:#3ed97a; font-weight:800; text-decoration:none;
+    border-radius:999px; padding:11px 18px; min-height:44px;
+    transition:background .18s ease, transform .18s ease, box-shadow .18s ease;
+  }
+  .insta-link:hover{background:#62e894; transform:translateY(-2px); box-shadow:0 8px 20px rgba(62,217,122,.4)}
+  .insta-link:active{transform:scale(.97)}
+  /* Footer */
+  .site-footer{
+    width:100%; margin-top:44px; padding:30px 10px 34px;
+    border-top:1px solid var(--border); text-align:center; color:var(--muted);
+    display:flex; flex-direction:column; align-items:center; gap:9px;
+  }
+  .site-footer img{width:150px; max-width:60vw; height:auto}
+  .site-footer .foot-team{font-weight:900; text-transform:uppercase; letter-spacing:.04em; color:var(--text)}
+  .site-footer nav{display:flex; flex-wrap:wrap; gap:8px 22px; justify-content:center}
+  .site-footer a{color:var(--muted); font-weight:700; text-decoration:none; padding:6px 2px}
+  .site-footer a:hover{color:#3ed97a; text-decoration:underline}
+  .site-footer .foot-small{font-size:13px; line-height:1.6}
+  /* Clear keyboard focus everywhere */
+  button:focus-visible,a:focus-visible,input:focus-visible{
+    outline:3px solid rgba(62,217,122,.85); outline-offset:2px;
+  }
+  .item{transition:background .15s ease}
+  .item:active{background:var(--active)}
+  .head-btn:active{transform:scale(.95)}
+  .head-btn{transition:background .15s ease,color .15s ease,transform .15s ease}
+  /* Tablet */
+  @media (max-width:1180px){
+    .cards{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+    .sidebar{width:232px}
+  }
+  /* Mobile: clean card grid, touch-friendly */
+  @media (max-width:820px){
+    .welcome{padding:24px 16px 0}
+    .cards{grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px}
+    .card{padding:15px; border-radius:14px}
+    .card b{font-size:15px}
+    .card .desc{font-size:12.5px}
+    .card .cta{padding:9px 12px; font-size:12.5px}
+    .about-grid{grid-template-columns:1fr; gap:20px}
+    .about-section{margin-top:32px}
+    .item{min-height:64px}
+    .back{min-width:44px; min-height:44px}
+  }
+  @media (max-width:420px){
+    .cards{grid-template-columns:1fr}
+    .welcome .big{width:min(200px,70vw)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .card,.card .avatar,.card .cta,.stage iframe,.welcome,.insta-link{transition:none}
+    .card:hover,.card:focus-visible{transform:none}
+    .app-loading .ring{animation-duration:1.6s}
+  }
+
+  /* ---------- Futuristic loading animation (real logo, untouched) ---------- */
+  .splash{
+    position:fixed; inset:0; z-index:300; display:flex; align-items:center; justify-content:center;
+    background:radial-gradient(800px 500px at 50% 42%,rgba(62,217,122,.16),transparent 62%),var(--circuit),#020805;
+    background-attachment:fixed; cursor:pointer;
+    opacity:1; visibility:visible; transition:opacity .45s ease, visibility .45s;
+  }
+  .splash.done{opacity:0; visibility:hidden; pointer-events:none}
+  .splash-inner{position:relative; width:min(560px,92vw); text-align:center; padding:20px}
+  .splash-circuits{position:absolute; inset:-46px -10px; width:calc(100% + 20px); height:calc(100% + 92px); pointer-events:none; overflow:visible}
+  .splash-circuits path{
+    fill:none; stroke:#3ed97a; stroke-width:2; stroke-linecap:round;
+    stroke-dasharray:14 230; filter:drop-shadow(0 0 6px rgba(62,217,122,.9));
+    animation:circuitTravel 1.5s linear infinite;
+  }
+  .splash-circuits path.base{stroke:rgba(62,217,122,.22); stroke-dasharray:none; filter:none; animation:none}
+  .splash-circuits circle{fill:#c6f16d; filter:drop-shadow(0 0 7px rgba(198,241,109,1)); animation:nodePulse 1.5s ease-in-out infinite}
+  @keyframes circuitTravel{from{stroke-dashoffset:244}to{stroke-dashoffset:0}}
+  @keyframes nodePulse{0%,100%{opacity:.35}50%{opacity:1}}
+  .splash img{
+    position:relative; width:min(420px,84vw); height:auto;
+    filter:drop-shadow(0 0 22px rgba(62,217,122,.55));
+    animation:splashLogo 1.5s ease-in-out infinite alternate;
+  }
+  @keyframes splashLogo{from{transform:scale(1)}to{transform:scale(1.025)}}
+  .splash p{
+    position:relative; margin-top:20px; color:#9fe8bb; font-family:var(--mono);
+    font-size:12px; letter-spacing:.24em; text-transform:uppercase;
+  }
+  .splash .splash-bar{
+    position:relative; width:min(300px,70vw); height:4px; margin:16px auto 0;
+    border-radius:999px; background:rgba(62,217,122,.18); overflow:hidden;
+  }
+  .splash .splash-bar i{
+    display:block; height:100%; width:42%; border-radius:999px; background:#3ed97a;
+    box-shadow:0 0 14px rgba(62,217,122,.9); animation:splashBar 1.15s ease-in-out infinite alternate;
+  }
+  @keyframes splashBar{from{transform:translateX(-60%)}to{transform:translateX(220%)}}
+  @media (prefers-reduced-motion:reduce){
+    .splash img,.splash-circuits path,.splash-circuits circle,.splash .splash-bar i{animation:none}
+  }
 
   /* ---------- Login overlay ---------- */
   .login-overlay{
@@ -355,7 +543,7 @@
         <img class="collapsed-mark" src="logo-square.png" alt="Crazy Circuits #23889">
       </button>
     </div>
-    <div class="search"><input id="search" type="search" placeholder="Search apps" aria-label="Search apps"></div>
+    <div class="search"><input id="search" type="search" placeholder="Search apps" aria-label="Search apps" autocomplete="off"></div>
     <nav class="list" id="list" aria-label="Apps"></nav>
     <div class="side-foot">
       <div id="userBox" hidden><span id="userLine"></span><br><button type="button" id="switchAccount">Switch account</button></div>
@@ -369,18 +557,87 @@
       <button class="back" id="back" aria-label="Back to apps">&#8592;</button>
       <div class="avatar cc" id="headAvatar" style="display:none"><img src="logo-square.png" alt="Crazy Circuits #23889"></div>
       <div class="who"><b id="headTitle"></b><span id="headSub"></span></div>
+      <button type="button" class="head-btn" id="soundToggle" aria-pressed="false" title="Mute sound effects" aria-label="Mute sound effects"><span id="soundIcon" aria-hidden="true">&#128266;</span><span class="lbl" id="soundLabel">Sound on</span></button>
     </div>
     <div class="stage" id="stage">
+      <div class="app-loading" id="appLoading" role="status" aria-live="polite">
+        <div class="ring" aria-hidden="true"></div>
+        <p id="appLoadingText">Loading app</p>
+      </div>
       <div class="welcome" id="welcome">
-        <img class="big" src="logo.png" alt="Crazy Circuits #23889">
-        <h1>Free tools for any FTC team</h1>
-        <p>Free tools built by our team. 23889 Crazy Circuits for any FTC team.</p>
-        <div class="cards" id="cards"></div>
-        <div class="credit">Made by Crazy Circuits 23889</div>
+        <div class="home-inner">
+          <img class="big" src="logo.png" alt="Crazy Circuits #23889">
+          <h1>Free tools for any FTC team</h1>
+          <p class="lede">Free tools built by our team. 23889 Crazy Circuits for any FTC team.</p>
+          <div class="home-search" id="homeSearchWrap">
+            <input id="homeSearch" type="search" placeholder="Search applications" aria-label="Search applications" autocomplete="off">
+            <button type="button" class="clear-search" id="clearHomeSearch" aria-label="Clear search">&times;</button>
+          </div>
+          <div class="cards" id="cards"></div>
+          <div class="no-results" id="noResults" hidden>
+            <b>No applications match your search.</b>
+            Try a different name, or clear the search to see every application.
+            <br><button type="button" id="clearSearchBtn">Clear search</button>
+          </div>
+
+          <section class="about-section" aria-labelledby="aboutTitle">
+            <p class="eyebrow">About Crazy Circuits</p>
+            <h2 id="aboutTitle">Crazy Circuits FTC Team #23889</h2>
+            <p><strong>Crazy Circuits FTC Team #23889</strong> is a student-led FTC robotics team based in Charlotte, North Carolina, and part of Queen City Robotics Alliance.</p>
+            <p>Our team includes 11 students in grades 7&ndash;9, supported by three high-school coaches and three parent mentors. Together, we bring over 35 years of FIRST experience.</p>
+            <p>We built this platform to share our knowledge, resources, and experiences with other FTC teams.</p>
+            <div class="about-grid">
+              <div>
+                <h3>Our Awards</h3>
+                <ul class="awards">
+                  <li>Motivate Award</li>
+                  <li>Team Spirit Award</li>
+                  <li>Two Connect Awards</li>
+                  <li>Reach Award</li>
+                </ul>
+              </div>
+              <div>
+                <h3>Our Mission</h3>
+                <p class="mission">&ldquo;We aim to educate the community about FIRST, strive to promote awareness of STEM, and actively participate in various outreach programs.&rdquo;</p>
+                <a class="insta-link" href="https://www.instagram.com/crazycircuitsftc/" target="_blank" rel="noopener">Follow us on Instagram</a>
+              </div>
+            </div>
+          </section>
+
+          <footer class="site-footer">
+            <img src="logo.png" alt="Crazy Circuits #23889">
+            <div class="foot-team">Crazy Circuits &middot; FTC Team #23889</div>
+            <nav aria-label="Footer">
+              <a href="#" id="footerHome">Homepage</a>
+              <a href="https://www.instagram.com/crazycircuitsftc/" target="_blank" rel="noopener">Instagram</a>
+              <a href="privacy.html">Privacy policy</a>
+            </nav>
+            <div class="foot-small">Built by Crazy Circuits FTC Team.<br>&copy; <span id="footerYear">2026</span> Crazy Circuits FTC Team #23889. All rights reserved.</div>
+          </footer>
+        </div>
       </div>
     </div>
   </section>
 
+</div>
+
+<div class="splash" id="splash" role="status" aria-label="Crazy Circuits 23889 is loading">
+  <div class="splash-inner">
+    <svg class="splash-circuits" viewBox="0 0 560 340" preserveAspectRatio="none" aria-hidden="true">
+      <path class="base" d="M20 300 V120 L90 50 H250 L310 110 H540"/>
+      <path class="base" d="M540 40 V220 L470 290 H310 L250 230 H20"/>
+      <path class="base" d="M20 170 H150 L205 115 H355 L410 170 H540"/>
+      <path d="M20 300 V120 L90 50 H250 L310 110 H540"/>
+      <path d="M540 40 V220 L470 290 H310 L250 230 H20" style="animation-delay:.45s"/>
+      <path d="M20 170 H150 L205 115 H355 L410 170 H540" style="animation-delay:.9s"/>
+      <circle cx="90" cy="50" r="5"/><circle cx="470" cy="290" r="5"/>
+      <circle cx="205" cy="115" r="5" style="animation-delay:.5s"/>
+      <circle cx="410" cy="170" r="5" style="animation-delay:1s"/>
+    </svg>
+    <img src="logo.png" alt="Crazy Circuits #23889">
+    <p>Loading Crazy Circuits</p>
+    <div class="splash-bar" aria-hidden="true"><i></i></div>
+  </div>
 </div>
 
 <div class="login-overlay" id="loginOverlay" hidden role="dialog" aria-modal="true" aria-labelledby="loginTitle">
@@ -437,6 +694,7 @@
       id: "our-website",
       name: "Our Website",
       sub: "Meet Crazy Circuits 23889",
+      desc: "Meet our team, see what we build, and learn how Crazy Circuits 23889 works, competes, and gives back to the FIRST community.",
       icon: "website",
       cls: "about",
       keywords: "about us team website",
@@ -447,6 +705,7 @@
       id: "wordle",
       name: "BIOBUZZ Wordle",
       sub: "Daily 6-letter FTC word game",
+      desc: "Guess the daily six-letter FTC word in six tries. A quick, fun way for students to learn robotics vocabulary every day.",
       icon: "wordle",
       cls: "wordle",
       keywords: "biobuzz wordle word game bee",
@@ -457,6 +716,7 @@
       id: "simulator",
       name: "Shooter Hood Simulator",
       sub: "Design hoods & flywheels, test shots",
+      desc: "Design shooter hoods and flywheels, then simulate shots from different field positions before you cut parts or build.",
       icon: "simulator",
       cls: "sim",
       keywords: "shooter hood flywheel",
@@ -467,6 +727,7 @@
       id: "circuit-judge",
       name: "Circuit Judge",
       sub: "Judging practice arena",
+      desc: "Practice FTC judging interviews, prepare for every award, and learn exactly what judges look for before competition day.",
       icon: "judge",
       cls: "court",
       keywords: "judging practice awards",
@@ -477,6 +738,7 @@
       id: "circuit-frenzy",
       name: "Circuit Frenzy",
       sub: "FTC quiz arena",
+      desc: "Train your whole team with 2,100+ questions across code, CAD, build, outreach, marketing, and fundraising.",
       icon: "frenzy",
       cls: "code",
       keywords: "code circuit quiz frenzy",
@@ -517,6 +779,92 @@
     document.body.classList.add("open");   // mobile: show the pane behind the login
   }   // mobile: back to the app list counts as Home
 
+  /* ---------- Sound effects (Web Audio, no files, autoplay-safe) ----------
+     Nothing plays until the user interacts. The startup sound plays on
+     the first interaction during/shortly after the loading animation;
+     app clicks get a short electronic blip. Mute choice is remembered. */
+  var soundMuted = false;
+  try { soundMuted = localStorage.getItem("cc23889-sound") === "muted"; } catch (e) {}
+  var audioCtx = null;
+  var startupPlayed = false;
+  var pageLoadedAt = Date.now();
+  function ensureAudio() {
+    if (soundMuted) return null;
+    try {
+      if (!audioCtx) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return null;
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+  function tone(freq, startIn, dur, gainPeak, type) {
+    var ctx = ensureAudio();
+    if (!ctx) return;
+    var t0 = ctx.currentTime + startIn;
+    var osc = ctx.createOscillator();
+    var gain = ctx.createGain();
+    osc.type = type || "sine";
+    osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(0.0001, t0);
+    gain.gain.exponentialRampToValueAtTime(gainPeak, t0 + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start(t0); osc.stop(t0 + dur + 0.05);
+  }
+  function playStartupSound() {
+    if (startupPlayed || soundMuted) return;
+    startupPlayed = true;
+    tone(523.25, 0, 0.28, 0.05, "sine");
+    tone(783.99, 0.09, 0.32, 0.05, "sine");
+    tone(1046.5, 0.18, 0.42, 0.045, "triangle");
+  }
+  function playAppSound() {
+    if (soundMuted) return;
+    tone(880, 0, 0.14, 0.035, "triangle");
+    tone(1318.5, 0.06, 0.18, 0.03, "sine");
+  }
+  function refreshSoundToggle() {
+    var btn = document.getElementById("soundToggle");
+    if (!btn) return;
+    btn.setAttribute("aria-pressed", soundMuted ? "true" : "false");
+    btn.title = soundMuted ? "Unmute sound effects" : "Mute sound effects";
+    btn.setAttribute("aria-label", btn.title);
+    document.getElementById("soundIcon").innerHTML = soundMuted ? "&#128263;" : "&#128266;";
+    document.getElementById("soundLabel").textContent = soundMuted ? "Sound off" : "Sound on";
+  }
+  document.getElementById("soundToggle").addEventListener("click", function () {
+    soundMuted = !soundMuted;
+    try { localStorage.setItem("cc23889-sound", soundMuted ? "muted" : "on"); } catch (e) {}
+    refreshSoundToggle();
+    if (!soundMuted) playAppSound();
+  });
+  refreshSoundToggle();
+  /* First user interaction unlocks audio (browser autoplay rule). */
+  function firstInteraction() {
+    if (Date.now() - pageLoadedAt < 15000) playStartupSound();
+  }
+  window.addEventListener("pointerdown", firstInteraction, { once: true });
+  window.addEventListener("keydown", firstInteraction, { once: true });
+
+  /* Loading animation: short, then a smooth fade into the site.
+     Clicking or pressing a key skips it. */
+  var splash = document.getElementById("splash");
+  var splashDone = false;
+  function dismissSplash() {
+    if (splashDone || !splash) return;
+    splashDone = true;
+    splash.classList.add("done");
+    setTimeout(function () { if (splash.parentNode) splash.parentNode.removeChild(splash); }, 550);
+  }
+  if (splash) {
+    splash.addEventListener("click", function () { playStartupSound(); dismissSplash(); });
+    window.addEventListener("load", function () { setTimeout(dismissSplash, 1450); });
+    setTimeout(dismissSplash, 3200);   // never trap anyone on the splash
+  }
+
   APPS.forEach(function (app) {
     var b = document.createElement("button");
     b.className = "item";
@@ -526,16 +874,20 @@
       '<div class="avatar ' + app.cls + '" aria-hidden="true">' + ICONS[app.icon] + "</div>" +
       '<div class="meta"><b>' + app.name + "</b><span>" + app.sub + "</span></div>" +
       (app.gated ? '<span class="lock" title="Login required" aria-label="Login required">&#128274;</span>' : "");
-    b.addEventListener("click", function () { open(app.id); });
+    b.addEventListener("click", function () { playAppSound(); open(app.id); });
     list.appendChild(b);
 
     var c = document.createElement("button");
     c.className = "card " + app.cls;
+    c.id = "card-" + app.id;
+    c.setAttribute("aria-label", "Open " + app.name + (app.gated ? " (login required)" : ""));
     c.innerHTML =
       (app.gated ? '<span class="lock" title="Login required" aria-label="Login required">&#128274;</span>' : "") +
       '<div class="avatar ' + app.cls + '" aria-hidden="true">' + ICONS[app.icon] + "</div>" +
-      "<b>" + app.name + "</b><span>" + app.sub + "</span>";
-    c.addEventListener("click", function () { open(app.id); });
+      "<b>" + app.name + "</b>" +
+      '<span class="desc">' + app.desc + "</span>" +
+      '<span class="cta">Open app <span class="arrow" aria-hidden="true">&rarr;</span></span>';
+    c.addEventListener("click", function () { playAppSound(); open(app.id); });
     cards.appendChild(c);
   });
 
@@ -549,10 +901,16 @@
 
     if (!frames[id]) {           // first open only — later switches keep state
       var f = document.createElement("iframe");
-      f.src = app.url;
       f.title = app.name;
       f.setAttribute("allow", "clipboard-write; fullscreen");
       frames[id] = f;
+      var loader = document.getElementById("appLoading");
+      document.getElementById("appLoadingText").textContent = "Loading " + app.name;
+      loader.classList.add("show");
+      var hideLoader = function () { loader.classList.remove("show"); };
+      f.addEventListener("load", hideLoader);
+      setTimeout(hideLoader, 15000);   // fallback: never spin forever
+      f.src = app.url;
       stage.appendChild(f);
     }
     Object.keys(frames).forEach(function (k) {
@@ -608,12 +966,37 @@
     document.body.classList.remove("open");  // mobile: back to the list, app keeps running
     viewingList = true;
   });
-  document.getElementById("search").addEventListener("input", function (e) {
-    var q = e.target.value.trim().toLowerCase();
+  /* Instant search: filters the sidebar list and the home cards together,
+     by application name (plus its description and keywords). */
+  var sidebarSearch = document.getElementById("search");
+  var homeSearch = document.getElementById("homeSearch");
+  function filterApps(raw) {
+    var q = (raw || "").trim().toLowerCase();
+    var visible = 0;
     APPS.forEach(function (a) {
-      var hit = !q || (a.name + " " + a.sub + " " + a.keywords).toLowerCase().indexOf(q) !== -1;
+      var hit = !q || (a.name + " " + a.sub + " " + a.desc + " " + a.keywords).toLowerCase().indexOf(q) !== -1;
       document.getElementById("item-" + a.id).style.display = hit ? "" : "none";
+      document.getElementById("card-" + a.id).style.display = hit ? "" : "none";
+      if (hit) visible++;
     });
+    document.getElementById("noResults").hidden = visible !== 0;
+    document.getElementById("homeSearchWrap").classList.toggle("has-query", !!q);
+    if (sidebarSearch.value !== raw) sidebarSearch.value = raw;
+    if (homeSearch.value !== raw) homeSearch.value = raw;
+  }
+  function clearSearch(focusHome) {
+    filterApps("");
+    (focusHome ? homeSearch : sidebarSearch).focus();
+  }
+  sidebarSearch.addEventListener("input", function (e) { filterApps(e.target.value); });
+  homeSearch.addEventListener("input", function (e) { filterApps(e.target.value); });
+  document.getElementById("clearHomeSearch").addEventListener("click", function () { clearSearch(true); });
+  document.getElementById("clearSearchBtn").addEventListener("click", function () { clearSearch(true); });
+  document.getElementById("footerYear").textContent = new Date().getFullYear();
+  document.getElementById("footerHome").addEventListener("click", function (e) {
+    e.preventDefault();
+    home();
+    welcome.scrollTo({ top: 0, behavior: "smooth" });
   });
   window.addEventListener("hashchange", function () {
     var id = location.hash.slice(1);
@@ -621,6 +1004,9 @@
   });
 
   if (location.hash.length > 1 && location.hash.indexOf("id_token=") === -1) open(location.hash.slice(1));
+  /* Mobile lands on the home page (search, card grid, About, footer);
+     the back button still returns to the app list. */
+  else if (window.innerWidth <= 820) document.body.classList.add("open");
 
   /* ---------- Login + usage tracking (all apps) ----------
      DATA_ENDPOINT is the Apps Script collector that writes to the team's
