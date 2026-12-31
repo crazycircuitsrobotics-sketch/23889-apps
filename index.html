@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Crazy Circuits 23889 — Apps</title>
-<meta name="description" content="Free FTC tools made by Crazy Circuits 23889: Our Website, BIOBUZZ Wordle, Shooter Hood Simulator, Circuit Judge, and Circuit Frenzy.">
-<link rel="icon" type="image/png" href="logo.png">
+<title>Crazy Circuits #23889 — Apps</title>
+<meta name="description" content="Free FTC tools made by Crazy Circuits #23889: Our Website, BIOBUZZ Wordle, Shooter Hood Simulator, Circuit Judge, and Circuit Frenzy.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23000'/><g fill='none' stroke='%233ed97a' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'><rect x='18' y='18' width='28' height='28' rx='6'/><path d='M26 18V8M38 18V8M26 56V46M38 56V46M18 26H8M18 38H8M56 26H46M56 38H46'/></g></svg>">
 <link rel="preload" as="image" href="logo-clean.png">
 <style>
   :root{
@@ -719,6 +719,24 @@
     .back{display:block}
     .head-btn .lbl{display:none}
   }
+
+  /* Dec 31: pure-black sidebar + Circuit Frenzy brand font */
+  .sidebar{background:#000;background-image:var(--circuit);color:#fff;border-right:1px solid #1c1c1c}
+  .side-head{background:#000}
+  .side-words{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:#fff}
+  .login-left h1,.foot-team{font-family:"Avenir Next","Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif;font-weight:900;text-transform:uppercase}
+  .sidebar .item{color:#fff;border-bottom:1px solid #1a1a1a}
+  .sidebar .item:hover{background:#141414}
+  .sidebar .item.active{background:#1d2b21}
+  .sidebar .item .meta span{color:#aebbb2}
+  .sidebar .item .chev,.sidebar .toggle{color:#aebbb2}
+  .sidebar .toggle:hover{background:#1a1a1a;color:#fff}
+  .sidebar .search{border-bottom:1px solid #1a1a1a}
+  .sidebar .search input{background-color:#141414;color:#fff}
+  .sidebar .search input::placeholder{color:#8b988f}
+  .sidebar .side-foot{color:#aebbb2;border-top:1px solid #1a1a1a}
+  .sidebar .lb-nav{border-top:1px solid #1a1a1a}
+  .social-btn .mark{display:inline-flex;align-items:center;justify-content:center}
 </style>
 </head>
 <body>
@@ -727,16 +745,16 @@
   <aside class="sidebar">
     <div class="side-head">
       <button class="logo-btn" id="homeLogo" title="Home" aria-label="Back to home screen">
-        <span class="side-words">Crazy Circuits 23889</span>
+        <span class="side-words">Crazy Circuits #23889</span>
         <img class="collapsed-mark" src="logo-square.png" alt="Crazy Circuits #23889">
       </button>
     </div>
     <div class="search"><input id="search" type="search" placeholder="Search apps" aria-label="Search apps" autocomplete="off"></div>
     <nav class="list" id="list" aria-label="Apps"></nav>
-    <div class="lb-nav"><button class="item" id="lbNavBtn" title="Circuit Leaderboard"><div class="avatar" aria-hidden="true">🏆</div><div class="meta"><b>Circuit Leaderboard</b><span>Circuit Points · Streaks · Badges</span></div><span class="chev" aria-hidden="true">›</span></button></div>
+    <div class="lb-nav"><button class="item" id="lbNavBtn" title="Circuit Leaderboard"><div class="avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:62%;height:62%"><path d="M7 4h10v5.2a5 5 0 0 1-10 0z"/><path d="M7 5.5H4.2a2.8 2.8 0 0 0 2.9 4.4M17 5.5h2.8a2.8 2.8 0 0 1-2.9 4.4"/><path d="M12 14.2V17M8.5 20.4h7M10 17h4l.7 3.4H9.3z"/></svg></div><div class="meta"><b>Circuit Leaderboard</b><span>Points · Streaks · Badges</span></div><span class="chev" aria-hidden="true">›</span></button></div>
     <div class="side-foot">
       <div id="userBox" hidden><span id="userLine"></span><br><button type="button" id="switchAccount">Switch account</button></div>
-      <div>Made by Crazy Circuits 23889</div>
+      <div>Made by Crazy Circuits #23889</div>
     </div>
   </aside>
 
@@ -758,7 +776,7 @@
         <div class="home-inner">
           <img class="big" src="logo.png" alt="Crazy Circuits #23889">
           <h1>Free tools for any FTC team</h1>
-          <p class="lede">Free tools built by our team. 23889 Crazy Circuits for any FTC team.</p>
+          <p class="lede">Free BIOBUZZ tools built by Crazy Circuits #23889 for any FTC team — set for the 2026–2027 BIOBUZZ season.</p>
           <div class="home-search" id="homeSearchWrap">
             <input id="homeSearch" type="search" placeholder="Search applications" aria-label="Search applications" autocomplete="off">
             <button type="button" class="clear-search" id="clearHomeSearch" aria-label="Clear search">&times;</button>
@@ -771,7 +789,7 @@
           </div>
 
           <section class="lb-banner" aria-label="Circuit Leaderboard">
-            <span class="trophy" aria-hidden="true">🏆</span>
+            <span class="trophy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:58px;height:58px;color:#fbbf24"><path d="M7 4h10v5.2a5 5 0 0 1-10 0z"/><path d="M7 5.5H4.2a2.8 2.8 0 0 0 2.9 4.4M17 5.5h2.8a2.8 2.8 0 0 1-2.9 4.4"/><path d="M12 14.2V17M8.5 20.4h7M10 17h4l.7 3.4H9.3z"/></svg></span>
             <div>
               <h2>Circuit Leaderboard</h2>
               <p>Earn Circuit Points, keep your Wordle flame alive, collect badges and climb the ranks against FTC teams everywhere.</p>
@@ -819,7 +837,7 @@
       <div class="leaderboard-view" id="leaderboardView" aria-label="Circuit Points leaderboard">
         <div class="lb-inner">
           <div class="lb-hero">
-            <span class="trophy" aria-hidden="true">🏆</span>
+            <span class="trophy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:58px;height:58px;color:#fbbf24"><path d="M7 4h10v5.2a5 5 0 0 1-10 0z"/><path d="M7 5.5H4.2a2.8 2.8 0 0 0 2.9 4.4M17 5.5h2.8a2.8 2.8 0 0 1-2.9 4.4"/><path d="M12 14.2V17M8.5 20.4h7M10 17h4l.7 3.4H9.3z"/></svg></span>
             <h1>Circuit Leaderboard</h1>
             <p>Earn Circuit Points, build your Wordle streak, collect badges, and climb the ranks with FTC teams everywhere. Weekly Champions reset every Monday (Eastern Time) — all-time records are forever.</p>
             <button type="button" class="lb-refresh" id="lbRefresh">↻ Refresh leaderboard</button>
@@ -863,7 +881,7 @@
 
 </div>
 
-<div class="splash" id="splash" role="status" aria-label="Crazy Circuits 23889 is loading">
+<div class="splash" id="splash" role="status" aria-label="Crazy Circuits #23889 is loading">
   <div class="splash-inner">
     <svg class="splash-circuits" viewBox="0 0 560 340" preserveAspectRatio="none" aria-hidden="true">
       <path class="base" d="M20 300 V120 L90 50 H250 L310 110 H540"/>
@@ -886,9 +904,9 @@
   <div class="login-card">
     <div class="login-left">
       <img class="big" src="logo.png" alt="Crazy Circuits #23889">
-      <h1 id="loginTitle">Welcome to Crazy Circuits 23889 Free Tools</h1>
+      <h1 id="loginTitle">Welcome to Crazy Circuits #23889 Free Tools</h1>
       <p>Free FTC tools for any team — shooter design, judging practice, daily word games and more.</p>
-      <div class="login-credit">Made by Crazy Circuits 23889 · <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></div>
+      <div class="login-credit">Made by Crazy Circuits #23889 · <a href="privacy.html" target="_blank" rel="noopener">Privacy policy</a></div>
     </div>
     <div class="login-right">
       <button type="button" class="login-back" id="loginBack">&larr; Back to free tools</button>
@@ -898,8 +916,8 @@
       </div>
       <div class="social-btns">
         <button type="button" class="social-btn google" id="googleBtn"><span class="mark" aria-hidden="true"><svg viewBox="0 0 48 48" width="21" height="21" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34.3 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3c-.8 2.3-2.3 4.3-4.1 5.6l6.2 5.2C36.9 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z"/></svg></span> Log in with Google</button>
-        <button type="button" class="social-btn facebook" data-method="Facebook"><span class="mark" aria-hidden="true">f</span> Log in with Facebook</button>
-        <button type="button" class="social-btn email" data-method="Email"><span class="mark" aria-hidden="true">&#9993;</span> Log in with Email</button>
+        <button type="button" class="social-btn facebook" data-method="Facebook"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877f2"/><path fill="#fff" d="M15.6 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.4V4.9c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8V11H10v3h2.7v7z"/></svg></span> Log in with Facebook</button>
+        <button type="button" class="social-btn email" data-method="Email"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#3ed97a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span> Log in with Email</button>
       </div>
       <p class="login-hint" id="socialHint" role="status"></p>
       <div class="login-or" aria-hidden="true">or email</div>
@@ -911,7 +929,7 @@
         <input id="loginTeamName" name="teamName" type="text" autocomplete="organization" placeholder="e.g. Crazy Circuits" aria-describedby="errTeamName" required>
         <p class="login-err" id="errTeamName" role="alert"></p>
         <label for="loginTeamNumber">Team number</label>
-        <input id="loginTeamNumber" name="teamNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 23889" aria-describedby="errTeamNumber" required>
+        <input id="loginTeamNumber" name="teamNumber" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. #23889" aria-describedby="errTeamNumber" required>
         <p class="login-err" id="errTeamNumber" role="alert"></p>
         <button type="submit" class="login-btn" id="loginSubmit">Log in</button>
       </form>
@@ -924,19 +942,22 @@
      Our Website = globe with circuit nodes, Simulator = flywheel + shot arc,
      Wordle = honeycomb hex tile, Judge = gavel, Frenzy = chip with a bolt. */
   var ICONS = {
-    website: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="18.6" cy="5.4" r="1.4" fill="currentColor" stroke="none"/></svg>',
-    simulator: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 12.5C10 6 15 4 19.5 6.5" stroke-dasharray="2.5 2.5"/><circle cx="20.5" cy="7" r="2" fill="currentColor" stroke="none"/><circle cx="7.5" cy="16.5" r="4.5"/><circle cx="7.5" cy="16.5" r="1.4" fill="currentColor" stroke="none"/><path d="M7.5 12v2M3.6 14l1.7 1M11.4 14l-1.7 1"/></svg>',
-    wordle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 20 7.4v9.2L12 21.2 4 16.6V7.4z"/><text x="12" y="16.2" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="10" font-weight="900" fill="currentColor" stroke="none">B</text></svg>',
-    judge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="m13.5 3.5 7 7M10.5 6.5l7 7M12 5l7 7" /><path d="m11 13-6.5 6.5"/><path d="M3 21h10"/></svg>',
-    frenzy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V3.5M14 7V3.5M10 20.5V17M14 20.5V17M7 10H3.5M7 14H3.5M20.5 10H17M20.5 14H17"/><path d="M13.2 8.2 9.8 12.6h2.3L11 15.8l3.4-4.4h-2.3z" fill="currentColor" stroke="none"/></svg>'
+    website: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.5 3.6 5.4 3.6 8.6s-1.2 6.1-3.6 8.6c-2.4-2.5-3.6-5.4-3.6-8.6S9.6 5.9 12 3.4z"/><circle cx="18.2" cy="5.8" r="1.7" fill="currentColor" stroke="none"/><path d="M16.8 7.2 14.6 9.4"/></svg>',
+    simulator: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="7" cy="17" r="4.2"/><circle cx="7" cy="17" r="1.3" fill="currentColor" stroke="none"/><path d="M7 12.8v1.8M3.8 14.6l1.6.9M10.2 14.6l-1.6.9"/><path d="M9.5 13.5C12 7.5 16 5 20 6.2" stroke-dasharray="2.4 2.4"/><circle cx="20.6" cy="6.6" r="1.9" fill="currentColor" stroke="none"/><path d="M3 21.4h18"/></svg>',
+    wordle: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.6 19.6 7v5.2L12 16.6 4.4 12.2V7z"/><path d="M4.4 12.2 12 16.6l7.6-4.4v5L12 21.6 4.4 17.2z" opacity=".55"/><text x="12" y="13.4" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="8.5" font-weight="900" fill="currentColor" stroke="none">B</text></svg>',
+    judge: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="7" width="15" height="11.5" rx="3.4"/><path d="M12 7V3.8"/><circle cx="12" cy="3" r="1.2" fill="currentColor" stroke="none"/><circle cx="9" cy="12.2" r="1.25" fill="currentColor" stroke="none"/><circle cx="15" cy="12.2" r="1.25" fill="currentColor" stroke="none"/><path d="M9.2 15.6c1.7 1.2 3.9 1.2 5.6 0M8 21h8M12 18.5V21"/></svg>',
+    frenzy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6.8" y="6.8" width="10.4" height="10.4" rx="2.2"/><path d="M9.8 6.8V3.4M14.2 6.8V3.4M9.8 20.6v-3.4M14.2 20.6v-3.4M6.8 9.8H3.4M6.8 14.2H3.4M20.6 9.8h-3.4M20.6 14.2h-3.4"/><path d="M13.4 8.4 9.9 12.7h2.3l-.9 3 3.5-4.3h-2.3z" fill="currentColor" stroke="none"/></svg>',
+    leaderboard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5.2a5 5 0 0 1-10 0z"/><path d="M7 5.5H4.2a2.8 2.8 0 0 0 2.9 4.4M17 5.5h2.8a2.8 2.8 0 0 1-2.9 4.4"/><path d="M12 14.2V17M8.5 20.4h7M10 17h4l.7 3.4H9.3z"/></svg>'
   };
 
   var APPS = [
     {
       id: "our-website",
       name: "Our Website",
-      sub: "Meet Crazy Circuits 23889",
-      desc: "Meet the students, coaches, and mentors behind Crazy Circuits 23889. Explore our robot, our awards, our outreach, and how our team works — plus how to join FIRST and start a team of your own.",
+      sideName: "Our Website",
+      sub: "Meet Crazy Circuits #23889",
+      sideSub: "Meet the team",
+      desc: "Meet the students, coaches, and mentors behind Crazy Circuits #23889. Explore our robot, our awards, our outreach, and how our team works — plus how to join FIRST and start a team of your own.",
       icon: "website",
       cls: "about",
       keywords: "about us team website",
@@ -946,7 +967,9 @@
     {
       id: "wordle",
       name: "BIOBUZZ Wordle",
+      sideName: "BIOBUZZ Wordle",
       sub: "Daily 6-letter FTC word game",
+      sideSub: "Daily FTC word game",
       desc: "One six-letter FTC word every day, six tries to find it. Every answer is a real BIOBUZZ, robot, programming, or competition term — build your streak, earn Circuit Points, and learn robotics vocabulary one guess at a time.",
       icon: "wordle",
       cls: "wordle",
@@ -957,7 +980,9 @@
     {
       id: "simulator",
       name: "Shooter Hood Simulator",
+      sideName: "Shooter Simulator",
       sub: "Design & test shooter hoods",
+      sideSub: "Design shooter hoods",
       desc: "Design your shooter hood and flywheel, tune the angle, speed, and compression, then simulate shots from anywhere on the field with trajectory and consistency stats — so you know it works before you cut a single part.",
       icon: "simulator",
       cls: "sim",
@@ -968,7 +993,9 @@
     {
       id: "circuit-judge",
       name: "Circuit Judge",
+      sideName: "Circuit Judge",
       sub: "AI Portfolio Judge",
+      sideSub: "AI Portfolio Judge",
       desc: "Rehearse judging like the real thing: AI judge personas ask from 510 questions, your portfolio gets scored across every award pillar, and you get a scorecard showing exactly what to fix before competition day.",
       icon: "judge",
       cls: "court",
@@ -979,7 +1006,9 @@
     {
       id: "circuit-frenzy",
       name: "Circuit Frenzy",
+      sideName: "Circuit Frenzy",
       sub: "Rookie FTC Quiz Arena",
+      sideSub: "Rookie FTC Quiz Arena",
       desc: "The rookie-friendly FTC training arena: 2,100+ plain-English questions across Code, CAD, Build, Outreach, Marketing, and Fundraising circuits — every answer teaches you something, and finishing a circuit earns Circuit Points.",
       icon: "frenzy",
       cls: "code",
@@ -1114,7 +1143,7 @@
     b.title = app.name;
     b.innerHTML =
       '<div class="avatar ' + app.cls + '" aria-hidden="true">' + ICONS[app.icon] + "</div>" +
-      '<div class="meta"><b>' + app.name + "</b><span>" + app.sub + "</span></div>" +
+      '<div class="meta"><b>' + (app.sideName || app.name) + "</b><span>" + (app.sideSub || app.sub) + "</span></div>" +
       (app.gated ? '<span class="lock" title="Login required" aria-label="Login required">&#128274;</span>' : "");
     b.addEventListener("click", function () { playAppSound(); open(app.id); });
     list.appendChild(b);
@@ -1171,7 +1200,7 @@
     ha.innerHTML = ICONS[app.icon];
     document.getElementById("headTitle").textContent = app.name;
     document.getElementById("headSub").textContent = app.sub;
-    document.title = app.name + " — Crazy Circuits 23889";
+    document.title = app.name + " — Crazy Circuits #23889";
     if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
     document.body.classList.add("open");   // mobile: show the app pane
     if (typeof awardCp === "function" && isLoggedIn()) {
@@ -1194,7 +1223,7 @@
     ha.innerHTML = '<img src="logo-square.png" alt="Crazy Circuits #23889">';
     document.getElementById("headTitle").textContent = "";
     document.getElementById("headSub").textContent = "";
-    document.title = "Crazy Circuits 23889 — Apps";
+    document.title = "Crazy Circuits #23889 — Apps";
     history.replaceState(null, "", location.pathname + location.search);
     document.body.classList.remove("open");
   }
@@ -1392,7 +1421,7 @@
     var okTeam = setError(teamNameInput, "errTeamName",
       teamName ? "" : "Enter your team name.");
     var okNumber = setError(teamNumberInput, "errTeamNumber",
-      /^\d+$/.test(teamNumber) ? "" : "Team number must be digits only, like 23889.");
+      /^\d+$/.test(teamNumber) ? "" : "Team number must be digits only, like the number in #23889.");
     if (!okEmail) { emailInput.focus(); return; }
     if (!okTeam) { teamNameInput.focus(); return; }
     if (!okNumber) { teamNumberInput.focus(); return; }
@@ -2151,7 +2180,7 @@
     ha.innerHTML = "🏆";
     document.getElementById("headTitle").textContent = "Circuit Leaderboard";
     document.getElementById("headSub").textContent = "Circuit Points · Streaks · Badges";
-    document.title = "Circuit Leaderboard — Crazy Circuits 23889";
+    document.title = "Circuit Leaderboard — Crazy Circuits #23889";
     if (location.hash !== "#leaderboard") history.replaceState(null, "", "#leaderboard");
     document.body.classList.add("open");
     renderLeaderboard();
