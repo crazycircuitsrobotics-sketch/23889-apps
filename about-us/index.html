@@ -40,7 +40,10 @@ nav{flex-wrap:wrap;justify-content:center}
 details,.box{background:#000a;border:1px solid color-mix(in srgb,var(--light) 33%,transparent);border-radius:16px;padding:1rem 1.25rem;margin-bottom:.8rem}summary{cursor:pointer;font-weight:700}
 dialog .photo{max-height:45vh;width:100%;background-size:contain;background-repeat:no-repeat}dialog{margin:auto;width:min(420px,90vw);background:#000;color:#fff;border:2px solid var(--light);border-radius:20px;padding:1.25rem}dialog::backdrop{background:#000c}
 .sponsor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1rem;margin:1rem 0 1.6rem}.sponsor-tile{margin:0;background:#fff;border-radius:16px;padding:1.1rem 1rem .9rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;min-height:170px;text-align:center}.sponsor-tile img{max-width:100%;max-height:96px;width:auto;height:auto;object-fit:contain}.sponsor-tile figcaption{color:#111;font-weight:700;font-size:.92rem;line-height:1.3}
-.marquee{overflow:hidden}.track{display:flex;width:max-content;animation:roll 20s linear infinite}
+.marquee{overflow:hidden}.track{display:flex;width:max-content;animation:roll 60s linear infinite;padding:.4rem 0}
+.track .roll-tile{flex:none;width:300px;min-height:200px;margin:0 1.1rem 0 0;background:#fff;border:2px solid var(--light);border-radius:18px;padding:1.3rem 1.2rem 1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.8rem;text-align:center}
+.track .roll-tile img{max-width:100%;max-height:118px;width:auto;height:auto;object-fit:contain}
+.track .roll-tile figcaption{color:#111;font-weight:700;font-size:1rem;line-height:1.3}
 .track span{margin-right:1rem;padding:1.2rem 2rem;min-width:220px;text-align:center;white-space:nowrap;background:#000;border:2px solid var(--light);border-radius:16px;font-weight:700}
 .marquee:hover .track{animation-play-state:paused}
 @keyframes roll{to{transform:translateX(-50%)}}
@@ -569,10 +572,14 @@ COUNTRIES.forEach(n => el("span", n, $("countries")));
 CONNECTIONS.forEach(c => el("li", c, $("connections")));
 $("hours").textContent = VOLUNTEER_HOURS;
 $("service").textContent = SERVICE_HOURS;
-// two identical halves make the loop seamless; each half repeats the list to fill wide screens
+// rotating line: each sponsor's logo with its name, two identical halves for a seamless loop
+const sponsorTiles = document.querySelectorAll(".sponsor-tile");
 for (let half = 0; half < 2; half++)
-  for (let i = 0; i < Math.ceil(8 / SPONSORS.length); i++)
-    SPONSORS.forEach(n => el("span", n, $("backers")));
+  sponsorTiles.forEach(tile => {
+    const card = tile.cloneNode(true);
+    card.classList.add("roll-tile");
+    $("backers").appendChild(card);
+  });
 $("pick").onclick = () => {
   location.hash = "contact";
 };
@@ -684,14 +691,6 @@ function countUp(){
   });
 }
 [...$("countries").children].forEach(c => c.onclick = () => c.classList.toggle("lit"));
-// Sponsors: speed control for the moving line
-const marquee = document.querySelector(".marquee");
-let fast = false;
-button("Boost the line", $("sponsors"), marquee.nextSibling, e => {
-  fast = !fast;
-  document.querySelector(".track").style.animationDuration = fast ? "6s" : "20s";
-  e.target.textContent = fast ? "Normal speed" : "Boost the line";
-});
 // Contact: copy the email address
 button("Copy email", $("contact"), null, e => {
   const b = e.target;
