@@ -359,7 +359,7 @@
     <div class="main-head">
       <button class="toggle" id="toggleMain" title="Show or hide panel" aria-label="Show or hide panel" style="margin-left:0">&#9776;</button>
       <button class="back" id="back" aria-label="Back to apps">&#8592;</button>
-      <div class="avatar cc" id="headAvatar"><img src="logo-square.png" alt="Crazy Circuits #23889"></div>
+      <div class="avatar cc" id="headAvatar" style="display:none"><img src="logo-square.png" alt="Crazy Circuits #23889"></div>
       <div class="who"><b id="headTitle"></b><span id="headSub"></span></div>
     </div>
     <div class="stage" id="stage">
@@ -556,6 +556,7 @@
       document.getElementById("item-" + a.id).classList.toggle("active", a.id === id);
     });
     var ha = document.getElementById("headAvatar");
+    ha.style.display = "";
     ha.className = "avatar " + app.cls;
     ha.innerHTML = ICONS[app.icon];
     document.getElementById("headTitle").textContent = app.name;
@@ -574,6 +575,7 @@
       document.getElementById("item-" + a.id).classList.remove("active");
     });
     var ha = document.getElementById("headAvatar");
+    ha.style.display = "none";
     ha.className = "avatar cc";
     ha.innerHTML = '<img src="logo-square.png" alt="Crazy Circuits #23889">';
     document.getElementById("headTitle").textContent = "";
